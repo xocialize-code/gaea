@@ -24,6 +24,7 @@ throwaway homes and ports. The GPU was shared with other sessions, so the times 
 | Locate plugin 0.2.0: `scripts/golden.sh`, the signed bundle over GPP against `locate-inproc` | 8 passed, 0 failed | [golden-locate.log](golden-locate.log) |
 | Locate acceptance, the plugin's local 0.2.0 build through a stand-in | 13 passed, 0 failed | [acceptance-locate-standin.log](acceptance-locate-standin.log) |
 | RMBG 3.0 acceptance, gaea-plugin-fibo2 0.3.0 from GitHub (notarized) | 13 passed, 0 failed | [acceptance-rmbg.log](acceptance-rmbg.log) |
+| The same script with its seed checks, gaea-plugin-fibo2 0.3.1 from GitHub, the published Gaea 1.10.0 (2026-11-29) | 19 passed, 0 failed | [acceptance-rmbg-0.3.1.log](acceptance-rmbg-0.3.1.log) |
 | HairDeck acceptance, gaea-plugin-hairdeck 0.1.2 from GitHub (notarized) | 32 passed, 0 failed | [acceptance-hairdeck-github.log](acceptance-hairdeck-github.log) |
 
 Those ran on the local build; the first trust run was on the build before the engine moved. Through the published
@@ -74,6 +75,10 @@ What `tools/acceptance-rmbg.sh` shows, on the Fibo plugin 0.3.0 and the `bf16` l
   0. A model that wants a seed takes it as its own extension, `x-fibo2.seed`.
 - **A subject (question 3).** The offer lists none and needs none. With the Forge pack beside it, Gaea's segmenter
   (SAM 2.1) picks the subject and RMBG 3.0 makes the matte; with no segmenter on the server a subject is refused.
+- **The seed, from 0.3.1** (2026-11-29). The offer declares `x-fibo2.seed` (an integer from 0, default 0). With none
+  sent the worker runs at 0: Gaea adds no value for an extension the request leaves out. With 7 under the request's
+  `extensions` the worker reports 7 and the matte is redrawn (0.57 % of the fox's pixels cross the half-way line); 7
+  again gives the same mask; -1 is refused at submit with `out_of_limits` naming the extension.
 - **Time.** 35 to 54 s a matte here, where mlx-image measured about 20 s on `int8` alone.
 
 The pictures stay on `/Volumes/DEV_VOL1/Evidence/fibo2-0.3.0/`.

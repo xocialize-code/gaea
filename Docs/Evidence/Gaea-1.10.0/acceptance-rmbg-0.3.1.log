@@ -1,0 +1,46 @@
+# RMBG 3.0 acceptance (AB-A-0328) 2026-11-29T18:29:52Z: Gaea 1.10.0, gaea-plugin-fibo2 0.3.1 from GitHub
+host: Mac17,14, 128 GB, macOS 27.3
+Installed Fibo 2.0 0.3.1 (com.xocialize.gaea.fibo2), enabled.
+PASS  add the Fibo plugin 0.3.1 by repo URL
+PASS  rmbg-3 is off until the operator enables it
+rmbg-3 enabled.
+{'id': 'rmbg-3', 'license': {'accepted_required': True, 'attribution': 'Background removed with RMBG 3.0 by Bria AI (CC BY-NC 4.0)', 'commercial_use': False, 'notice': "RMBG 3.0 weights © Bria AI, CC BY-NC 4.0: non-commercial use only, with attribution. Commercial use needs a licence from Bria (platform.bria.ai/licensing/pricing?model=rmbg-3.0), or Bria's hosted API. The weights are gated: the Hugging Face account behind your token needs access to briaai/RMBG-3.0, and to briaai/Fibo-2.0-edit-turbo or briaai/Fibo-2.0-dev for the text encoder and VAE it runs on.", 'spdx': 'CC-BY-NC-4.0', 'terms_url': 'https://creativecommons.org/licenses/by-nc/4.0/legalcode', 'user_accept_required': True}, 'memory_class': 'large', 'named_only': True, 'quality_tiers': ['draft', 'standard', 'best'], 'speed_class': 'standard', 'title': 'RMBG 3.0'}
+PASS  enabled, image.matte lists it: named-only, CC-BY-NC-4.0, non-commercial, accepted-required, attributed, not the default
+      unnamed:   [] [] None [] unsupported_parameter No model offers the standard tier.
+PASS  a matte naming no model doesn't run on rmbg-3
+      unaccepted:   [] [] None [] policy_unmet RMBG 3.0 is under CC-BY-NC-4.0, whose terms bind each user: show them its notice and terms (https://creativecommons.org/licenses/by-nc/4.0/legalcode), and once they accept, list CC-BY-NC-4.0 in policy
+PASS  named without the licence accepted, it is refused (policy_unmet)
+      accepted: succeeded rmbg-3 [] ['mask', 'extract'] {'model_params': {'model': 'rmbg-3', 'x-gaea.worker': {'effective': {'seed': 0, 'x-fibo2.kind': 'softAlpha', 'x-fibo2.seed': 0}, 'lane': 'bf16', 'operation': 'image.matte', 'outputs': [{'media_type': 'image/png', 'name': 'mask', 'path': '/tmp/grm1/h/Caches/spool/jobs/job_32m0pq5x6013n4ht2nn2/outputs/worker/worker-1/out/matte-0.png'}], 'plugin': 'com.xocialize.gaea.fibo2', 'prepare_seconds': 3.119, 'seconds': 32.469, 'version': '0.3.1'}}, 'quality': 'standard', 'x-fibo2.kind': 'softAlpha', 'x-fibo2.seed': 0} []  
+PASS  named and accepted: it succeeds on rmbg-3 with a mask and an extract
+alpha vs mask (0, 0)
+PASS  the mask and the extract are the picture's size, the mask isn't blank, the extract's alpha is the mask
+      again: succeeded rmbg-3 [] ['mask', 'extract'] {'model_params': {'model': 'rmbg-3', 'x-gaea.worker': {'effective': {'seed': 0, 'x-fibo2.kind': 'softAlpha', 'x-fibo2.seed': 0}, 'lane': 'bf16', 'operation': 'image.matte', 'outputs': [{'media_type': 'image/png', 'name': 'mask', 'path': '/tmp/grm1/h/Caches/spool/jobs/job_acgdsp5m60t3j151zht0/outputs/worker/worker-1/out/matte-0.png'}], 'plugin': 'com.xocialize.gaea.fibo2', 'seconds': 34.934, 'version': '0.3.1'}}, 'quality': 'standard', 'x-fibo2.kind': 'softAlpha', 'x-fibo2.seed': 0} []  
+PASS  a second run gives the same mask
+      seeded:   [] [] None [] unsupported_parameter image.matte has no parameter 'seed'.
+PASS  seed is refused: image.matte has no such parameter
+[{'name': 'x-fibo2.seed', 'schema': {'default': 0, 'description': "The noise seed. 0, the model card's, gives the same matte for the same picture. Another one redraws a matte that came out broken (rare: an empty one, a dropped object).", 'maximum': 2147483647, 'minimum': 0, 'type': 'integer', 'x-mes-ui': {'advanced': True, 'label': 'Seed', 'widget': 'seed'}}, 'title': 'Seed'}]
+PASS  the offer declares x-fibo2.seed for rmbg-3: an integer from 0, default 0
+      seed7: succeeded rmbg-3 [] ['mask', 'extract'] {'model_params': {'model': 'rmbg-3', 'x-gaea.worker': {'effective': {'seed': 7, 'x-fibo2.kind': 'softAlpha', 'x-fibo2.seed': 7}, 'lane': 'bf16', 'operation': 'image.matte', 'outputs': [{'media_type': 'image/png', 'name': 'mask', 'path': '/tmp/grm1/h/Caches/spool/jobs/job_hhf63dvqtdv8qyhfqcad/outputs/worker/worker-1/out/matte-0.png'}], 'plugin': 'com.xocialize.gaea.fibo2', 'seconds': 35.969, 'version': '0.3.1'}}, 'quality': 'standard', 'x-fibo2.kind': 'softAlpha', 'x-fibo2.seed': 7} []  
+{'model_params': {'model': 'rmbg-3', 'x-gaea.worker': {'effective': {'seed': 7, 'x-fibo2.kind': 'softAlpha', 'x-fibo2.seed': 7}, 'lane': 'bf16', 'operation': 'image.matte', 'outputs': [{'media_type': 'image/png', 'name': 'mask', 'path': '/tmp/grm1/h/Caches/spool/jobs/job_hhf63dvqtdv8qyhfqcad/outputs/worker/worker-1/out/matte-0.png'}], 'plugin': 'com.xocialize.gaea.fibo2', 'seconds': 35.969, 'version': '0.3.1'}}, 'quality': 'standard', 'x-fibo2.kind': 'softAlpha', 'x-fibo2.seed': 7}
+PASS  x-fibo2.seed 7 in extensions: it succeeds, and the worker reports seed 7
+{'seed': 0, 'x-fibo2.kind': 'softAlpha', 'x-fibo2.seed': 0}
+PASS  with no seed sent the worker ran at 0
+PASS  seed 7 redraws the matte: its mask is not seed 0's
+      seed7-again: succeeded rmbg-3 [] ['mask', 'extract'] {'model_params': {'model': 'rmbg-3', 'x-gaea.worker': {'effective': {'seed': 7, 'x-fibo2.kind': 'softAlpha', 'x-fibo2.seed': 7}, 'lane': 'bf16', 'operation': 'image.matte', 'outputs': [{'media_type': 'image/png', 'name': 'mask', 'path': '/tmp/grm1/h/Caches/spool/jobs/job_za49tr2ktzz03kg43cdb/outputs/worker/worker-1/out/matte-0.png'}], 'plugin': 'com.xocialize.gaea.fibo2', 'seconds': 36.959, 'version': '0.3.1'}}, 'quality': 'standard', 'x-fibo2.kind': 'softAlpha', 'x-fibo2.seed': 7} []  
+PASS  seed 7 a second time gives the same mask
+      seed-negative:   [] [] None [] out_of_limits Extension x-fibo2.seed: $: below 0.0
+{'code': 'out_of_limits', 'message': 'Extension x-fibo2.seed: $: below 0.0', 'param': 'x-fibo2.seed', 'request_id': 'req_czbaxay2tj88'}
+PASS  x-fibo2.seed -1 is refused at submit, naming the extension
+      subject-alone:   [] [] None [] unsupported_parameter image.matte has no parameter 'subject'.
+PASS  with no segmenter on the server a subject is refused
+Installed Forge processing pack 0.2.2 (com.xocialize.gaea.forge), enabled.
+      subject: succeeded rmbg-3 [('subject', 'sam21-segment')] ['mask', 'extract'] {'model_params': {'model': 'rmbg-3', 'segmenter': 'sam21-segment', 'segmenter_score': 0.9608520865440369, 'x-gaea.worker': {'calls': 2, 'effective': {'seed': 0, 'x-fibo2.kind': 'softAlpha', 'x-fibo2.seed': 0}, 'lane': 'bf16', 'operation': 'image.matte', 'outputs': [{'media_type': 'image/png', 'name': 'mask', 'path': '/tmp/grm1/h/Caches/spool/jobs/job_s1c8wyf46bk73ym4defp/outputs/worker/worker-1/out/matte-0.png'}], 'plugin': 'com.xocialize.gaea.fibo2', 'prepare_seconds': 0.008, 'seconds': 48.893, 'version': '0.3.1'}}, 'quality': 'standard', 'subject': {'box': {'height': 0.6, 'width': 0.6, 'x': 0.2, 'y': 0.2}}, 'x-fibo2.kind': 'softAlpha', 'x-fibo2.seed': 0} []  
+PASS  with the Forge pack beside it, a subject runs: the segmenter is a helper and rmbg-3 makes the matte
+OK
+PASS  transcript com.xocialize.gaea.fibo2-0.3.1-2026-11-29T182954Z-4fd74c8f.gpp passes validate.py
+OK
+PASS  transcript com.xocialize.gaea.forge-0.2.2-2026-11-29T183326Z-860e9835.gpp passes validate.py
+budget 103.08 GB, charged 18.38 GB, free 84.70 GB; host 0.09 GB; 0 queued
+  com.xocialize.gaea.fibo2 0.3.1 pid 21951: declared 30.40 GB, phys_footprint 16.78 GB (peak 29.33 GB), worker says 18.66 GB, charged 17.00 GB lanes ["rmbg-3": "bf16"]
+  com.xocialize.gaea.forge 0.2.2 pid 23059: declared 2.85 GB, phys_footprint 1.38 GB (peak 1.38 GB), worker says 1.38 GB, charged 1.38 GB lanes ["sam21-segment": "fp16"]
+== 19 passed, 0 failed
