@@ -1,0 +1,12 @@
+moss-image-1-greedy: failed attempts 2 36.8s 36 chars | items[0].text must be nonempty text; after a retry: items[5].bbox must have positive width and height
+moss-image-1-sampled: enhanced attempts 2 34.2s 1976 chars | items[0].text must be nonempty text
+moss-image-2-greedy: enhanced attempts 1 13.1s 1700 chars 
+moss-image-2-sampled: enhanced attempts 1 12.5s 1645 chars 
+moss-image-3-greedy: enhanced attempts 1 14.4s 1782 chars 
+moss-image-3-sampled: enhanced attempts 1 14.7s 1724 chars 
+moss-image-4-greedy: enhanced attempts 1 5.6s 559 chars 
+moss-image-4-sampled: enhanced attempts 1 8.9s 1279 chars 
+moss-image-5-greedy: enhanced attempts 1 5.3s 609 chars 
+moss-image-5-sampled: enhanced attempts 1 5.7s 634 chars 
+moss-image-6-greedy: enhanced attempts 1 8.8s 1105 chars 
+moss-image-6-sampled: enhanced attempts 1 9.0s 1312 chars 

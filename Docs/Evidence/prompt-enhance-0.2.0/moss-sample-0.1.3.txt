@@ -1,0 +1,12 @@
+moss-image-1-greedy: enhanced attempts 1 15.1s 1413 chars 
+moss-image-1-sampled: enhanced attempts 2 29.1s 1747 chars | items[0].text must be nonempty text
+moss-image-2-greedy: enhanced attempts 1 11.2s 1589 chars 
+moss-image-2-sampled: enhanced attempts 1 11.0s 1513 chars 
+moss-image-3-greedy: enhanced attempts 1 9.6s 1099 chars 
+moss-image-3-sampled: enhanced attempts 1 9.8s 1065 chars 
+moss-image-4-greedy: enhanced attempts 1 5.8s 593 chars 
+moss-image-4-sampled: enhanced attempts 1 8.1s 1188 chars 
+moss-image-5-greedy: enhanced attempts 1 5.2s 583 chars 
+moss-image-5-sampled: enhanced attempts 1 5.4s 634 chars 
+moss-image-6-greedy: enhanced attempts 1 7.8s 903 chars 
+moss-image-6-sampled: enhanced attempts 1 8.2s 1032 chars 

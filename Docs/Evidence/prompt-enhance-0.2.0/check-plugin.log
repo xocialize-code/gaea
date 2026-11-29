@@ -1,0 +1,19 @@
+==> build gaea-plugin-check
+==> hidden: /Volumes/Satechi/Development/gaea-plugin-prompt-enhance/.build
+==> drive prompt-enhance.gaeaplugin over GPP
+PASS manifest com.xocialize.gaea.prompt-enhance 0.2.0, sha256 e63e7791c550…
+PASS signature: Developer ID, team CFZS6RXUCP, id com.xocialize.gaea.prompt-enhance, hardened runtime, requirement `anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] exists and certificate leaf[field.1.2.840.113635.100.6.1.13] exists and certificate leaf[subject.OU] = "CFZS6RXUCP"` satisfied
+PASS launched gaea-prompt-enhance-worker with launchRequirement (team CFZS6RXUCP, developerID), pid 40455
+PASS hello after 17 ms
+PASS hello matches the verified manifest (plugin, models, engine, manifest_sha256)
+PASS prepared qwen3.5-4b lane int4 in 0.88 s
+PASS x-gaea.prompt.enhance ran in 1.60 s (wall 1.60 s), 0 progress lines; outputs [{"name":"prompt","value":"A small red fox with a thick, fluffy tail stands amidst a field of deep, untouched white snow, its orange fur contrasting sharply against the pale ground. The animal is captured in a medium shot from a slightly low angle, looking directly at the viewer with bright, alert eyes. Snowflakes gently drift around its ears, and its paws are partially buried in the soft, powdery surface. The lighting is soft and diffused, typical of an overcast winter day, casting gentle shadows that define the texture of the fur and the undulating snowdrifts. The color palette is dominated by cool whites and grays, punctuated by the vibrant russet of the fox and the dark brown of its nose and ears. The scene is rendered in a realistic photographic style with a shallow depth of field, keeping the fox in sharp focus while the background blurs softly into a hazy, wintry landscape."},{"name":"outcome","value":"enhanced"},{"name":"attempts","value":1}]
+PASS memory report: worker says phys_footprint 2818820760 B; host read 2818820760 B now, peak 3451456152 B
+PASS shutdown: exit 0
+PASS session written to /Volumes/Satechi/Development/gaea-plugin-prompt-enhance/dist/check-session.gpp
+ALL PASS
+==> validate the session (tools/validate.py --transcript)
+OK
+==> control: the bare worker, outside its bundle, must not find a metallib
+control: the bare worker said hello, then: Failed to load the default metallib
+==> check passed

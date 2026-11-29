@@ -1,0 +1,26 @@
+# Prompt enhancer acceptance (AB-T-0370) 2026-11-29T17:42:04Z — Gaea 1.10.0, prompt-enhance 0.2.0, source github
+host: Mac17,14 Apple M5 Max, 128 GB, macOS 27.3
+PASS  add FLUX.2 Klein and Z-Image from GitHub
+PASS  add the prompt enhancer 0.2.0 by repo URL
+['qwen3.5-4b', 'qwen3.5-9b']
+PASS  image.enhance_prompt offers the backbones; image.generate declares prompt_enhance
+{"applied": true, "attempts": 1, "backbone": "qwen3.5-4b", "outcome": "enhanced", "profile": "flux2-klein", "seed": 42, "version": 2}
+PASS  klein-auto: enhanced, the helper called
+{"applied": false, "outcome": "passed_through", "profile": "flux2-klein", "version": 2}
+PASS  klein-detailed: passed_through, the helper not called
+{"applied": false, "outcome": "not_recommended", "profile": "z-image", "version": 2}
+PASS  zimage-auto: not_recommended, the helper not called
+{"applied": true, "attempts": 1, "backbone": "qwen3.5-4b", "outcome": "enhanced", "profile": "z-image", "seed": 42, "version": 2}
+PASS  zimage-on: enhanced, the helper called
+{"applied": false, "outcome": "off", "profile": "flux2-klein", "version": 2}
+PASS  klein-off: off, the helper not called
+{"bytes": 699, "href": "/mes/v0/jobs/job_97ybmk7yv65xx08t23jt/outputs/0", "index": 0, "kind": "data", "media_type": "application/json", "name": "enhanced", "sha256": "020d543e86c12d68b08ab2d5475e7554428a0fdb758ae0300874b76e33ad2b78", "value": {"applied": true, "prompt": "A small, fluffy fox with rust-orange fur and white-tipped tail trots energetically through a deep blanket of fresh, powdery snow
+PASS  image.enhance_prompt for Klein: the rewrite as data, the helper called
+PASS  the helper ran three times in all
+OK
+PASS  transcript com.xocialize.gaea.flux2-klein-0.5.0-2026-11-29T174257Z-659d741a.gpp passes validate.py
+OK
+PASS  transcript com.xocialize.gaea.prompt-enhance-0.2.0-2026-11-29T174254Z-0c2a607f.gpp passes validate.py
+OK
+PASS  transcript com.xocialize.gaea.z-image-0.2.2-2026-11-29T174309Z-efad7391.gpp passes validate.py
+== 13 passed, 0 failed
