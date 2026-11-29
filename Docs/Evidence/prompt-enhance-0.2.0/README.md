@@ -5,8 +5,8 @@ https://github.com/xocialize-code/gaea-plugin-prompt-enhance/releases/tag/v0.2.0
 CI; `prompt-enhance-0.2.0.gaeaplugin.zip` sha256 `845cf56f17da0be71ec4945633f6732110a33a58751173978408bcd30cb0625b`).
 
 This is step 1 of AB-T-0496, the plugin's half of AB-A-0300's second ask. An edit's instruction is still not rewritten
-through Gaea: the image normalizer stops every edit before it asks the enhancer (AB-A-0303, pixel-agency-normalizer
-0.4.1).
+through Gaea 1.10.0: its image normalizer (pixel-agency-normalizer 0.4.1) stops every edit before it asks the enhancer.
+mlx-apps released the change as 0.5.1 the same day (AB-A-0303), so what is left is a Gaea release that pins it.
 
 ## What changed
 
@@ -93,8 +93,8 @@ What made the difference (mlx-swift-lm 3.33, mlx-swift 0.33, or a busier GPU on 
 ## Not done
 
 - **An edit's instruction rewritten through Gaea.** Fibo's edit still reports `needs_vision` (checked above, as
-  expected). It needs the normalizer's change (AB-A-0303), then a Gaea release that pins it, then
-  `tools/acceptance-fibo-enhance.sh` with `EDIT=enhanced`.
+  expected, on Gaea 1.10.0). The normalizer's change is out as pixel-agency-normalizer 0.5.1 (AB-A-0303, 2026-11-29);
+  it needs a Gaea release that pins it, then `tools/acceptance-fibo-enhance.sh` with `EDIT=enhanced`.
 - **A run on Gaea 1.9.0.** The released 1.9.0 installs the bundle; no job ran on it.
 - **SenseNova's, MOSS-Image's, Qwen-Image's and Mage-Flow's profiles through Gaea.** `golden.sh` covers their text
   over GPP; Klein's, Z-Image's and Fibo's ran through Gaea.
