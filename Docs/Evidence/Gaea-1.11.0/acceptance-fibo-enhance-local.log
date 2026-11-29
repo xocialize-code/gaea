@@ -1,4 +1,4 @@
-# Fibo 2.0 prompt enhancement (AB-A-0300) 2026-11-29T18:41:27Z: Gaea 1.11.0, prompt-enhance from github, 8 steps at 512²
+# Fibo 2.0 prompt enhancement (AB-A-0300) 2026-11-29T19:03:05Z: Gaea 1.11.0, prompt-enhance from github, 8 steps at 512²
 host: Mac17,14 Apple M5 Max, 128 GB, macOS 27.3
 PASS  add Fibo 2.0 from GitHub
 Installed Prompt enhancer 0.2.0 (com.xocialize.gaea.prompt-enhance), enabled.
@@ -21,14 +21,24 @@ PASS  off: off, the helper not called
       on: succeeded enhanced fibo2 qwen3.5-9b attempts 1 ['prompt_rewritten'] 
 {"applied": true, "attempts": 1, "backbone": "qwen3.5-9b", "outcome": "enhanced", "profile": "fibo2", "seed": 42, "version": 1}
 PASS  on: enhanced, the helper called
-{"bytes": 3255, "href": "/mes/v0/jobs/job_n8agxf05tcvea6nz1028/outputs/0", "index": 0, "kind": "data", "media_type": "application/json", "name": "enhanced", "sha256": "bb7ef2699103aa52aafd2c16be377934e95210ef66189fa7cc3f453f5cd281f0", "value": {"applied": true, "prompt": "{\"short_description\":\"A 
+{"bytes": 3255, "href": "/mes/v0/jobs/job_0xma954pq3tdxkgwmp7n/outputs/0", "index": 0, "kind": "data", "media_type": "application/json", "name": "enhanced", "sha256": "bb7ef2699103aa52aafd2c16be377934e95210ef66189fa7cc3f453f5cd281f0", "value": {"applied": true, "prompt": "{\"short_description\":\"A 
 PASS  image.enhance_prompt for fibo-2-dev: the caption as data, the helper called
       edit: succeeded enhanced fibo2 qwen3.5-9b attempts 1 ['prompt_rewritten'] 
 {"applied": true, "attempts": 1, "backbone": "qwen3.5-9b", "outcome": "enhanced", "profile": "fibo2", "seed": 42, "version": 1}
 PASS  edit: enhanced, the helper called
       the instruction that ran: {"edit_instruction":"Change the sky to a deep red sunset."}
+      edit-off: succeeded off fibo2 None attempts None [] 
+{"applied": false, "outcome": "off", "profile": "fibo2", "version": 1}
+PASS  edit-off: off, the helper not called
+None []
+PASS  edit with prompt_enhance off: the instruction ran as typed, with no rewrite warning
+      edit-on: succeeded enhanced fibo2 qwen3.5-9b attempts 1 ['prompt_rewritten'] 
+{"applied": true, "attempts": 1, "backbone": "qwen3.5-9b", "outcome": "enhanced", "profile": "fibo2", "seed": 42, "version": 1}
+PASS  edit-on: enhanced, the helper called
+{'edit_instruction': 'Change the sky to a deep red sunset.'}
+PASS  edit with prompt_enhance on: what ran is the edit_instruction form
 OK
-PASS  transcript com.xocialize.gaea.fibo2-0.3.1-2026-11-29T184148Z-9cba199f.gpp passes validate.py
+PASS  transcript com.xocialize.gaea.fibo2-0.3.1-2026-11-29T190323Z-6f3f9a70.gpp passes validate.py
 OK
-PASS  transcript com.xocialize.gaea.prompt-enhance-0.2.0-2026-11-29T184131Z-070ff042.gpp passes validate.py
-== 13 passed, 0 failed
+PASS  transcript com.xocialize.gaea.prompt-enhance-0.2.0-2026-11-29T190308Z-6d4f430b.gpp passes validate.py
+== 17 passed, 0 failed

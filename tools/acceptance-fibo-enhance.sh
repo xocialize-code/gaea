@@ -9,8 +9,9 @@
 #   4. prompt_enhance off: the text as typed, the helper not called;
 #   5. prompt_enhance on: enhanced, the helper called;
 #   6. image.enhance_prompt for fibo-2-dev: the caption as data, the helper called;
-#   7. an edit's instruction: EDIT (needs_vision by default, the helper not called; enhanced once Gaea and the
-#      normalizer send a text-only edit to the helper, AB-A-0303);
+#   7. an edit's instruction: EDIT (needs_vision by default, the helper not called: Gaea up to 1.10.0. EDIT=enhanced
+#      from Gaea 1.11.0 with prompt-enhance 0.2.0, where the normalizer sends a text-only edit to the helper,
+#      AB-A-0303; then also the switch on an edit: off sends the instruction as typed, on rewrites it);
 #   8. every recorded GPP session passes the validator.
 #
 #   tools/acceptance-fibo-enhance.sh <short-work-dir> <evidence-dir>
@@ -139,6 +140,16 @@ assert $after - $before == 1"
 if [[ -f $OUT/auto.png ]]; then
   run edit "$(body edit $MODEL $SPDX "make the sky a deep red sunset" '{"seed":42}' "$EXT" "$(upload $OUT/auto.png)")" $EDIT $([[ $EDIT == enhanced ]] && print 1 || print 0)
   say "      the instruction that ran: $(py "import json; print(json.load(open('$OUT/job-edit.json'))['result']['effective'].get('instruction') or 'as typed')")"
+  if [[ $EDIT == enhanced ]]; then
+    # The switch on an edit (Gaea 1.11.0): off sends the instruction as typed, on asks for the rewrite.
+    run edit-off "$(body edit $MODEL $SPDX "make the sky a deep red sunset" '{"seed":42,"prompt_enhance":"off"}' "$EXT" "$(upload $OUT/auto.png)")" off 0
+    check "edit with prompt_enhance off: the instruction ran as typed, with no rewrite warning" py "
+import json; j = json.load(open('$OUT/job-edit-off.json')); e = j['result']['effective']; print(e.get('instruction'), [w['code'] for w in j.get('warnings', [])])
+assert e.get('instruction', 'make the sky a deep red sunset') == 'make the sky a deep red sunset' and not any(w['code'] == 'prompt_rewritten' for w in j.get('warnings', [])), j"
+    run edit-on "$(body edit $MODEL $SPDX "make the sky a deep red sunset" '{"seed":42,"prompt_enhance":"on"}' "$EXT" "$(upload $OUT/auto.png)")" enhanced 1
+    check "edit with prompt_enhance on: what ran is the edit_instruction form" py "
+import json; i = json.loads(json.load(open('$OUT/job-edit-on.json'))['result']['effective']['instruction']); print(i); assert list(i) == ['edit_instruction'] and i['edit_instruction'], i"
+  fi
 fi
 $CLI ledger > "$OUT/ledger.txt" 2>&1
 stop

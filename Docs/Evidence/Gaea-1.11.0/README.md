@@ -25,7 +25,8 @@ AB-T-0496 steps 2 and 3, and the host half of AB-T-0495.
     (`FillOfferTests`): the card's fact, the three operations, extend's inpainter rule. A fill by a real model waits
     for a plugin that declares it (gaea-plugin-fibo2, mlx-image's).
 - **Scripts.** `tools/acceptance-prompt-enhance.sh` has a Klein edit (`EDITS=no` skips it before 1.11.0);
-  `tools/acceptance-fill-offers.sh` takes Z-Image's latest release, not 0.2.1 by name.
+  `tools/acceptance-fill-offers.sh` takes Z-Image's latest release, not 0.2.1 by name;
+  `tools/acceptance-fibo-enhance.sh` with `EDIT=enhanced` also runs the edit with `prompt_enhance` off and on.
 
 ## Results before the release, on the local Release build
 
@@ -34,9 +35,9 @@ them, so no time here is a measurement.
 
 | Run | Result | Log |
 |---|---|---|
-| `swift test` | 123 passed | |
+| `swift test` (again after the version bump) | 123 passed | |
 | `tools/validate.py`, `tools/test_validator.py` | OK; 80 of 80 cases behave | |
-| Fibo's acceptance with `EDIT=enhanced` (Fibo 0.3.1, prompt-enhance 0.2.0) | 13 passed, 0 failed | [acceptance-fibo-enhance-local.log](acceptance-fibo-enhance-local.log) |
+| Fibo's acceptance with `EDIT=enhanced` and the switch on an edit (Fibo 0.3.1, prompt-enhance 0.2.0) | 17 passed, 0 failed (13 of 13 before the off and on checks were added) | [acceptance-fibo-enhance-local.log](acceptance-fibo-enhance-local.log) |
 | The enhancer's acceptance with the Klein edit (Klein 0.5.0, Z-Image 0.2.2, prompt-enhance 0.2.0) | 16 passed, 0 failed | [acceptance-prompt-enhance-local.log](acceptance-prompt-enhance-local.log) |
 | Fill offers (Z-Image 0.2.2 and 0.2.0, Klein 0.5.0, Forge 0.2.2) | 16 passed, 1 failed: the script's own check for Z-Image 0.2.1 by name, since fixed | [acceptance-fill-offers-local.log](acceptance-fill-offers-local.log) |
 | Conformance, the six G1 plugins | 46 passed, 0 failed, 75 skipped: Base 0.1 and Image 0.1 conform | [conformance-local.md](conformance-local.md), [conformance-plugins.txt](conformance-plugins.txt) |
@@ -48,6 +49,8 @@ What the runs show:
   `effective.instruction`, warns `prompt_rewritten` with `param: instruction`, lists `qwen3.5-9b` as a helper with
   the role `prompt_enhance`, and says `prompt_enhancement.outcome: enhanced`. `fibo-2-dev`'s offer on `image.edit`
   carries the normalizer's note about the rewrite.
+- **The switch works on an edit.** `prompt_enhance: off` ran the instruction as typed with no call to the helper;
+  `on` rewrote it.
 - **The edit is drawn as before**: at 1024² for a 512² picture and returned at 512², as on 1.10.0.
 - **Other models' edits go as typed.** A Klein edit under `auto` ran "make it night" unchanged and the helper wasn't
   called. Its report is now `no_instruction` (Klein's profile has nothing for edits); 1.10.0 said `needs_vision` for
