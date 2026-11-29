@@ -62,11 +62,25 @@ What the runs show:
   extend keeps the original's pixels, Z-Image is still not offered there, and conformance's IMAGE-001 and IMAGE-003
   pass.
 
+## The published release
+
+https://github.com/xocialize-code/gaea/releases/tag/v1.11.0 (`93ccaa8`; `Gaea-1.11.0.zip` sha256
+`8fed55548b67fb65aa9f5b001f8f89a849c1e87513310608b9e66e586ce249e6`). Downloaded and checked: the checksum matches,
+`spctl` says Notarized Developer ID, the staple validates, and the app reports 1.11.0.
+
+Through the published app, every plugin from GitHub. Both runs were announced on the fleet GPU lock
+(`bridge gpu announce --who gaea:acceptance`, AB-D-0307), which showed no other tenant when they started.
+
+| Run | Result | Log |
+|---|---|---|
+| Fibo's acceptance with `EDIT=enhanced` (Fibo 0.3.1, prompt-enhance 0.2.0) | 17 passed, 0 failed | [acceptance-fibo-enhance-released.log](acceptance-fibo-enhance-released.log) |
+| Fill offers, the fixed script (Z-Image 0.2.2 and 0.2.0, Klein 0.5.0, Forge 0.2.2) | 17 passed, 0 failed | [acceptance-fill-offers-released.log](acceptance-fill-offers-released.log) |
+
+The enhancer's own acceptance and conformance ran on the local build only.
+
 ## Not done
 
 - **A masked fill by a real model.** See above; AB-T-0495 stays open.
-- **The first fill-offers run's one failure wasn't rerun before the release**; its 16 functional checks passed, and
-  the log shows the version it tripped on.
 - **Conformance with every plugin** (`ALL=1`). The last full run is 1.9.0's.
 - **Audio, Video and Mesh** weren't run; the normalizer serves Image only.
 
