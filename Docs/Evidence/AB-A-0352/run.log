@@ -1,0 +1,63 @@
+# AB-A-0352 run 2026-11-29T22:15:36Z: Gaea 1.11.0, FLUX.2 Klein and Forge from GitHub, no model named in any job
+host: Mac17,14 Apple M5 Max, 128 GB, macOS 27.3
+## A. Default budget
+Installed FLUX.2 Klein 0.5.0 (com.xocialize.gaea.flux2-klein), enabled.
+Installed Forge processing pack 0.2.2 (com.xocialize.gaea.forge), enabled.
+on  com.xocialize.gaea.flux2-klein 0.5.0  FLUX.2 Klein  https://github.com/xocialize-code/gaea-plugin-flux2-klein
+on  com.xocialize.gaea.forge 0.2.2  Forge processing pack  https://github.com/xocialize-code/gaea-plugin-forge
+  image.generate limits {'max_count': 4, 'max_inputs': 4, 'max_megapixels': 16.777216} params ['aspect', 'count', 'megapixels', 'negative_prompt', 'output', 'quality', 'seed', 'size'] inputs [('prompt', True)]
+      klein-4b-rdm DEFAULT ['draft']  limits None
+      klein-4b  ['draft']  limits None
+      klein-4b-base  ['standard']  limits None
+      klein-4b-bonsai  ['standard'] named-only limits None
+  image.edit limits {'max_count': 1, 'max_inputs': 4, 'max_megapixels': 16.777216} params ['output', 'prompt_enhance', 'quality', 'seed', 'size', 'strength'] inputs [('images', True), ('instruction', True)]
+      klein-4b DEFAULT ['draft', 'standard', 'best']  limits None
+      klein-4b-base  ['standard']  limits None
+  image.fill limits {'max_count': 1, 'max_inputs': 4, 'max_megapixels': 16.777216} params ['output', 'quality', 'seed'] inputs [('image', True), ('mask', True), ('prompt', False)]
+      lama-inpaint DEFAULT ['draft', 'standard', 'best']  limits None
+      klein-4b  ['draft', 'standard', 'best']  limits None
+      klein-4b-base  ['standard']  limits None
+  image.erase limits {'max_count': 1, 'max_inputs': 1, 'max_megapixels': 4.194304} params ['output', 'quality'] inputs [('image', True), ('mask', True)]
+      lama-inpaint DEFAULT ['draft', 'standard', 'best']  limits None
+  image.extend limits {'max_count': 1, 'max_inputs': 4, 'max_megapixels': 16.777216} params ['canvas', 'output', 'quality', 'seed'] inputs [('image', True), ('prompt', False)]
+      lama-inpaint DEFAULT ['draft', 'standard', 'best']  limits None
+      klein-4b  ['draft', 'standard', 'best']  limits None
+      klein-4b-base  ['standard']  limits None
+### generate
+  gen-draft (26 s wall, GPU shared): succeeded | model klein-4b-rdm | lane bf16 | quality draft | prov.seed 11 | eff.seed 11 | out 1024 x 768 | worker size {'height': 768, 'width': 1024} | upscaled None | steps 1 | calls None | fallback None | rejected None | retries None | seam None | variant None | helpers [] | warnings [] | run_ms 21762 | error None 
+  gen-default (178 s wall, GPU shared): succeeded | model klein-4b-base | lane bf16 | quality standard | prov.seed 11 | eff.seed 11 | out 1024 x 768 | worker size {'height': 768, 'width': 1024} | upscaled None | steps 28 | calls None | fallback None | rejected None | retries None | seam None | variant None | helpers [] | warnings [] | run_ms 174534 | error None 
+  mask: black 682301 grey 91950 white 12181
+### fill, feathered mask
+  fill-prompt (44 s wall, GPU shared): succeeded | model klein-4b | lane bf16 | quality standard | prov.seed 3 | eff.seed 3 | out 1024 x 768 | worker size {'height': 768, 'width': 1024} | upscaled None | steps 4 | calls None | fallback None | rejected None | retries None | seam None | variant None | helpers [] | warnings [] | run_ms 39543 | error None 
+  fill-draft (38 s wall, GPU shared): succeeded | model klein-4b | lane bf16 | quality draft | prov.seed 3 | eff.seed 3 | out 1024 x 768 | worker size {'height': 768, 'width': 1024} | upscaled None | steps 4 | calls None | fallback None | rejected None | retries None | seam None | variant None | helpers [] | warnings [] | run_ms 38511 | error None 
+  fill-best (45 s wall, GPU shared): succeeded | model klein-4b | lane bf16 | quality best | prov.seed 3 | eff.seed 3 | out 1024 x 768 | worker size {'height': 768, 'width': 1024} | upscaled None | steps 4 | calls None | fallback None | rejected None | retries None | seam None | variant None | helpers [] | warnings [] | run_ms 44238 | error None 
+  fill-prompt and fill-draft: the same bytes
+  fill-prompt and fill-best: the same bytes
+  fill-noprompt (7 s wall, GPU shared): succeeded | model lama-inpaint | lane fp16 | quality standard | prov.seed None | eff.seed 3 | out 1024 x 768 | worker size None | upscaled None | steps None | calls None | fallback None | rejected None | retries None | seam None | variant lama | helpers [] | warnings [] | run_ms 924 | error None 
+  fill-prompt size 1024 x 768 | mean abs change by mask level: 0-0: 0.00 (max 0), 1-63: 2.88 (max 43), 64-127: 17.61 (max 113), 128-191: 35.73 (max 172), 192-254: 100.17 (max 248), 255-255: 160.29 (max 248)
+  fill-noprompt size 1024 x 768 | mean abs change by mask level: 0-0: 0.00 (max 0), 1-63: 0.94 (max 47), 64-127: 7.43 (max 112), 128-191: 15.37 (max 139), 192-254: 28.64 (max 199), 255-255: 46.64 (max 210)
+### sizes
+  fill-2k (62 s wall, GPU shared): succeeded | model klein-4b | lane bf16 | quality standard | prov.seed 3 | eff.seed 3 | out 2048 x 1536 | worker size {'height': 1536, 'width': 2048} | upscaled {'from': {'height': 768, 'width': 1024}, 'model': 'FlowUpscaler', 'passes': 1} | steps 4 | calls None | fallback None | rejected None | retries None | seam None | variant None | helpers [] | warnings [] | run_ms 61497 | error None 
+  fill-lama-4.3mp (11 s wall, GPU shared): succeeded | model lama-inpaint | lane fp16 | quality standard | prov.seed None | eff.seed 3 | out 2400 x 1800 | worker size None | upscaled None | steps None | calls None | fallback None | rejected None | retries None | seam None | variant lama | helpers [] | warnings [] | run_ms 10431 | error None 
+### extend
+  extend-prompt-right (58 s wall, GPU shared): succeeded | model klein-4b | lane bf16 | quality standard | prov.seed 3 | eff.seed 3 | out 1280 x 768 | worker size {'height': 768, 'width': 1280} | upscaled None | steps 4 | calls 2 | fallback None | rejected None | retries None | seam lama-inpaint | variant None | helpers [] | warnings [] | run_ms 58172 | error None 
+  extend-prompt-all (35 s wall, GPU shared): succeeded | model klein-4b | lane bf16 | quality standard | prov.seed None | eff.seed 3 | out 1280 x 1024 | worker size {'height': 1024, 'width': 1280} | upscaled {'from': {'height': 512, 'width': 640}, 'model': 'FlowUpscaler', 'passes': 1} | steps 4 | calls 3 | fallback lama-inpaint | rejected dark | retries None | seam None | variant None | helpers [] | warnings [('model_fallback', "FLUX.2 Klein 4B didn't paint the area usably twice; LaMa filled it instead.")] | run_ms 34723 | error None 
+  extend-noprompt-right (1 s wall, GPU shared): succeeded | model lama-inpaint | lane fp16 | quality standard | prov.seed None | eff.seed 3 | out 1280 x 768 | worker size None | upscaled None | steps None | calls None | fallback None | rejected None | retries None | seam None | variant lama | helpers [] | warnings [] | run_ms 1055 | error None 
+  extend-prompt-right size 1280 x 768 | the original inside it: max difference 0
+  extend-prompt-all size 1280 x 1024 | the original inside it: max difference 0
+  extend-noprompt-right size 1280 x 768 | the original inside it: max difference 0
+Workers:   com.xocialize.gaea.flux2-klein pid 36354, com.xocialize.gaea.forge pid 39394
+Memory:    48.25 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.17 GB
+## B. Budget 24 GB (three quarters of a 32 GB Mac)
+  b24-gen-draft (12 s wall, GPU shared): succeeded | model klein-4b-rdm | lane int8 | quality draft | prov.seed 5 | eff.seed 5 | out 1024 x 1024 | worker size {'height': 1024, 'width': 1024} | upscaled None | steps 1 | calls None | fallback None | rejected None | retries None | seam None | variant None | helpers [] | warnings [('lane_fallback', "Loaded klein-4b-rdm lane int8 (22.70 GB) instead of the default bf16 (25.90 GB), which doesn't fit in the memory free now.")] | run_ms 7669 | error None 
+  b24-fill-prompt (33 s wall, GPU shared): succeeded | model klein-4b | lane int8 | quality standard | prov.seed 3 | eff.seed 3 | out 1024 x 768 | worker size {'height': 768, 'width': 1024} | upscaled None | steps 4 | calls None | fallback None | rejected None | retries None | seam None | variant None | helpers [] | warnings [('lane_fallback', "Loaded klein-4b lane int8 (22.44 GB) instead of the default bf16 (25.64 GB), which doesn't fit in the memory free now.")] | run_ms 29691 | error None 
+  b24-extend-prompt (40 s wall, GPU shared): succeeded | model klein-4b | lane int8 | quality standard | prov.seed 3 | eff.seed 3 | out 1280 x 768 | worker size {'height': 768, 'width': 1280} | upscaled None | steps 4 | calls 2 | fallback None | rejected None | retries None | seam lama-inpaint | variant None | helpers [] | warnings [('lane_fallback', "Loaded klein-4b lane int8 (22.63 GB) instead of the default bf16 (25.83 GB), which doesn't fit in the memory free now.")] | run_ms 38559 | error None 
+Workers:   com.xocialize.gaea.flux2-klein pid 39924, com.xocialize.gaea.forge pid 40066
+Memory:    13.80 GB charged of 24.00 GB budget (--budget-bytes, for this launch); host 0.06 GB
+## B. Budget 18 GB (three quarters of a 24 GB Mac)
+  b18-gen-draft: REFUSED at submit: unsupported_parameter  | image.generate offers standard.
+  b18-fill-prompt (2 s wall, GPU shared): succeeded | model lama-inpaint | lane fp16 | quality standard | prov.seed None | eff.seed 3 | out 1024 x 768 | worker size None | upscaled None | steps None | calls None | fallback None | rejected None | retries None | seam None | variant lama | helpers [] | warnings [('prompt_ignored', "LaMa inpaint fills from the surrounding picture; the prompt isn't used.")] | run_ms 308 | error None 
+  b18-extend-prompt (1 s wall, GPU shared): succeeded | model lama-inpaint | lane fp16 | quality standard | prov.seed None | eff.seed 3 | out 1280 x 768 | worker size None | upscaled None | steps None | calls None | fallback None | rejected None | retries None | seam None | variant lama | helpers [] | warnings [('prompt_ignored', "LaMa inpaint extends from the picture itself; the prompt isn't used.")] | run_ms 1050 | error None 
+Workers:   com.xocialize.gaea.forge pid 40119
+Memory:    1.31 GB charged of 18.00 GB budget (--budget-bytes, for this launch); host 0.05 GB
+done 2026-11-29T22:25:44Z
