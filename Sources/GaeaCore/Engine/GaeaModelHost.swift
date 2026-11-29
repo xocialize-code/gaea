@@ -79,7 +79,8 @@ struct GaeaModelHost: ModelHost {
             defaults: .init(steps: param(all, suffix: ".steps")?.intValue, guidance: param(all, suffix: ".guidance")?.doubleValue),
             footprintBytes: defaultLane?.resolved.persistentBytes, downloaded: true, adapters: adapters.map(\.card),
             maxLayerCount: limits.compactMap(\.maxLayerCount).max(),
-            producesComposite: all.contains { $0.operation == "image.decompose" && $0.manifestOffer.supports?["composite"] == true })
+            producesComposite: all.contains { $0.operation == "image.decompose" && $0.manifestOffer.supports?["composite"] == true },
+            maskedEdit: all.contains { $0.operation == "image.edit" && $0.manifestOffer.supports?[GaeaEngine.maskedEditKey] == true })
     }
 
     /// What the offer's surface accepts of adapters (GPP-1 §4.3), in the normalizer's terms.

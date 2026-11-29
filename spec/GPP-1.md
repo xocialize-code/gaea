@@ -313,6 +313,18 @@ What Gaea advertises to MES clients. Each offer is one model for one operation:
     and neither is offered on those operations: one that re-generates the picture from the input at a strength and
     doesn't follow an instruction about a region (Z-Image), and one whose result isn't the same framing as its input,
     such as an editor that crops to a trained aspect ratio (Fibo 2.0, AB-A-0297);
+  - `masked_edit` (Gaea 1.11.0, AB-A-0299), for an `image.edit` model that takes a mask of its own. For `image.fill`
+    and `image.extend` Gaea then shows it no marker. The `run` for such a job is an `image.edit` whose inputs are
+    `images`, one picture as it is (for extend, the new canvas with its border filled from the edge pixels), and
+    `mask`, one PNG at that picture's size, white where the model is to repaint and black elsewhere (any pixel the
+    request's mask doesn't leave black is white); `instruction` is, on a fill, the request's prompt as typed (a sentence
+    asking for a seamless fill when there is none) and, on an extend, a sentence asking to continue the scene into the
+    masked area with the prompt in it; and `size` is the picture's, fitted to the offer's limits. The result
+    must be at that size or at the picture's own (within 2 % of the aspect ratio): Gaea brings it to the picture's
+    size and keeps it only inside the request's mask. A result at another framing, or a fill that hands the region
+    back unchanged, is retried once with the next seed and then done by the inpainter (`model_fallback`). A model
+    with this key is offered on fill and extend even when it also says `image_to_image`; `image.erase` still goes by
+    the marker, so there `image_to_image` decides. An `image.edit` with no `mask` input is an ordinary edit;
 - **the MES offer's own `supports` and `limits`** (Base §6.4, RFC 0003) go inside `model`, which is an MES
   `ModelOffer`, and Gaea serves them as given. An Audio offer declares there the facts and gates its profile names
   (Audio §4): `sample_rate` and `channels`, `languages`, `stream`, `seed: false` for an unseeded model, `voices` (a

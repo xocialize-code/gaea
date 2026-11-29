@@ -1,5 +1,7 @@
 import Foundation
+import GaeaProtocol
 import MESCore
+import PixelAgencyNormalizer
 import Testing
 @testable import GaeaCore
 
@@ -27,6 +29,52 @@ import Testing
         // Its own operations keep it.
         let edit = GaeaEngine.finishable(descriptor("image.edit", models), regenerators: ["z-image-turbo"], hasInpainter: false)
         #expect(edit?.models.count == 3)
+    }
+
+    /// A model that takes a mask of its own (`supports.masked_edit`, AB-A-0299) stays on fill and extend even when it
+    /// can't follow the marker (Fibo 2.0 crops to a trained aspect ratio). Erase still goes by the marker.
+    @Test func aMaskedEditorStaysOnFillAndExtendButNotErase() {
+        let models = [offer("lama-inpaint", tiers: QualityTier.allCases), offer("fibo-2-edit-turbo", namedOnly: true), offer("z-image-turbo", namedOnly: true)]
+        let regenerators: Set = ["fibo-2-edit-turbo", "z-image-turbo"], masked: Set = ["fibo-2-edit-turbo"]
+        for operation in ["image.fill", "image.extend"] {
+            let narrowed = GaeaEngine.finishable(descriptor(operation, models), regenerators: regenerators, maskedEditors: masked, hasInpainter: true)
+            #expect(narrowed?.models.map(\.id) == ["lama-inpaint", "fibo-2-edit-turbo"], "\(operation)")
+        }
+        let erase = GaeaEngine.finishable(descriptor("image.erase", models), regenerators: regenerators, maskedEditors: masked, hasInpainter: true)
+        #expect(erase?.models.map(\.id) == ["lama-inpaint"])
+        // Extend keeps its rule: no inpainter, no extend, masked editor or not. Fill with only a masked editor is offered.
+        let alone = [offer("fibo-2-edit-turbo", namedOnly: true)]
+        #expect(GaeaEngine.finishable(descriptor("image.extend", alone), regenerators: masked, maskedEditors: masked, hasInpainter: false) == nil)
+        #expect(GaeaEngine.finishable(descriptor("image.fill", alone), regenerators: masked, maskedEditors: masked, hasInpainter: false)?.models.count == 1)
+        // The key alone, with no image_to_image beside it, changes nothing here.
+        #expect(GaeaEngine.finishable(descriptor("image.erase", alone), regenerators: [], maskedEditors: masked, hasInpainter: true)?.models.count == 1)
+    }
+
+    /// The normalizer's fact comes from the key on the plugin's image.edit offer (`ModelCard.maskedEdit`).
+    @Test func theCardsMaskedEditFactComesFromTheEditOffersKey() throws {
+        func card(_ supports: [String: Bool]?) throws -> PixelAgencyNormalizer.ModelCard {
+            var json = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: repoRoot.appending(path: "examples/v1/manifest/z-image.json"))) as? [String: Any])
+            var offers = try #require(json["offers"] as? [[String: Any]])
+            let edit = try #require(offers.firstIndex { $0["operation"] as? String == "image.edit" })
+            offers[edit]["supports"] = supports
+            // The key on another operation's offer means nothing.
+            let generate = try #require(offers.firstIndex { $0["operation"] as? String == "image.generate" })
+            if supports == nil { offers[generate]["supports"] = ["masked_edit": true] }
+            json["offers"] = offers
+            let data = try JSONSerialization.data(withJSONObject: json)
+            let manifest = try JSONDecoder().decode(PluginManifest.self, from: data)
+            let plugin = InstalledPlugin(id: manifest.id, version: manifest.version, title: manifest.title, repo: manifest.repo, enabled: true,
+                                         trusted: true, bundle: URL(fileURLWithPath: "/nonexistent"), manifest: manifest, manifestData: data)
+            let model = try #require(manifest.offers[edit].modelID)
+            let routes = try manifest.offers.filter { $0.modelID == model }.map { offer in
+                PluginRoute(plugin: plugin, model: try #require(plugin.model(model)), manifestOffer: offer,
+                            offer: try JSONDecoder().decode(ModelOffer.self, from: JSONEncoder().encode(offer.model)))
+            }
+            return GaeaModelHost.card(try #require(routes.first), all: routes)
+        }
+        #expect(try card(["image_to_image": true, "masked_edit": true]).maskedEdit)
+        #expect(try !card(["image_to_image": true]).maskedEdit)
+        #expect(try !card(nil).maskedEdit)
     }
 
     @Test func withOnlyRegeneratorsTheOperationIsNotOffered() {

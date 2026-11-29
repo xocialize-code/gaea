@@ -9,7 +9,9 @@
 #   4. Z-Image (optional) under auto: not recommended, the helper not called; with prompt_enhance on: enhanced, called;
 #   5. prompt_enhance off: the text as typed (outcome off), the helper not called;
 #   6. image.enhance_prompt for Klein: the rewrite as data, called;
-#   7. the helper ran exactly three times (the plugin's recorded GPP sessions), and every session passes the validator.
+#   7. an edit by Klein under auto: no_instruction (its profile has none for edits), the helper not called, the
+#      instruction as typed, and no edit offer's notes promise a rewrite (from Gaea 1.11.0; EDITS=no skips it);
+#   8. the helper ran exactly three times (the plugin's recorded GPP sessions), and every session passes the validator.
 #
 #   tools/acceptance-prompt-enhance.sh <short-work-dir> <evidence-dir>
 #
@@ -101,6 +103,21 @@ check "image.enhance_prompt for Klein: the rewrite as data, the helper called" p
 import json; j = json.load(open('$OUT/job-preview.json')); assert j['outcome'] == 'succeeded', j.get('error')
 o = j['result']['outputs'][0]; print(json.dumps(o)[:400]); assert o.get('value', {}).get('applied') is True, o
 assert $after - $before == 1"
+# An edit by Klein (Gaea 1.11.0, pixel-agency-normalizer 0.5.1: the enhancer, not the normalizer, now decides about an
+# edit). Klein's profile has no instruction for edits (its tasks are textToImage alone), so the answer is
+# no_instruction: the instruction goes as typed and the helper isn't called. Before 1.11.0 the normalizer answered
+# needs_vision for every edit without asking; EDITS=no skips this for such a Gaea.
+if [[ ${EDITS:-yes} == yes ]]; then
+  mes -o "$OUT/klein-off.png" "http://127.0.0.1:$P$(py "import json; print(json.load(open('$OUT/job-klein-off.json'))['result']['outputs'][0]['href'])")"
+  UP=$(mes -X POST "http://127.0.0.1:$P/mes/v0/uploads" -H 'Content-Type: image/png' --data-binary @"$OUT/klein-off.png" | py "import json,sys; print(json.load(sys.stdin)['upload_id'])")
+  gen klein-edit "{\"operation\":\"image.edit\",\"model\":\"klein-4b\",\"params\":{\"seed\":42},\"inputs\":{\"images\":[{\"upload\":\"$UP\"}],\"instruction\":\"make it night\"}}" no_instruction 0
+  check "the Klein edit ran the instruction as typed, with no rewrite warning" py "
+import json; j = json.load(open('$OUT/job-klein-edit.json')); e = j['result']['effective']; print(e.get('instruction'), [w['code'] for w in j.get('warnings', [])])
+assert e.get('instruction', 'make it night') == 'make it night' and not any(w['code'] == 'prompt_rewritten' for w in j.get('warnings', [])), j"
+  check "no image.edit offer here says its instruction is rewritten: none of these models' profiles rewrites edits" py "
+import json; ops = {o['operation']: o for o in json.load(open('$OUT/operations.json'))['operations']}
+said = [m['id'] for m in ops['image.edit']['models'] if 'rewrites the instruction' in (m.get('notes') or '')]; assert not said, said"
+fi
 check "the helper ran three times in all" zsh -c "(( \$(cat $H/Logs/sessions/com.xocialize.gaea.prompt-enhance-*.gpp | grep -c '^H .*\"operation\":\"x-gaea.prompt.enhance\"') == 3 ))"
 $CLI ledger > "$OUT/ledger.txt"
 grep -F 'scheduler:' "$H.out" > "$OUT/scheduler.log"

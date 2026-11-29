@@ -76,6 +76,8 @@ MANIFEST_CASES = [
     (Z, setp(RES0 + ["peakBytes"], 1), "unexpected property 'peakBytes'", "computed field written into the lane"),
     (Z, delp(["models", 0, "package", "requirements"]), "missing required 'requirements'", "package without requirements"),
     (Z, setp(OFFER0 + ["operation"], "image.Generate"), "doesn't match", "operation id not profile.verb"),
+    (Z, setp(["offers", 1, "supports"], {"masked_edits": True}), "unexpected property 'masked_edits'", "a supports key GPP doesn't define"),
+    (Z, setp(["offers", 1, "supports"], {"masked_edit": "yes"}), "expected", "masked_edit not a boolean"),
     (Z, setp(OFFER0 + ["profile"], "audio"), "is not in profile audio", "operation outside its profile"),
     (Z, setp(OFFER0 + ["model", "id"], "flux-2-klein"), "is not in models[]", "offer of a model the plugin lacks"),
     (Z, setp(OFFER0 + ["lanes"], ["int2"]), "is not a lane of", "offer of a lane the model lacks"),

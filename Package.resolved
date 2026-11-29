@@ -1,5 +1,5 @@
 {
-  "originHash" : "8d305e011c7d44dc277dd90968dac3f308f5f68ffa581a677922dda7843d8e7b",
+  "originHash" : "eb3e43c9d4a00ed10c5c3ff479482d9c0059d1865964453321fdf778f9712e30",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -132,8 +132,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/xocialize/pixel-agency-normalizer.git",
       "state" : {
-        "revision" : "60837f50159de316cc33857f243013b436e693d8",
-        "version" : "0.4.1"
+        "revision" : "b85b400d170fd0a715a1654390c05dcc07cda0b3",
+        "version" : "0.5.1"
       }
     },
     {

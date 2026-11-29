@@ -84,9 +84,14 @@ public struct GaeaPromptEnhancer: PromptEnhancing {
     /// it from the words alone (`text_only_tasks`, Fibo 2.0's edit instruction), a prompt that is already JSON where
     /// the profile passes those through, then under `auto` the policy and the detailed-prompt length.
     public func skip(_ prompt: String, profile: PromptProfile, task: PromptTask, always: Bool) -> PromptOutcome? {
-        guard let facts = snapshot.withLock({ $0.profiles.first { $0.0.id == profile.id }?.1 }) else { return nil }
+        guard let facts = snapshot.withLock({ $0.profiles.first { $0.0.id == profile.id }?.1 }) else { return Self.decision(unknownProfile: task) }
         return Self.decision(prompt, facts: facts, task: task, always: always)
     }
+
+    /// The answer for a profile no enabled plugin states any more (the plugin went away since the normalizer read it).
+    /// From pixel-agency-normalizer 0.5.0 the enhancer alone keeps an edit from a rewriter that can't see the picture,
+    /// so with no facts to say otherwise an edit goes as typed. A prompt is left to `enhance`, which fails softly.
+    static func decision(unknownProfile task: PromptTask) -> PromptOutcome? { task.needsVision ? .needsVision : nil }
 
     static func decision(_ prompt: String, facts: PluginManifest.PromptProfile, task: PromptTask, always: Bool) -> PromptOutcome? {
         guard facts.tasks.contains(task.rawValue) else { return .noInstruction }

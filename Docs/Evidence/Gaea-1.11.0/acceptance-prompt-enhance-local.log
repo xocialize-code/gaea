@@ -1,0 +1,31 @@
+# Prompt enhancer acceptance (AB-T-0370) 2026-11-29T18:47:37Z — Gaea 1.11.0, prompt-enhance 0.2.0, source github
+host: Mac17,14 Apple M5 Max, 128 GB, macOS 27.3
+PASS  add FLUX.2 Klein and Z-Image from GitHub
+PASS  add the prompt enhancer 0.2.0 by repo URL
+['qwen3.5-4b', 'qwen3.5-9b']
+PASS  image.enhance_prompt offers the backbones; image.generate declares prompt_enhance
+{"applied": true, "attempts": 1, "backbone": "qwen3.5-4b", "outcome": "enhanced", "profile": "flux2-klein", "seed": 42, "version": 2}
+PASS  klein-auto: enhanced, the helper called
+{"applied": false, "outcome": "passed_through", "profile": "flux2-klein", "version": 2}
+PASS  klein-detailed: passed_through, the helper not called
+{"applied": false, "outcome": "not_recommended", "profile": "z-image", "version": 2}
+PASS  zimage-auto: not_recommended, the helper not called
+{"applied": true, "attempts": 1, "backbone": "qwen3.5-4b", "outcome": "enhanced", "profile": "z-image", "seed": 42, "version": 2}
+PASS  zimage-on: enhanced, the helper called
+{"applied": false, "outcome": "off", "profile": "flux2-klein", "version": 2}
+PASS  klein-off: off, the helper not called
+{"bytes": 699, "href": "/mes/v0/jobs/job_mt4hdeswysprn28pxq2z/outputs/0", "index": 0, "kind": "data", "media_type": "application/json", "name": "enhanced", "sha256": "020d543e86c12d68b08ab2d5475e7554428a0fdb758ae0300874b76e33ad2b78", "value": {"applied": true, "prompt": "A small, fluffy fox with rust-orange fur and white-tipped tail trots energetically through a deep blanket of fresh, powdery snow
+PASS  image.enhance_prompt for Klein: the rewrite as data, the helper called
+{"applied": false, "outcome": "no_instruction", "profile": "flux2-klein", "version": 2}
+PASS  klein-edit: no_instruction, the helper not called
+None []
+PASS  the Klein edit ran the instruction as typed, with no rewrite warning
+PASS  no image.edit offer here says its instruction is rewritten: none of these models' profiles rewrites edits
+PASS  the helper ran three times in all
+OK
+PASS  transcript com.xocialize.gaea.flux2-klein-0.5.0-2026-11-29T184743Z-ad2193c9.gpp passes validate.py
+OK
+PASS  transcript com.xocialize.gaea.prompt-enhance-0.2.0-2026-11-29T184740Z-256b3a73.gpp passes validate.py
+OK
+PASS  transcript com.xocialize.gaea.z-image-0.2.2-2026-11-29T184751Z-26a65ba6.gpp passes validate.py
+== 16 passed, 0 failed

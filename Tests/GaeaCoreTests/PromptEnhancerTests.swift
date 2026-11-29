@@ -47,6 +47,26 @@ import Testing
         #expect(GaeaPromptEnhancer.decision("make the sky red", facts: generateOnly, task: .imageEdit, always: true) == .noInstruction)
     }
 
+    /// pixel-agency-normalizer 0.5.0 asks the enhancer whether a profile rewrites edits at all, with a probe: the text
+    /// "edit", `always`. Anything but needs_vision or no_instruction means it does, and then `image.edit` declares
+    /// `prompt_enhance`. So the answer has to come from the profile's facts, whatever the text is (AB-A-0303).
+    @Test func theNormalizersEditProbeIsAnsweredFromTheProfileAlone() {
+        var fibo = Self.facts(.recommended, words: nil, structured: true)
+        fibo.tasks = ["imageEdit", "textToImage"]
+        fibo.textOnlyTasks = ["imageEdit"]
+        #expect(GaeaPromptEnhancer.decision("edit", facts: fibo, task: .imageEdit, always: true) == nil)                 // rewrites edits
+        var klein = Self.facts(.recommended)
+        klein.tasks = ["imageEdit", "textToImage"]                                                                       // an edit task that needs the picture
+        #expect(GaeaPromptEnhancer.decision("edit", facts: klein, task: .imageEdit, always: true) == .needsVision)
+        #expect(GaeaPromptEnhancer.decision("edit", facts: Self.facts(.recommended), task: .imageEdit, always: true) == .noInstruction)
+        // prompt-enhance 0.1.x states no text_only_tasks: every edit still goes as typed, as before the normalizer asked.
+        fibo.textOnlyTasks = nil
+        #expect(GaeaPromptEnhancer.decision("edit", facts: fibo, task: .imageEdit, always: true) == .needsVision)
+        // A profile no plugin states any more: an edit goes as typed, a prompt is left to the helper.
+        #expect(GaeaPromptEnhancer.decision(unknownProfile: .imageEdit) == .needsVision)
+        #expect(GaeaPromptEnhancer.decision(unknownProfile: .textToImage) == nil)
+    }
+
     @Test func wordsCountIdeographsTwoToAWord() {
         #expect(GaeaPromptEnhancer.wordCount("a red fox") == 3)
         #expect(GaeaPromptEnhancer.wordCount("一只红狐狸") == 3)

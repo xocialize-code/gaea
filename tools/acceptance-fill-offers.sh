@@ -2,7 +2,7 @@
 # AB-A-0267's acceptance (Gaea 1.7.1): image.fill, image.extend and image.erase are offered only with models this
 # server can finish them with.
 #
-#   A. Only Z-Image 0.2.1 (its edit offers say supports.image_to_image):
+#   A. Only Z-Image's latest release, 0.2.1 or later (its edit offers say supports.image_to_image):
 #      - image.fill and image.extend aren't offered, and a fill naming z-image-turbo is refused when it arrives;
 #      - image.generate and image.edit by name still run.
 #   B. Only Z-Image 0.2.0 from GitHub (no flag): image.extend isn't offered (no inpainter); image.fill still lists it,
@@ -69,10 +69,10 @@ m = Image.new('L', (w, h), 0); ImageDraw.Draw(m).rectangle([300, 170, 480, 350],
 PYEOF
 FILL() { print -r -- '{"operation":"image.fill","model":"'$1'","inputs":{"image":{"upload":"'$2'"},"mask":{"upload":"'$3'"},"prompt":"a bright red apple"},"params":{"seed":3}}' }
 
-# A. Only Z-Image 0.2.1.
+# A. Only Z-Image's latest release (0.2.1 or later).
 start a 17681
 add $ORG/gaea-plugin-z-image
-check "A: Z-Image 0.2.1 is installed" zsh -c "GAEA_HOME=$H $CLI plugins | grep -q 'com.xocialize.gaea.z-image 0.2.1'"
+check "A: Z-Image 0.2.1 or later is installed" zsh -c "GAEA_HOME=$H $CLI plugins | grep -Eq 'com.xocialize.gaea.z-image (0\.2\.[1-9]|0\.[3-9]|[1-9])'"
 ops ops-a
 check "A: with only Z-Image, image.fill, image.extend and image.erase aren't offered" test "$(models_of ops-a image.fill) $(models_of ops-a image.extend) $(models_of ops-a image.erase)" = "- - -"
 check "A: image.edit still offers both models by name" test "$(models_of ops-a image.edit)" = "z-image z-image-turbo"
