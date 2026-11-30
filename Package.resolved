@@ -1,5 +1,5 @@
 {
-  "originHash" : "eb3e43c9d4a00ed10c5c3ff479482d9c0059d1865964453321fdf778f9712e30",
+  "originHash" : "10a4f1b1baa0a8f3ab6dd4ec6a35f58d6135220a0a5998f53a483648ac65ff35",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -105,8 +105,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/xocialize/media-engine-spec.git",
       "state" : {
-        "revision" : "1022d6f7d5eca18745c1c7f37f88be15f2b9c1ec",
-        "version" : "0.15.0"
+        "revision" : "18f2dc2e766c13564dabd4765ce68b3dd8d3ea39",
+        "version" : "0.17.0"
       }
     },
     {
@@ -132,8 +132,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/xocialize/pixel-agency-normalizer.git",
       "state" : {
-        "revision" : "b85b400d170fd0a715a1654390c05dcc07cda0b3",
-        "version" : "0.5.1"
+        "revision" : "38f3b03dee8b052b47b4f1dce1262e0bff435f96",
+        "version" : "0.6.0"
       }
     },
     {

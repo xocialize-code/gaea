@@ -1,6 +1,7 @@
 import Foundation
 import GaeaOperator
 import GaeaProtocol
+import MESEngineKit
 import Testing
 @testable import GaeaCore
 
@@ -132,5 +133,44 @@ import Testing
         let preview = try Self.preview(budget: 24_000_000_000)
         let text = try #require(GaeaHost.json(preview))
         #expect(try JSONDecoder().decode(StarterPreview.self, from: Data(text.utf8)) == preview)
+    }
+}
+
+/// What ran, in a result (MES Base §10.1, RFC 0012; AB-T-0729): each model call reports the stored precision of the
+/// lane that ran and the licence of its port's code, read from the plugin's manifest.
+@Suite struct WhatRanTests {
+    static func plugin(_ name: String) throws -> InstalledPlugin {
+        let data = try Data(contentsOf: repoRoot.appending(path: "Tests/Fixtures/manifests/\(name).json"))
+        let manifest = try JSONDecoder().decode(PluginManifest.self, from: data)
+        return InstalledPlugin(id: manifest.id, version: manifest.version, title: manifest.title, repo: manifest.repo, enabled: true,
+                               trusted: true, bundle: URL(fileURLWithPath: "/nonexistent"), manifest: manifest, manifestData: data)
+    }
+
+    static func ran(lane: String) -> WorkerJobResult {
+        WorkerJobResult(result: [:], lane: lane, fellBackFrom: nil, fallbackMessage: nil, requeued: false)
+    }
+
+    @Test func aCallReportsItsLanesQuantAndThePortsLicence() throws {
+        let klein = try Self.plugin("flux2-klein-0.5.0")
+        var output = RunOutput(outputs: [], effective: [:])
+        GaeaEngine.attach(Self.ran(lane: "int8"), plugin: klein, model: "klein-4b", operation: "image.edit", to: &output)
+        #expect(output.quants == ["klein-4b": "int8"])
+        #expect(output.portLicenses == ["klein-4b": "MIT"])
+        #expect(output.revisions == ["klein-4b": "0.5.0"])
+        // A lane that states no quant reports none, and still its port's licence.
+        var bonsai = RunOutput(outputs: [], effective: [:])
+        GaeaEngine.attach(Self.ran(lane: "ternary"), plugin: klein, model: "klein-4b-bonsai", operation: "image.generate", to: &bonsai)
+        let declared = klein.model("klein-4b-bonsai")?.lanes.first?.resolved.quant?.rawValue
+        #expect(bonsai.quants["klein-4b-bonsai"] == declared)
+        #expect(bonsai.portLicenses["klein-4b-bonsai"] != nil)
+    }
+
+    /// The offer a client reads carries the port's licence too, outside the licence object.
+    @Test func anOfferCarriesThePortsLicence() throws {
+        let forge = try Self.plugin("forge-0.2.2")
+        let lama = try #require(forge.model("lama-inpaint"))
+        let offer = PluginOffers.offer(lama)
+        #expect(offer.portLicense == lama.package.license.portCodeLicense.identifier)
+        #expect(offer.license.spdx == lama.package.license.weightLicense.identifier)
     }
 }

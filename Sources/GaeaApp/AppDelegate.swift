@@ -212,8 +212,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func show(update status: GaeaUpdater.Status) {
-        let notice = GaeaHost.updateNotice(status)
-        let summary = notice.map { "\(modeSummary)\n\($0)" + (status.staged == nil ? " · Settings › Updates" : "") } ?? modeSummary
+        // The console's own place for it (MESEngineUI 0.16.0, AB-A-0305): a banner above every page, a mark on the
+        // menu-bar icon and a menu item, each opening Settings on Updates. A rollback in progress keeps to the status
+        // card, where every state of the updater is still said in words.
+        let version = status.rollingBack ? nil : status.staged ?? status.latest
+        let update = version.map {
+            EngineUpdate(version: $0, publishedAt: status.latestPublishedAt, url: status.latestURL.flatMap(URL.init(string:)))
+        }
+        if console.engineUpdate != update { console.engineUpdate = update }
+        let staged = update != nil && status.staged != nil
+        if console.engineUpdateStaged != staged { console.engineUpdateStaged = staged }
+        if console.onEngineUpdate == nil { console.onEngineUpdate = { [weak self] in self?.showUpdates(nil) } }
+        let notice = update == nil ? GaeaHost.updateNotice(status) : nil
+        let summary = notice.map { "\(modeSummary)\n\($0)" } ?? modeSummary
         if console.modeSummary != summary { console.modeSummary = summary }
         let title = status.staged == nil ? status.latest.map { "Update to Gaea \($0)…" } ?? "Check for Updates…" : "Updates…"
         if updateItem?.title != title { updateItem?.title = title }
@@ -243,6 +254,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             _ = try? await host.scheduler.run(job) { _ in }
         }
         await host?.manager.checkForUpdates()
+        // Gaea's own update, as the running app shows it: the console's banner when a newer release is out.
+        if let host { await host.updater.check(); show(update: await host.updater.status()) }
         await console.refreshModels()
         await console.refreshPlugins()
         await system.sampleNow()

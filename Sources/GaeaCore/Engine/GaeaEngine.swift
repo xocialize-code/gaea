@@ -137,6 +137,7 @@ public struct GaeaEngine: MediaEngine {
                 let id = descriptor.models[i].id
                 if let route = served.first(where: { $0.model.id == id }) {
                     descriptor.models[i].license = route.offer.license
+                    descriptor.models[i].portLicense = route.offer.portLicense
                     // The operator's caps (Gaea 1.5.0) as the model's own limits, which clients and validate read.
                     if let capped = route.offer.limits, route.offer.limits != nil {
                         descriptor.models[i].limits = Self.narrower(descriptor.models[i].limits, capped)
@@ -507,6 +508,12 @@ public struct GaeaEngine: MediaEngine {
             output.warnings.append(Warning(code: "lane_fallback", message: message, param: Self.laneExtension))
         }
         output.revisions[model] = plugin.version
+        // What ran (MES Base §10.1, RFC 0012; AB-A-0357): the stored precision of the lane's weights, which is the lane's
+        // `resolved.quant` and not its id (`bf16-lowmem` is `bf16`), and the licence of the port's code.
+        if let declared = plugin.model(model) {
+            if let quant = declared.lanes.first(where: { $0.id == ran.lane })?.resolved.quant { output.quants[model] = quant.rawValue }
+            output.portLicenses[model] = declared.package.license.portCodeLicense.identifier
+        }
     }
 
     /// The normalizer's model calls on the result: the first call's worker facts under `x-gaea.worker` (with `calls` and
@@ -522,6 +529,9 @@ public struct GaeaEngine: MediaEngine {
                 output.warnings.append(warning)
             }
             for (model, revision) in one.revisions { output.revisions[model] = revision }
+            // Every call's, the helpers' too: a prompted extend runs its edit model and then the inpainter over the seam.
+            for (model, quant) in one.quants { output.quants[model] = quant }
+            for (model, license) in one.portLicenses { output.portLicenses[model] = license }
         }
         var worker = RunOutput(outputs: [], effective: [:])
         attach(first.ran, plugin: first.route.plugin, model: first.route.model.id, operation: first.route.operation, to: &worker)
@@ -720,6 +730,8 @@ struct PluginOffers: Sendable {
         var offer = ModelOffer(id: model.id, title: model.title, license: license, memoryClass: memory, speedClass: .standard,
                                qualityTiers: [.draft, .standard, .best])
         offer.namedOnly = permissive ? nil : true
+        // The port's code licence, so a client can show it before a job runs. It takes no part in notices or policy.
+        offer.portLicense = declared.portCodeLicense.identifier
         return offer
     }
 
@@ -738,6 +750,8 @@ struct PluginOffers: Sendable {
                       var offer = try? JSONDecoder().decode(ModelOffer.self, from: JSONEncoder().encode(manifestOffer.model))
                 else { continue }
                 if Self.offer(model).namedOnly == true { offer.namedOnly = true }
+                // The port's code licence comes from the package, whatever the offer wrote (MES Base §6, RFC 0012).
+                offer.portLicense = Self.offer(model).portLicense
                 var route = PluginRoute(plugin: plugin, model: model, manifestOffer: manifestOffer, offer: offer)
                 if let controls {
                     route.model = controls.applying(to: model, plugin: plugin.id)

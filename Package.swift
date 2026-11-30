@@ -22,9 +22,9 @@ let package = Package(
         .library(name: "GaeaCore", targets: ["GaeaCore"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/xocialize/media-engine-spec.git", from: "0.15.0"),
+        .package(url: "https://github.com/xocialize/media-engine-spec.git", from: "0.17.0"),
         // The Image profile's host half, MLX-free: operation table, validation, plans (AB-T-0359, G-20).
-        .package(url: "https://github.com/xocialize/pixel-agency-normalizer.git", from: "0.5.1"),
+        .package(url: "https://github.com/xocialize/pixel-agency-normalizer.git", from: "0.6.0"),
         // GaeaProtocol only: the MLX-free manifest types and GPP vocabulary. Its MLXToolKit is the only engine code
         // the host links.
         .package(url: "https://github.com/xocialize-code/gaea-plugin-kit.git", from: "0.16.0"), // a prompt profile's text_only_tasks
