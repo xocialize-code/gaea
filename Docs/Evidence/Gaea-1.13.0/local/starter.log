@@ -1,0 +1,55 @@
+# The starter set (AB-T-0731, G-33) 2026-11-30T02:46:06Z: Gaea 1.13.0, plugins from GitHub
+host: Mac17,14 Apple M5 Max, 128 GB, macOS 27.3
+## A. An empty server on an empty models root
+{'com.xocialize.gaea.flux2-klein': ('0.5.0', 12490076), 'com.xocialize.gaea.forge': ('0.2.2', 88410451)}
+PASS  A: gaea starter offers both plugins, each to add, with its release and bundle size
+PASS  A: every set model fits the default budget on its default lane, with weights to download
+PASS  A: it says what an add downloads, and installs nothing
+Installing FLUX.2 Klein 0.5.0…
+Installed FLUX.2 Klein 0.5.0 (com.xocialize.gaea.flux2-klein), enabled.
+Installing Forge processing pack 0.2.2…
+Installed Forge processing pack 0.2.2 (com.xocialize.gaea.forge), enabled.
+on  com.xocialize.gaea.flux2-klein 0.5.0  FLUX.2 Klein  https://github.com/xocialize-code/gaea-plugin-flux2-klein
+on  com.xocialize.gaea.forge 0.2.2  Forge processing pack  https://github.com/xocialize-code/gaea-plugin-forge
+PASS  A: gaea starter add --no-weights installs both plugins
+PASS  A: and downloads no weights
+lama-inpaint fp16: downloaded 0.2 GB in 6 s.
+/Volumes/DEV_VOL1/Evidence/gaea-starter/root-c/models--mlx-community--LaMa-fp32
+PASS  A: gaea plugins fetch downloads LaMa under the models root
+budget 103.08 GB, charged 0.05 GB, free 103.03 GB; host 0.11 GB; 0 queued
+  com.xocialize.gaea.forge 0.2.2 pid 71815: declared 0.00 GB, phys_footprint 0.05 GB (peak 0.05 GB), worker says ?, charged 0.05 GB lanes [:]
+PASS  A: and loads nothing: no worker is charged a model
+PASS  A: a second fetch finds the weights there
+PASS  A: the preview now says installed, LaMa's weights there, Klein's still to download
+PASS  A: a plugin that isn't in the set is refused
+## B. A models root that has the set's weights
+Installing FLUX.2 Klein 0.5.0…
+Installed FLUX.2 Klein 0.5.0 (com.xocialize.gaea.flux2-klein), enabled.
+Installing Forge processing pack 0.2.2…
+Installed Forge processing pack 0.2.2 (com.xocialize.gaea.forge), enabled.
+PASS  B: gaea starter add installs both and has no weights to download
+PASS  B: the set is complete: nothing to add
+      b-fill: succeeded klein-4b [] 
+klein-4b []
+PASS  B: a Fill with a prompt, no model named, runs on klein-4b
+PASS  B:   and warns nothing about the prompt
+      b-generate: succeeded klein-4b-rdm [] 
+klein-4b-rdm []
+PASS  B: a draft Generate, no model named, runs on klein-4b-rdm
+## C. A 24 GB budget (three quarters of a 32 GB Mac)
+PASS  C: Klein is offered on its int8 lane, 22.7 GB
+## D. An 18 GB budget (three quarters of a 24 GB Mac)
+PASS  D: the set says Klein isn't offered here, and what it needs
+PASS  D: no Klein model fits; LaMa does
+FLUX.2 Klein isn't offered here: it needs a memory budget of 20.5 GB, and this server's is 18.0 GB.
+Installing Forge processing pack 0.2.2…
+Installed Forge processing pack 0.2.2 (com.xocialize.gaea.forge), enabled.
+PASS  D: gaea starter add installs Forge alone, and says why Klein is left out
+FLUX.2 Klein isn't offered here: it needs a memory budget of 20.5 GB, and this server's is 18.0 GB.
+Installing FLUX.2 Klein 0.5.0…
+FLUX.2 Klein needs a memory budget of 20.5 GB, and this server's is 18.0 GB: it isn't part of the starter set here.
+PASS  D: adding Klein by id is refused, naming the budget it needs
+      d-fill: succeeded lama-inpaint ['prompt_ignored'] 
+PASS  D: a Fill with a prompt runs on LaMa and warns prompt_ignored (the limit AB-A-0359 is for)
+
+21 passed, 0 failed

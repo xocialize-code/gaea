@@ -1,0 +1,6 @@
+on  com.xocialize.gaea.flux2-klein 0.5.0  FLUX.2 Klein  https://github.com/xocialize-code/gaea-plugin-flux2-klein
+on  com.xocialize.gaea.forge 0.2.2  Forge processing pack  https://github.com/xocialize-code/gaea-plugin-forge
+on  com.xocialize.gaea.mage-vl 0.1.2  Mage-VL  https://github.com/xocialize-code/gaea-plugin-mage-vl
+on  com.xocialize.gaea.prompt-enhance 0.2.0  Prompt enhancer  https://github.com/xocialize-code/gaea-plugin-prompt-enhance
+on  com.xocialize.gaea.qwen-image 0.2.2  Qwen-Image  https://github.com/xocialize-code/gaea-plugin-qwen-image
+on  com.xocialize.gaea.z-image 0.2.2  Z-Image  https://github.com/xocialize-code/gaea-plugin-z-image

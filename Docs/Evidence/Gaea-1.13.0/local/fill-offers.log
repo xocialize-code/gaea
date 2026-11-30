@@ -1,0 +1,40 @@
+# Fill offers acceptance (AB-A-0267) 2026-11-30T02:46:45Z: Gaea 1.13.0, plugins from GitHub
+host: Mac17,14 Apple M5 Max, 128 GB, macOS 27.3
+Installed Z-Image 0.2.2 (com.xocialize.gaea.z-image), enabled.
+PASS  A: Z-Image 0.2.1 or later is installed
+PASS  A: with only Z-Image, image.fill, image.extend and image.erase aren't offered
+PASS  A: image.edit still offers both models by name
+{"error":{"code":"unknown_operation","message":"No operation image.fill on this engine.","param":"operation","request_id":"req_q7skdcjf4tq5"}}
+PASS  A: a fill naming z-image-turbo is refused when it arrives (4xx)
+      a-edit: succeeded z-image-turbo [] 
+PASS  A: image.edit by name still runs
+Installed Z-Image 0.2.0 (com.xocialize.gaea.z-image), enabled.
+PASS  B: with Z-Image 0.2.0 and no inpainter, image.extend isn't offered
+PASS  B: image.fill still lists it (the release says nothing about its edit)
+      b-fill: failed None [] This step needs the server's inpainting model, and none is enabled: the edit model left the area unpainted twice (or the step is an extend's seam or a scratch repair), and LaMa, which fills it instead
+{'code': 'model_unavailable', 'job': 'job_18mt889bzqrm7g1q2qrj', 'message': "This step needs the server's inpainting model, and none is enabled: the edit model left the area unpainted twice (or the step is an extend's seam or a scratch repair), and LaMa, which fills it instead, comes with gaea-plugin-forge."}
+PASS  B: the fill fails saying the inpainting model is what's missing, and where it comes from
+Installed Z-Image 0.2.2 (com.xocialize.gaea.z-image), enabled.
+Installed FLUX.2 Klein 0.5.0 (com.xocialize.gaea.flux2-klein), enabled.
+Installed Forge processing pack 0.2.2 (com.xocialize.gaea.forge), enabled.
+      fill: klein-4b klein-4b-base lama-inpaint; extend: klein-4b klein-4b-base lama-inpaint
+['klein-4b', 'klein-4b-base', 'lama-inpaint']
+PASS  C: fill offers LaMa and Klein, and not Z-Image
+['klein-4b', 'klein-4b-base', 'lama-inpaint']
+PASS  C: extend is offered, without Z-Image
+      c-fill: succeeded klein-4b [] 
+outside max 0 inside mean 149.0696559934068
+PASS  C: a fill by Klein succeeds and changes only the masked area
+      c-extend: succeeded lama-inpaint ['model_fallback'] 
+(1024, 512) kept max diff 0
+PASS  C: an extend by Klein is 1024×512 and keeps the original's pixels
+PASS  C: a fill naming z-image-turbo is refused when it arrives (4xx)
+OK
+PASS  transcript com.xocialize.gaea.flux2-klein-0.5.0-2026-11-30T024725Z-b12699d7.gpp passes validate.py
+OK
+PASS  transcript com.xocialize.gaea.forge-0.2.2-2026-11-30T024743Z-8b78dbc8.gpp passes validate.py
+OK
+PASS  transcript com.xocialize.gaea.z-image-0.2.0-2026-11-30T024704Z-f9caa886.gpp passes validate.py
+OK
+PASS  transcript com.xocialize.gaea.z-image-0.2.2-2026-11-30T024648Z-f57da7fa.gpp passes validate.py
+== 17 passed, 0 failed

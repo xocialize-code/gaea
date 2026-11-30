@@ -1,0 +1,23 @@
+# An offer says whether it uses the prompt (AB-A-0359) 2026-11-30T02:45:14Z: Gaea 1.13.0, plugins from GitHub
+## A. The Forge pack only
+Installed Forge processing pack 0.2.2 (com.xocialize.gaea.forge), enabled.
+      image.fill: lama-inpaint prompt=False
+      image.extend: lama-inpaint prompt=False
+PASS  A: fill and extend offer lama-inpaint alone
+PASS  A: lama-inpaint says it doesn't use a prompt
+PASS  A: so no offer says it uses one
+## B. FLUX.2 Klein added
+Installed FLUX.2 Klein 0.5.0 (com.xocialize.gaea.flux2-klein), enabled.
+      image.fill: lama-inpaint prompt=False, klein-4b prompt=True, klein-4b-base prompt=True
+      image.extend: lama-inpaint prompt=False, klein-4b prompt=True, klein-4b-base prompt=True
+PASS  B: fill and extend offer klein-4b and klein-4b-base beside lama-inpaint
+PASS  B: klein-4b and klein-4b-base say they use a prompt
+PASS  B: lama-inpaint still says it doesn't
+## C. The same two plugins at an 18 GB budget
+      image.fill: lama-inpaint prompt=False
+      image.extend: lama-inpaint prompt=False
+PASS  C: both plugins are installed, and no Klein lane fits the budget
+PASS  C: fill and extend offer lama-inpaint alone
+PASS  C: and no offer says it uses a prompt: lama-inpaint says it doesn't
+
+9 passed, 0 failed
