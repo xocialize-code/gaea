@@ -16,6 +16,7 @@ jobs' JSON and pictures are on `/Volumes/DEV_VOL1/Evidence/gaea-1.13.0/`.
 | The starter set (`tools/acceptance-starter.sh`) | the same | **21 passed, 0 failed** | [local/starter.log](local/starter.log) |
 | Fill offers (`tools/acceptance-fill-offers.sh`) | the same | **17 passed, 0 failed** | [local/fill-offers.log](local/fill-offers.log) |
 | MES conformance 0.17.0 with the six G1 plugins (`tools/conformance-with.sh`) | the same | **47 passed, 0 failed, 75 skipped**; Base 0.1 and Image 0.1 conform | [local/conformance.md](local/conformance.md) |
+| The same suite with the demo plugin and Kokoro added | the same | **83 passed, 0 failed, 39 skipped**; Base, Image, Audio and Mesh 0.1 conform | [local/conformance-audio-mesh.md](local/conformance-audio-mesh.md) |
 | Unit tests | this checkout | 135 passed in 24 suites | |
 
 ## What the runs showed
@@ -46,7 +47,8 @@ jobs' JSON and pictures are on `/Volumes/DEV_VOL1/Evidence/gaea-1.13.0/`.
   lane's `resolved.quant`, and no 3D job was run here.
 - **A helper other than the seam's** (the prompt enhancer's backbone, matte's segmenter) carrying a quant.
   `GaeaEngine.attach` reports every call's, and those two weren't run.
-- **Audio, Video and Mesh results.** Their offers go through the same `attach`; no such job was run.
+- **Video results.** Audio and Mesh results were validated against 0.17.0's schemas by the conformance run with
+  Kokoro and the demo plugin; no video job was run. Their offers go through the same `attach`.
 - **The update banner in the running app.** It was seen in a console snapshot of a build that called itself 1.11.0,
   with 1.12.0 as the newer release.
 - **A real 24 GB Mac.** The budgets were set with `--budget-bytes`.
