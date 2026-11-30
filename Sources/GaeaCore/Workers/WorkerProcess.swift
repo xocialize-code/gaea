@@ -313,10 +313,17 @@ public final class WorkerProcess: @unchecked Sendable {
         }
     }
 
-    public func materialize(model: String, lane: String, progress: (@Sendable (Double) -> Void)? = nil) async throws {
-        try await request("materialize", ["model": .string(model), "lane": .string(lane)], finals: ["materialize.done"]) { line in
-            if let f = line["fraction"]?.doubleValue { progress?(f) }
+    /// Downloads the lane's weights without loading them (GPP-1 §3.2). `progress` is `prepare`'s. Returns the bytes the
+    /// worker says it downloaded: 0 when every source was already on disk.
+    @discardableResult
+    public func materialize(model: String, lane: String,
+                            progress: (@Sendable (Double, Int64?, Int64?) -> Void)? = nil) async throws -> Int64 {
+        let done = try await request("materialize", ["model": .string(model), "lane": .string(lane)], finals: ["materialize.done"]) { line in
+            if line["type"]?.stringValue == "materialize.progress", let f = line["fraction"]?.doubleValue {
+                progress?(f, line["bytes_done"]?.intValue.map(Int64.init), line["bytes_total"]?.intValue.map(Int64.init))
+            }
         }
+        return done["bytes"]?.intValue.map(Int64.init) ?? 0
     }
 
     /// `unload`, then the `memory` report the worker sends after `unloaded` (GPP-1 §3.2), so nothing the host sends

@@ -231,6 +231,20 @@ public final class GaeaHost: Sendable {
                 }
                 return OperatorResponse(id: request.id, ok: true, text: lines.joined(separator: "\n")
                     + "\nThe worker keeps them until it has been idle \(Int(await scheduler.idleSeconds)) s.")
+            case .pluginsFetch:
+                let fetched = try await scheduler.fetch(pluginID: try arg("id"), model: try arg("model"), lane: args["lane"])
+                let what = fetched.downloadedBytes > 0 ? String(format: "downloaded %.1f GB in %.0f s", Double(fetched.downloadedBytes) / 1e9, fetched.seconds)
+                    : "its weights were already there"
+                return OperatorResponse(id: request.id, ok: true, text: "\(fetched.model) \(fetched.lane): \(what).",
+                                        json: Self.json(["model": fetched.model, "lane": fetched.lane,
+                                                         "downloaded_bytes": String(fetched.downloadedBytes)]))
+            case .starter:
+                let preview = await starterPreview()
+                return OperatorResponse(id: request.id, ok: true, text: Self.describe(preview), json: Self.json(preview))
+            case .starterAdd:
+                let plugin = try await addStarter(plugin: try arg("plugin"))
+                return OperatorResponse(id: request.id, ok: true, text: "Installed \(plugin.title) \(plugin.version) (\(plugin.id)), enabled.",
+                                        json: Self.json(["id": plugin.id, "version": plugin.version]))
             case .workersIdle:
                 if let value = args["seconds"], !value.isEmpty {
                     guard value == "default" || (Int(value) ?? 0) >= 30 else { throw OperatorError("seconds is 30 or more, or default") }

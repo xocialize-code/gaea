@@ -114,6 +114,30 @@ import Testing
                              log: HostLog(file: paths.hostLog, echo: false), ownTeamTrusted: ownTeamTrusted)
     }
 
+    /// G-33: a starter plugin is pinned to its team. A release signed by another team is refused, and one that would
+    /// be held is refused too: nothing is installed, nothing is kept and nobody is asked.
+    @Test(.enabled(if: FileManager.default.fileExists(atPath: demoZip.path)))
+    func aPinnedAddTakesOnlyItsTeam() async throws {
+        let repo = "https://github.com/xocialize-code/gaea-plugin-demo"
+        let manager = try self.manager(try scratch(), ownTeamTrusted: true)
+        await #expect { _ = try await manager.add(repository: repo, requiring: "ZYXWV98765") } throws: {
+            if case .wrongTeam(_, let found, let wanted)? = $0 as? PluginManager.ManagerError { return found == GPP.trustedTeam && wanted == "ZYXWV98765" }
+            return false
+        }
+        #expect(await manager.installed().isEmpty)
+        #expect(await manager.held().isEmpty)
+        guard case .installed(let plugin) = try await manager.add(repository: repo, requiring: GPP.trustedTeam) else {
+            Issue.record("not installed"); return
+        }
+        #expect(plugin.enabled && plugin.trusted)
+
+        // The demo's local build isn't notarized, so with our team unknown it would be held. Pinned, it's refused.
+        let unknown = try self.manager(try scratch(), ownTeamTrusted: false)
+        await #expect(throws: PluginManager.ManagerError.self) { _ = try await unknown.add(repository: repo, requiring: GPP.trustedTeam) }
+        #expect(await unknown.installed().isEmpty)
+        #expect(await unknown.held().isEmpty, "a pinned add never waits for an answer")
+    }
+
     /// G-25: with Gaea's own team treated as unknown, the demo is held, not installed; declined, its download goes;
     /// approved, it installs and launches; its team removed, it stays installed and stops; trusted again, it runs.
     @Test(.enabled(if: FileManager.default.fileExists(atPath: demoZip.path)))

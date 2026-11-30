@@ -1,0 +1,2276 @@
+{
+  "engine" : {
+    "contract" : "1.66.0",
+    "package" : "mlx-engine-swift",
+    "version" : "0.82.1"
+  },
+  "executable" : "gaea-flux2-klein-worker",
+  "helpers" : [
+
+  ],
+  "id" : "com.xocialize.gaea.flux2-klein",
+  "license" : "Apache-2.0",
+  "manifest_version" : 1,
+  "min_gaea" : "1.2.0",
+  "models" : [
+    {
+      "id" : "klein-4b",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "bf16",
+          "resolved" : {
+            "activationScaling" : {
+              "axis" : "outputPixels",
+              "baseBytes" : 10146000000,
+              "bytesPerUnit" : 1004.6,
+              "measuredCeiling" : 16777216
+            },
+            "capabilities" : [
+              "textToImage",
+              "imageEdit"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "bf16",
+            "materialization" : "engine",
+            "peakTransientBytes" : 11200000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 14700000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "bf16",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "transformer/*",
+                  "text_encoder/*",
+                  "vae/*",
+                  "tokenizer/*",
+                  "*.json"
+                ],
+                "repo" : "mlx-community/FLUX.2-klein-4B-bf16",
+                "role" : "snapshot"
+              },
+              {
+                "matching" : [
+                  "flow_upscaler.safetensors",
+                  "LICENSE",
+                  "README.md"
+                ],
+                "repo" : "mlx-community/FlowUpscaler-bf16",
+                "role" : "latent-upscaler"
+              }
+            ]
+          }
+        },
+        {
+          "default" : false,
+          "id" : "int8",
+          "resolved" : {
+            "activationScaling" : {
+              "axis" : "outputPixels",
+              "baseBytes" : 10146000000,
+              "bytesPerUnit" : 1004.6,
+              "measuredCeiling" : 16777216
+            },
+            "capabilities" : [
+              "textToImage",
+              "imageEdit"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "int8",
+            "materialization" : "engine",
+            "peakTransientBytes" : 11200000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 11500000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "int8",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "transformer/*",
+                  "text_encoder/*",
+                  "vae/*",
+                  "tokenizer/*",
+                  "*.json"
+                ],
+                "repo" : "mlx-community/FLUX.2-klein-4B-bf16",
+                "role" : "snapshot"
+              },
+              {
+                "matching" : [
+                  "flow_upscaler.safetensors",
+                  "LICENSE",
+                  "README.md"
+                ],
+                "repo" : "mlx-community/FlowUpscaler-bf16",
+                "role" : "latent-upscaler"
+              }
+            ]
+          }
+        },
+        {
+          "default" : false,
+          "id" : "int4",
+          "resolved" : {
+            "activationScaling" : {
+              "axis" : "outputPixels",
+              "baseBytes" : 10146000000,
+              "bytesPerUnit" : 1004.6,
+              "measuredCeiling" : 16777216
+            },
+            "capabilities" : [
+              "textToImage",
+              "imageEdit"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "int4",
+            "materialization" : "engine",
+            "peakTransientBytes" : 11200000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 9300000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "int4",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "transformer/*",
+                  "text_encoder/*",
+                  "vae/*",
+                  "tokenizer/*",
+                  "*.json"
+                ],
+                "repo" : "mlx-community/FLUX.2-klein-4B-bf16",
+                "role" : "snapshot"
+              },
+              {
+                "matching" : [
+                  "flow_upscaler.safetensors",
+                  "LICENSE",
+                  "README.md"
+                ],
+                "repo" : "mlx-community/FlowUpscaler-bf16",
+                "role" : "latent-upscaler"
+              }
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "MIT"
+          },
+          "weightLicense" : {
+            "identifier" : "Apache-2.0"
+          }
+        },
+        "provenance" : {
+          "revision" : "main",
+          "sourceRepo" : "black-forest-labs/FLUX.2-klein-4B",
+          "tier" : 1
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "activationScaling" : {
+                "axis" : "outputPixels",
+                "baseBytes" : 10146000000,
+                "bytesPerUnit" : 1004.6,
+                "measuredCeiling" : 16777216
+              },
+              "peakActivationBytes" : 11200000000,
+              "quant" : "bf16",
+              "residentBytes" : 14700000000
+            },
+            {
+              "activationScaling" : {
+                "axis" : "outputPixels",
+                "baseBytes" : 10146000000,
+                "bytesPerUnit" : 1004.6,
+                "measuredCeiling" : 16777216
+              },
+              "peakActivationBytes" : 11200000000,
+              "quant" : "int8",
+              "residentBytes" : 11500000000
+            },
+            {
+              "activationScaling" : {
+                "axis" : "outputPixels",
+                "baseBytes" : 10146000000,
+                "bytesPerUnit" : 1004.6,
+                "measuredCeiling" : 16777216
+              },
+              "peakActivationBytes" : 11200000000,
+              "quant" : "int4",
+              "residentBytes" : 9300000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "adapters" : {
+              "baseModel" : "flux2-klein-4b",
+              "binding" : "perRequest",
+              "formats" : [
+                "bfl-fused",
+                "diffusers-peft"
+              ],
+              "kinds" : [
+                "plain"
+              ],
+              "maxCount" : 4,
+              "strengthRange" : {
+                "max" : 2,
+                "min" : 0
+              }
+            },
+            "capability" : "textToImage",
+            "name" : "flux2-klein-4b-t2i",
+            "parameters" : [
+              {
+                "kind" : "string",
+                "name" : "prompt",
+                "required" : true,
+                "summary" : "The text prompt."
+              },
+              {
+                "kind" : "string",
+                "name" : "negativePrompt",
+                "required" : false,
+                "summary" : "What to steer away from."
+              },
+              {
+                "kind" : "integer",
+                "name" : "width",
+                "required" : false,
+                "summary" : "Output width."
+              },
+              {
+                "kind" : "integer",
+                "name" : "height",
+                "required" : false,
+                "summary" : "Output height."
+              },
+              {
+                "kind" : "integer",
+                "name" : "steps",
+                "required" : false,
+                "summary" : "Denoising steps."
+              },
+              {
+                "kind" : "number",
+                "name" : "guidanceScale",
+                "required" : false,
+                "summary" : "CFG scale."
+              },
+              {
+                "kind" : "integer",
+                "name" : "seed",
+                "required" : false,
+                "summary" : "RNG seed for reproducibility."
+              },
+              {
+                "kind" : "array",
+                "name" : "adapters",
+                "required" : false,
+                "summary" : "Adapters (LoRA) by catalog id, each {id, strength?, conditioning?}; up to 4, strength 0.0…2.0."
+              }
+            ],
+            "summary" : "FLUX.2-klein-4B text-to-image (Apache-2.0): compact 4B rectified-flow MMDiT distilled to 4 steps (guidance 1.0, no negative prompt), Qwen3-4B 3-layer conditioning + FLUX.2 VAE; ~6 s @1024² int4 on a 16 GB Mac. metaData[\"latentUpscale\"] = 1 | 2 draws at the requested size (≤ 1024² of area) and doubles the latents once or twice (FlowUpscaler) before the decode: the same picture at 2× or 4× per side, up to 4096².",
+            "supportedModes" : [
+
+            ]
+          },
+          {
+            "adapters" : {
+              "baseModel" : "flux2-klein-4b",
+              "binding" : "perRequest",
+              "formats" : [
+                "bfl-fused",
+                "diffusers-peft"
+              ],
+              "kinds" : [
+                "plain",
+                "ic"
+              ],
+              "maxCount" : 4,
+              "strengthRange" : {
+                "max" : 2,
+                "min" : 0
+              }
+            },
+            "capability" : "imageEdit",
+            "name" : "flux2-klein-4b-edit",
+            "parameters" : [
+              {
+                "kind" : "string",
+                "name" : "images",
+                "required" : true,
+                "summary" : "Conditioning input image(s), in prompt order."
+              },
+              {
+                "kind" : "string",
+                "name" : "prompt",
+                "required" : true,
+                "summary" : "The edit instruction."
+              },
+              {
+                "kind" : "string",
+                "name" : "negativePrompt",
+                "required" : false,
+                "summary" : "What to steer away from."
+              },
+              {
+                "kind" : "integer",
+                "name" : "width",
+                "required" : false,
+                "summary" : "Output width."
+              },
+              {
+                "kind" : "integer",
+                "name" : "height",
+                "required" : false,
+                "summary" : "Output height."
+              },
+              {
+                "kind" : "integer",
+                "name" : "steps",
+                "required" : false,
+                "summary" : "Denoising steps."
+              },
+              {
+                "kind" : "number",
+                "name" : "guidanceScale",
+                "required" : false,
+                "summary" : "True-CFG scale."
+              },
+              {
+                "kind" : "integer",
+                "name" : "seed",
+                "required" : false,
+                "summary" : "RNG seed for reproducibility."
+              },
+              {
+                "kind" : "array",
+                "name" : "adapters",
+                "required" : false,
+                "summary" : "Adapters (LoRA) by catalog id, each {id, strength?, conditioning?}; up to 4, strength 0.0…2.0."
+              }
+            ],
+            "summary" : "FLUX.2-klein-4B multi-reference EDITING (its differentiator): compose a new image from one or more reference images (subject/style/scene) via reference-token conditioning — 'the subject from image 1, on a beach'. Pass conditioning images in prompt order. A reference-conditioned adapter's conditioning images lead the references, in slot order. metaData[\"latentUpscale\"] = 1 | 2 as on text-to-image.",
+            "supportedModes" : [
+
+            ]
+          }
+        ]
+      },
+      "title" : "FLUX.2 Klein 4B"
+    },
+    {
+      "id" : "klein-4b-base",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "bf16",
+          "resolved" : {
+            "activationScaling" : {
+              "axis" : "outputPixels",
+              "baseBytes" : 11426700000,
+              "bytesPerUnit" : 928.2,
+              "measuredCeiling" : 16777216
+            },
+            "capabilities" : [
+              "textToImage",
+              "imageEdit"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "bf16",
+            "materialization" : "engine",
+            "peakTransientBytes" : 12400000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 14700000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "bf16",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "transformer/*",
+                  "text_encoder/*",
+                  "vae/*",
+                  "tokenizer/*",
+                  "*.json"
+                ],
+                "repo" : "mlx-community/FLUX.2-klein-base-4B-bf16",
+                "role" : "snapshot"
+              },
+              {
+                "matching" : [
+                  "flow_upscaler.safetensors",
+                  "LICENSE",
+                  "README.md"
+                ],
+                "repo" : "mlx-community/FlowUpscaler-bf16",
+                "role" : "latent-upscaler"
+              }
+            ]
+          }
+        },
+        {
+          "default" : false,
+          "id" : "int8",
+          "resolved" : {
+            "activationScaling" : {
+              "axis" : "outputPixels",
+              "baseBytes" : 11426700000,
+              "bytesPerUnit" : 928.2,
+              "measuredCeiling" : 16777216
+            },
+            "capabilities" : [
+              "textToImage",
+              "imageEdit"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "int8",
+            "materialization" : "engine",
+            "peakTransientBytes" : 12400000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 11500000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "int8",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "transformer/*",
+                  "text_encoder/*",
+                  "vae/*",
+                  "tokenizer/*",
+                  "*.json"
+                ],
+                "repo" : "mlx-community/FLUX.2-klein-base-4B-bf16",
+                "role" : "snapshot"
+              },
+              {
+                "matching" : [
+                  "flow_upscaler.safetensors",
+                  "LICENSE",
+                  "README.md"
+                ],
+                "repo" : "mlx-community/FlowUpscaler-bf16",
+                "role" : "latent-upscaler"
+              }
+            ]
+          }
+        },
+        {
+          "default" : false,
+          "id" : "int4",
+          "resolved" : {
+            "activationScaling" : {
+              "axis" : "outputPixels",
+              "baseBytes" : 11426700000,
+              "bytesPerUnit" : 928.2,
+              "measuredCeiling" : 16777216
+            },
+            "capabilities" : [
+              "textToImage",
+              "imageEdit"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "int4",
+            "materialization" : "engine",
+            "peakTransientBytes" : 12400000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 9300000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "int4",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "transformer/*",
+                  "text_encoder/*",
+                  "vae/*",
+                  "tokenizer/*",
+                  "*.json"
+                ],
+                "repo" : "mlx-community/FLUX.2-klein-base-4B-bf16",
+                "role" : "snapshot"
+              },
+              {
+                "matching" : [
+                  "flow_upscaler.safetensors",
+                  "LICENSE",
+                  "README.md"
+                ],
+                "repo" : "mlx-community/FlowUpscaler-bf16",
+                "role" : "latent-upscaler"
+              }
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "MIT"
+          },
+          "weightLicense" : {
+            "identifier" : "Apache-2.0"
+          }
+        },
+        "provenance" : {
+          "revision" : "main",
+          "sourceRepo" : "black-forest-labs/FLUX.2-klein-base-4B",
+          "tier" : 1
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "activationScaling" : {
+                "axis" : "outputPixels",
+                "baseBytes" : 11426700000,
+                "bytesPerUnit" : 928.2,
+                "measuredCeiling" : 16777216
+              },
+              "peakActivationBytes" : 12400000000,
+              "quant" : "bf16",
+              "residentBytes" : 14700000000
+            },
+            {
+              "activationScaling" : {
+                "axis" : "outputPixels",
+                "baseBytes" : 11426700000,
+                "bytesPerUnit" : 928.2,
+                "measuredCeiling" : 16777216
+              },
+              "peakActivationBytes" : 12400000000,
+              "quant" : "int8",
+              "residentBytes" : 11500000000
+            },
+            {
+              "activationScaling" : {
+                "axis" : "outputPixels",
+                "baseBytes" : 11426700000,
+                "bytesPerUnit" : 928.2,
+                "measuredCeiling" : 16777216
+              },
+              "peakActivationBytes" : 12400000000,
+              "quant" : "int4",
+              "residentBytes" : 9300000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "adapters" : {
+              "baseModel" : "flux2-klein-4b",
+              "binding" : "perRequest",
+              "formats" : [
+                "bfl-fused",
+                "diffusers-peft"
+              ],
+              "kinds" : [
+                "plain"
+              ],
+              "maxCount" : 4,
+              "strengthRange" : {
+                "max" : 2,
+                "min" : 0
+              }
+            },
+            "capability" : "textToImage",
+            "name" : "flux2-klein-4b-base-t2i",
+            "parameters" : [
+              {
+                "kind" : "string",
+                "name" : "prompt",
+                "required" : true,
+                "summary" : "The text prompt."
+              },
+              {
+                "kind" : "string",
+                "name" : "negativePrompt",
+                "required" : false,
+                "summary" : "What to steer away from."
+              },
+              {
+                "kind" : "integer",
+                "name" : "width",
+                "required" : false,
+                "summary" : "Output width."
+              },
+              {
+                "kind" : "integer",
+                "name" : "height",
+                "required" : false,
+                "summary" : "Output height."
+              },
+              {
+                "kind" : "integer",
+                "name" : "steps",
+                "required" : false,
+                "summary" : "Denoising steps."
+              },
+              {
+                "kind" : "number",
+                "name" : "guidanceScale",
+                "required" : false,
+                "summary" : "CFG scale."
+              },
+              {
+                "kind" : "integer",
+                "name" : "seed",
+                "required" : false,
+                "summary" : "RNG seed for reproducibility."
+              },
+              {
+                "kind" : "array",
+                "name" : "adapters",
+                "required" : false,
+                "summary" : "Adapters (LoRA) by catalog id, each {id, strength?, conditioning?}; up to 4, strength 0.0…2.0."
+              }
+            ],
+            "summary" : "FLUX.2-klein-base-4B text-to-image (Apache-2.0): the QUALITY tier — NOT guidance-distilled, so it runs classic two-pass CFG (guidance 4.0) + negative prompts over ~28 steps for stronger prompt adherence than the 4-step distilled tier. Same 4B MMDiT + Qwen3-4B + FLUX.2 VAE. metaData[\"latentUpscale\"] = 1 | 2: draw ≤ 1024², upscale ×2 / ×4 before the decode.",
+            "supportedModes" : [
+
+            ]
+          },
+          {
+            "adapters" : {
+              "baseModel" : "flux2-klein-4b",
+              "binding" : "perRequest",
+              "formats" : [
+                "bfl-fused",
+                "diffusers-peft"
+              ],
+              "kinds" : [
+                "plain",
+                "ic"
+              ],
+              "maxCount" : 4,
+              "strengthRange" : {
+                "max" : 2,
+                "min" : 0
+              }
+            },
+            "capability" : "imageEdit",
+            "name" : "flux2-klein-4b-base-edit",
+            "parameters" : [
+              {
+                "kind" : "string",
+                "name" : "images",
+                "required" : true,
+                "summary" : "Conditioning input image(s), in prompt order."
+              },
+              {
+                "kind" : "string",
+                "name" : "prompt",
+                "required" : true,
+                "summary" : "The edit instruction."
+              },
+              {
+                "kind" : "string",
+                "name" : "negativePrompt",
+                "required" : false,
+                "summary" : "What to steer away from."
+              },
+              {
+                "kind" : "integer",
+                "name" : "width",
+                "required" : false,
+                "summary" : "Output width."
+              },
+              {
+                "kind" : "integer",
+                "name" : "height",
+                "required" : false,
+                "summary" : "Output height."
+              },
+              {
+                "kind" : "integer",
+                "name" : "steps",
+                "required" : false,
+                "summary" : "Denoising steps."
+              },
+              {
+                "kind" : "number",
+                "name" : "guidanceScale",
+                "required" : false,
+                "summary" : "True-CFG scale."
+              },
+              {
+                "kind" : "integer",
+                "name" : "seed",
+                "required" : false,
+                "summary" : "RNG seed for reproducibility."
+              },
+              {
+                "kind" : "array",
+                "name" : "adapters",
+                "required" : false,
+                "summary" : "Adapters (LoRA) by catalog id, each {id, strength?, conditioning?}; up to 4, strength 0.0…2.0."
+              }
+            ],
+            "summary" : "FLUX.2-klein-base-4B multi-reference EDITING with CFG: compose from one or more reference images (subject/style/scene) with negative-prompt guidance for tighter instruction adherence than the distilled edit tier. Pass conditioning images in prompt order. A reference-conditioned adapter's conditioning images lead the references, in slot order.",
+            "supportedModes" : [
+
+            ]
+          }
+        ]
+      },
+      "title" : "FLUX.2 Klein 4B Base"
+    },
+    {
+      "id" : "klein-4b-rdm",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "bf16",
+          "resolved" : {
+            "activationScaling" : {
+              "axis" : "outputPixels",
+              "baseBytes" : 10146000000,
+              "bytesPerUnit" : 1004.6,
+              "measuredCeiling" : 16777216
+            },
+            "capabilities" : [
+              "textToImage",
+              "imageEdit"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "bf16",
+            "materialization" : "engine",
+            "peakTransientBytes" : 11200000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 14700000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "bf16",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "transformer/*",
+                  "text_encoder/*",
+                  "vae/*",
+                  "tokenizer/*",
+                  "*.json"
+                ],
+                "repo" : "mlx-community/FLUX.2-klein-4B-1step-RDM-bf16",
+                "revision" : "2037b5c8da31053d2c3fb9a9520681d95c28080d",
+                "role" : "snapshot"
+              },
+              {
+                "matching" : [
+                  "flow_upscaler.safetensors",
+                  "LICENSE",
+                  "README.md"
+                ],
+                "repo" : "mlx-community/FlowUpscaler-bf16",
+                "role" : "latent-upscaler"
+              }
+            ]
+          }
+        },
+        {
+          "default" : false,
+          "id" : "int8",
+          "resolved" : {
+            "activationScaling" : {
+              "axis" : "outputPixels",
+              "baseBytes" : 10146000000,
+              "bytesPerUnit" : 1004.6,
+              "measuredCeiling" : 16777216
+            },
+            "capabilities" : [
+              "textToImage",
+              "imageEdit"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "int8",
+            "materialization" : "engine",
+            "peakTransientBytes" : 11200000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 11500000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "int8",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "transformer/*",
+                  "text_encoder/*",
+                  "vae/*",
+                  "tokenizer/*",
+                  "*.json"
+                ],
+                "repo" : "mlx-community/FLUX.2-klein-4B-1step-RDM-bf16",
+                "revision" : "2037b5c8da31053d2c3fb9a9520681d95c28080d",
+                "role" : "snapshot"
+              },
+              {
+                "matching" : [
+                  "flow_upscaler.safetensors",
+                  "LICENSE",
+                  "README.md"
+                ],
+                "repo" : "mlx-community/FlowUpscaler-bf16",
+                "role" : "latent-upscaler"
+              }
+            ]
+          }
+        },
+        {
+          "default" : false,
+          "id" : "int4",
+          "resolved" : {
+            "activationScaling" : {
+              "axis" : "outputPixels",
+              "baseBytes" : 10146000000,
+              "bytesPerUnit" : 1004.6,
+              "measuredCeiling" : 16777216
+            },
+            "capabilities" : [
+              "textToImage",
+              "imageEdit"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "int4",
+            "materialization" : "engine",
+            "peakTransientBytes" : 11200000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 9300000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "int4",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "transformer/*",
+                  "text_encoder/*",
+                  "vae/*",
+                  "tokenizer/*",
+                  "*.json"
+                ],
+                "repo" : "mlx-community/FLUX.2-klein-4B-1step-RDM-bf16",
+                "revision" : "2037b5c8da31053d2c3fb9a9520681d95c28080d",
+                "role" : "snapshot"
+              },
+              {
+                "matching" : [
+                  "flow_upscaler.safetensors",
+                  "LICENSE",
+                  "README.md"
+                ],
+                "repo" : "mlx-community/FlowUpscaler-bf16",
+                "role" : "latent-upscaler"
+              }
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "MIT"
+          },
+          "weightLicense" : {
+            "identifier" : "Apache-2.0"
+          }
+        },
+        "provenance" : {
+          "revision" : "main",
+          "sourceRepo" : "black-forest-labs/FLUX.2-klein-4B",
+          "tier" : 1
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "activationScaling" : {
+                "axis" : "outputPixels",
+                "baseBytes" : 10146000000,
+                "bytesPerUnit" : 1004.6,
+                "measuredCeiling" : 16777216
+              },
+              "peakActivationBytes" : 11200000000,
+              "quant" : "bf16",
+              "residentBytes" : 14700000000
+            },
+            {
+              "activationScaling" : {
+                "axis" : "outputPixels",
+                "baseBytes" : 10146000000,
+                "bytesPerUnit" : 1004.6,
+                "measuredCeiling" : 16777216
+              },
+              "peakActivationBytes" : 11200000000,
+              "quant" : "int8",
+              "residentBytes" : 11500000000
+            },
+            {
+              "activationScaling" : {
+                "axis" : "outputPixels",
+                "baseBytes" : 10146000000,
+                "bytesPerUnit" : 1004.6,
+                "measuredCeiling" : 16777216
+              },
+              "peakActivationBytes" : 11200000000,
+              "quant" : "int4",
+              "residentBytes" : 9300000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "adapters" : {
+              "baseModel" : "flux2-klein-4b",
+              "binding" : "perRequest",
+              "formats" : [
+                "bfl-fused",
+                "diffusers-peft"
+              ],
+              "kinds" : [
+                "plain"
+              ],
+              "maxCount" : 4,
+              "strengthRange" : {
+                "max" : 2,
+                "min" : 0
+              }
+            },
+            "capability" : "textToImage",
+            "name" : "flux2-klein-4b-t2i",
+            "parameters" : [
+              {
+                "kind" : "string",
+                "name" : "prompt",
+                "required" : true,
+                "summary" : "The text prompt."
+              },
+              {
+                "kind" : "string",
+                "name" : "negativePrompt",
+                "required" : false,
+                "summary" : "What to steer away from."
+              },
+              {
+                "kind" : "integer",
+                "name" : "width",
+                "required" : false,
+                "summary" : "Output width."
+              },
+              {
+                "kind" : "integer",
+                "name" : "height",
+                "required" : false,
+                "summary" : "Output height."
+              },
+              {
+                "kind" : "integer",
+                "name" : "steps",
+                "required" : false,
+                "summary" : "Denoising steps."
+              },
+              {
+                "kind" : "number",
+                "name" : "guidanceScale",
+                "required" : false,
+                "summary" : "CFG scale."
+              },
+              {
+                "kind" : "integer",
+                "name" : "seed",
+                "required" : false,
+                "summary" : "RNG seed for reproducibility."
+              },
+              {
+                "kind" : "array",
+                "name" : "adapters",
+                "required" : false,
+                "summary" : "Adapters (LoRA) by catalog id, each {id, strength?, conditioning?}; up to 4, strength 0.0…2.0."
+              }
+            ],
+            "summary" : "FLUX.2-klein-4B text-to-image (Apache-2.0): compact 4B rectified-flow MMDiT distilled to 4 steps (guidance 1.0, no negative prompt), Qwen3-4B 3-layer conditioning + FLUX.2 VAE; ~6 s @1024² int4 on a 16 GB Mac. metaData[\"latentUpscale\"] = 1 | 2 draws at the requested size (≤ 1024² of area) and doubles the latents once or twice (FlowUpscaler) before the decode: the same picture at 2× or 4× per side, up to 4096².",
+            "supportedModes" : [
+
+            ]
+          },
+          {
+            "adapters" : {
+              "baseModel" : "flux2-klein-4b",
+              "binding" : "perRequest",
+              "formats" : [
+                "bfl-fused",
+                "diffusers-peft"
+              ],
+              "kinds" : [
+                "plain",
+                "ic"
+              ],
+              "maxCount" : 4,
+              "strengthRange" : {
+                "max" : 2,
+                "min" : 0
+              }
+            },
+            "capability" : "imageEdit",
+            "name" : "flux2-klein-4b-edit",
+            "parameters" : [
+              {
+                "kind" : "string",
+                "name" : "images",
+                "required" : true,
+                "summary" : "Conditioning input image(s), in prompt order."
+              },
+              {
+                "kind" : "string",
+                "name" : "prompt",
+                "required" : true,
+                "summary" : "The edit instruction."
+              },
+              {
+                "kind" : "string",
+                "name" : "negativePrompt",
+                "required" : false,
+                "summary" : "What to steer away from."
+              },
+              {
+                "kind" : "integer",
+                "name" : "width",
+                "required" : false,
+                "summary" : "Output width."
+              },
+              {
+                "kind" : "integer",
+                "name" : "height",
+                "required" : false,
+                "summary" : "Output height."
+              },
+              {
+                "kind" : "integer",
+                "name" : "steps",
+                "required" : false,
+                "summary" : "Denoising steps."
+              },
+              {
+                "kind" : "number",
+                "name" : "guidanceScale",
+                "required" : false,
+                "summary" : "True-CFG scale."
+              },
+              {
+                "kind" : "integer",
+                "name" : "seed",
+                "required" : false,
+                "summary" : "RNG seed for reproducibility."
+              },
+              {
+                "kind" : "array",
+                "name" : "adapters",
+                "required" : false,
+                "summary" : "Adapters (LoRA) by catalog id, each {id, strength?, conditioning?}; up to 4, strength 0.0…2.0."
+              }
+            ],
+            "summary" : "FLUX.2-klein-4B multi-reference EDITING (its differentiator): compose a new image from one or more reference images (subject/style/scene) via reference-token conditioning — 'the subject from image 1, on a beach'. Pass conditioning images in prompt order. A reference-conditioned adapter's conditioning images lead the references, in slot order. metaData[\"latentUpscale\"] = 1 | 2 as on text-to-image.",
+            "supportedModes" : [
+
+            ]
+          }
+        ]
+      },
+      "title" : "FLUX.2 Klein 4B 1-step (RDM)"
+    },
+    {
+      "id" : "klein-4b-bonsai",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "ternary",
+          "resolved" : {
+            "activationScaling" : {
+              "axis" : "outputPixels",
+              "baseBytes" : 2860000000,
+              "bytesPerUnit" : 1468.7,
+              "measuredCeiling" : 16777216
+            },
+            "capabilities" : [
+              "textToImage"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "int4",
+            "materialization" : "engine",
+            "peakTransientBytes" : 4400000000,
+            "peakTransientSource" : "largestThatFits",
+            "persistentBytes" : 3600000000,
+            "persistentSource" : "largestThatFits",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "transformer-packed-mflux/*",
+                  "text_encoder-mlx-4bit/*",
+                  "vae/*",
+                  "tokenizer/*",
+                  "*.json",
+                  "LICENSE",
+                  "NOTICE.md"
+                ],
+                "repo" : "prism-ml/bonsai-image-ternary-4B-mlx-2bit",
+                "revision" : "2c24c81b934a658ba5590cf39088ba929985b4a8",
+                "role" : "snapshot"
+              },
+              {
+                "matching" : [
+                  "flow_upscaler.safetensors",
+                  "LICENSE",
+                  "README.md"
+                ],
+                "repo" : "mlx-community/FlowUpscaler-bf16",
+                "role" : "latent-upscaler"
+              }
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "MIT"
+          },
+          "weightLicense" : {
+            "identifier" : "Apache-2.0"
+          }
+        },
+        "provenance" : {
+          "revision" : "2c24c81b934a658ba5590cf39088ba929985b4a8",
+          "sourceRepo" : "prism-ml/bonsai-image-ternary-4B-mlx-2bit",
+          "tier" : 1
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "activationScaling" : {
+                "axis" : "outputPixels",
+                "baseBytes" : 2860000000,
+                "bytesPerUnit" : 1468.7,
+                "measuredCeiling" : 16777216
+              },
+              "peakActivationBytes" : 4400000000,
+              "quant" : "int4",
+              "residentBytes" : 3600000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "capability" : "textToImage",
+            "name" : "flux2-klein-4b-bonsai-t2i",
+            "parameters" : [
+              {
+                "kind" : "string",
+                "name" : "prompt",
+                "required" : true,
+                "summary" : "The text prompt."
+              },
+              {
+                "kind" : "string",
+                "name" : "negativePrompt",
+                "required" : false,
+                "summary" : "What to steer away from."
+              },
+              {
+                "kind" : "integer",
+                "name" : "width",
+                "required" : false,
+                "summary" : "Output width."
+              },
+              {
+                "kind" : "integer",
+                "name" : "height",
+                "required" : false,
+                "summary" : "Output height."
+              },
+              {
+                "kind" : "integer",
+                "name" : "steps",
+                "required" : false,
+                "summary" : "Denoising steps."
+              },
+              {
+                "kind" : "number",
+                "name" : "guidanceScale",
+                "required" : false,
+                "summary" : "CFG scale."
+              },
+              {
+                "kind" : "integer",
+                "name" : "seed",
+                "required" : false,
+                "summary" : "RNG seed for reproducibility."
+              }
+            ],
+            "summary" : "Bonsai Image Ternary 4B (Prism ML, Apache-2.0) text-to-image: FLUX.2 klein 4B with the transformer retrained to ternary weights, a 3.9 GB download and the lightest klein-class tier. 4 steps, guidance 1.0, no negative prompt. Draw at 1024²-class sizes: it follows prompts about as well as klein int4 there and clearly worse at 512². It draws a different picture from the klein tiers at the same seed. No editing, no adapters. metaData[\"latentUpscale\"] = 1 | 2 as on the klein tiers.",
+            "supportedModes" : [
+
+            ]
+          }
+        ]
+      },
+      "title" : "Bonsai Image Ternary 4B (Klein 4B)"
+    }
+  ],
+  "offers" : [
+    {
+      "adapter_support" : {
+        "base_model" : "flux2-klein-4b",
+        "formats" : [
+          "bfl-fused",
+          "diffusers-peft"
+        ],
+        "kinds" : [
+          "plain"
+        ],
+        "max_count" : 4,
+        "strength" : {
+          "max" : 2,
+          "min" : 0
+        }
+      },
+      "defaults" : {
+        "count" : 1
+      },
+      "limits" : {
+        "max_pixels" : 16777216,
+        "max_side" : 4096,
+        "min_side" : 256,
+        "size_multiple" : 16
+      },
+      "model" : {
+        "id" : "klein-4b",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "Apache-2.0",
+          "terms_url" : "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        "memory_class" : "large",
+        "notes" : "Distilled 4 steps without CFG: negative prompts do nothing. Strong prompt adherence. Past 1024² it draws a quarter or a sixteenth of the area and upscales it (FlowUpscaler), up to 4096²: the same picture, finer.",
+        "quality_tiers" : [
+          "draft",
+          "standard"
+        ],
+        "speed_class" : "fast",
+        "title" : "FLUX.2 Klein 4B"
+      },
+      "operation" : "image.generate",
+      "params" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "x-klein.steps" : {
+            "default" : 4,
+            "description" : "Denoising steps. Klein 4B is distilled for 4.",
+            "maximum" : 100,
+            "minimum" : 1,
+            "type" : "integer",
+            "x-mes-ui" : {
+              "advanced" : true,
+              "label" : "Steps",
+              "widget" : "slider"
+            }
+          }
+        },
+        "type" : "object"
+      },
+      "profile" : "image"
+    },
+    {
+      "adapter_support" : {
+        "base_model" : "flux2-klein-4b",
+        "formats" : [
+          "bfl-fused",
+          "diffusers-peft"
+        ],
+        "kinds" : [
+          "plain"
+        ],
+        "max_count" : 4,
+        "strength" : {
+          "max" : 2,
+          "min" : 0
+        }
+      },
+      "defaults" : {
+        "count" : 1
+      },
+      "limits" : {
+        "max_pixels" : 16777216,
+        "max_side" : 4096,
+        "min_side" : 256,
+        "size_multiple" : 16
+      },
+      "model" : {
+        "id" : "klein-4b-base",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "Apache-2.0",
+          "terms_url" : "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        "memory_class" : "large",
+        "notes" : "The undistilled model: about 28 steps with CFG, honours negative prompts. Slower; tighter prompt adherence. Past 1024² it draws a quarter or a sixteenth of the area and upscales it, up to 4096².",
+        "quality_tiers" : [
+          "best"
+        ],
+        "speed_class" : "slow",
+        "title" : "FLUX.2 Klein 4B Base"
+      },
+      "operation" : "image.generate",
+      "params" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "x-klein.guidance" : {
+            "default" : 4,
+            "description" : "Classifier-free guidance: how strongly the prompt (and against the negative prompt) steers. 1 turns CFG off.",
+            "maximum" : 20,
+            "minimum" : 1,
+            "type" : "number",
+            "x-mes-ui" : {
+              "advanced" : true,
+              "label" : "Guidance",
+              "widget" : "slider"
+            }
+          },
+          "x-klein.steps" : {
+            "default" : 28,
+            "description" : "Denoising steps; more is slower and finer.",
+            "maximum" : 100,
+            "minimum" : 1,
+            "type" : "integer",
+            "x-mes-ui" : {
+              "advanced" : true,
+              "label" : "Steps",
+              "widget" : "slider"
+            }
+          }
+        },
+        "type" : "object"
+      },
+      "profile" : "image"
+    },
+    {
+      "adapter_support" : {
+        "base_model" : "flux2-klein-4b",
+        "formats" : [
+          "bfl-fused",
+          "diffusers-peft"
+        ],
+        "kinds" : [
+          "plain"
+        ],
+        "max_count" : 4,
+        "strength" : {
+          "max" : 2,
+          "min" : 0
+        }
+      },
+      "defaults" : {
+        "count" : 1
+      },
+      "limits" : {
+        "max_pixels" : 16777216,
+        "max_side" : 4096,
+        "min_side" : 256,
+        "size_multiple" : 16
+      },
+      "model" : {
+        "id" : "klein-4b-rdm",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "Apache-2.0",
+          "terms_url" : "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        "memory_class" : "large",
+        "notes" : "Klein 4B's DiT distilled to one step (RDM, EPFL VITA, Apache-2.0) on Klein's encoder and VAE: about 2.5× faster than the 4-step model at 512². Trained at 512²; negative prompts do nothing. Text to image only.",
+        "quality_tiers" : [
+          "draft"
+        ],
+        "speed_class" : "fast",
+        "title" : "FLUX.2 Klein 4B 1-step (RDM)"
+      },
+      "operation" : "image.generate",
+      "params" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "x-klein.steps" : {
+            "default" : 1,
+            "description" : "Denoising steps. This model is trained for 1.",
+            "maximum" : 100,
+            "minimum" : 1,
+            "type" : "integer",
+            "x-mes-ui" : {
+              "advanced" : true,
+              "label" : "Steps",
+              "widget" : "slider"
+            }
+          }
+        },
+        "type" : "object"
+      },
+      "profile" : "image"
+    },
+    {
+      "defaults" : {
+        "count" : 1
+      },
+      "limits" : {
+        "max_pixels" : 16777216,
+        "max_side" : 4096,
+        "min_side" : 256,
+        "size_multiple" : 16
+      },
+      "model" : {
+        "id" : "klein-4b-bonsai",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "Apache-2.0",
+          "terms_url" : "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        "memory_class" : "medium",
+        "named_only" : true,
+        "notes" : "Created using Bonsai Image by Prism ML (Apache-2.0): FLUX.2 Klein 4B with the transformer retrained to ternary weights. A 3.9 GB download and about 8 GB of memory at 1024², against 26 GB for Klein 4B. Best at 1024²-class sizes: it follows prompts about as well as Klein 4B's int4 lane there, and worse at 512². It draws a different picture from Klein 4B at the same seed. 4 steps, no CFG: negative prompts do nothing. Text to image only, no adapters.",
+        "quality_tiers" : [
+          "draft"
+        ],
+        "speed_class" : "fast",
+        "title" : "Bonsai Image Ternary 4B (Klein 4B)"
+      },
+      "operation" : "image.generate",
+      "params" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "x-klein.steps" : {
+            "default" : 4,
+            "description" : "Denoising steps. This model is made for 4; more adds little and can add artifacts.",
+            "maximum" : 100,
+            "minimum" : 1,
+            "type" : "integer",
+            "x-mes-ui" : {
+              "advanced" : true,
+              "label" : "Steps",
+              "widget" : "slider"
+            }
+          }
+        },
+        "type" : "object"
+      },
+      "profile" : "image"
+    },
+    {
+      "adapter_support" : {
+        "base_model" : "flux2-klein-4b",
+        "formats" : [
+          "bfl-fused",
+          "diffusers-peft"
+        ],
+        "kinds" : [
+          "plain",
+          "ic"
+        ],
+        "max_count" : 4,
+        "strength" : {
+          "max" : 2,
+          "min" : 0
+        }
+      },
+      "adapters_meta" : {
+        "flux2-klein:background-remove" : {
+          "bytes" : 76039072,
+          "clearance" : {
+            "flux2-klein-4b" : "mechanical"
+          },
+          "format" : "bfl-fused",
+          "prompt_template" : "Remove the background from the image",
+          "source" : {
+            "bytes" : 76039072,
+            "file" : "flux-background-remove-lora.safetensors",
+            "repo" : "xocialize/background-remove-FLUX.2-klein-4B-lora",
+            "revision" : "10f38b4af9de00f1a3b177e44d0aaec30d842af6",
+            "sha256" : "79d8cd4a5ea67c196b173aeb7c751bcfffc79823993b2a033107d4a8db68bcea"
+          },
+          "status" : "verified",
+          "trigger" : "Remove the background from the image"
+        },
+        "flux2-klein:consistence-edit" : {
+          "bytes" : 385379872,
+          "clearance" : {
+            "flux2-klein-4b" : "mechanical"
+          },
+          "format" : "diffusers-peft",
+          "prompt_template" : "transform the image to realistic photograph. add realistic details to the corrupted image. restore high frequence details from the corrupted image.",
+          "source" : {
+            "bytes" : 385379872,
+            "file" : "f2k_4B_consist_20260314.safetensors",
+            "repo" : "xocialize/consistence-edit-FLUX.2-klein-4B-lora",
+            "revision" : "f043b846a356529a6b0c269945f0888522064490",
+            "sha256" : "bed1e7e8747bc4572a20a7fcef436e82cfbfa5430d0162eda713b55d7a3c7ce4"
+          },
+          "status" : "verified",
+          "trigger" : "transform the image to realistic photograph. add realistic details to the corrupted image. restore high frequence details from the corrupted image."
+        },
+        "flux2-klein:outpaint" : {
+          "bytes" : 76039072,
+          "clearance" : {
+            "flux2-klein-4b" : "mechanical"
+          },
+          "format" : "bfl-fused",
+          "prompt_template" : "Fill the green spaces according to the image",
+          "source" : {
+            "bytes" : 76039072,
+            "file" : "flux-outpaint-lora.safetensors",
+            "repo" : "xocialize/outpaint-FLUX.2-klein-4B-lora",
+            "revision" : "dafbfeeed5db940fd74cd9c0fb6981560e77d343",
+            "sha256" : "9623927f2471613e0c9d7810da3c39f0b277a448193b223ea3cee67d5750974a"
+          },
+          "status" : "verified",
+          "trigger" : "Fill the green spaces according to the image"
+        },
+        "flux2-klein:refcontrol-pose" : {
+          "bytes" : 92426792,
+          "clearance" : {
+            "flux2-klein-4b" : "mechanical"
+          },
+          "format" : "bfl-fused",
+          "prompt_template" : "apply pose from image 1 with reference from image 2",
+          "source" : {
+            "bytes" : 92426792,
+            "file" : "refcontrol-pose-klein-4b.safetensors",
+            "repo" : "xocialize/refcontrol-FLUX.2-klein-4B-pose-lora",
+            "revision" : "b2b0edf2622f2abd980bf868441149d71b3eb7b0",
+            "sha256" : "f9880f9070576ff1603c0988ed2afc9957deb0d7dd7c52cf15decbd4087f1339"
+          },
+          "status" : "verified",
+          "trigger" : "refcontrol"
+        },
+        "flux2-klein:spritesheet" : {
+          "bytes" : 76039072,
+          "clearance" : {
+            "flux2-klein-4b" : "mechanical"
+          },
+          "format" : "bfl-fused",
+          "prompt_template" : "2x2 sprite sheet",
+          "source" : {
+            "bytes" : 76039072,
+            "file" : "flux-spritesheet-lora.safetensors",
+            "repo" : "xocialize/spritesheet-FLUX.2-klein-4B-lora",
+            "revision" : "9d68d65506dce961fef1473e1edd11def3ff9f96",
+            "sha256" : "8aff1fc288755bfc99d91c9d31313062a0d5a0e2935afc3b87edcc431a45da5a"
+          },
+          "status" : "verified",
+          "trigger" : "2x2 sprite sheet"
+        },
+        "flux2-klein:tryon" : {
+          "bytes" : 92426760,
+          "clearance" : {
+            "flux2-klein-4b" : "perceptual"
+          },
+          "format" : "bfl-fused",
+          "prompt_template" : "TRYON a full-body photo of a person. Replace the outfit with the top and bottom as shown in the reference images. The final image is a full body shot.",
+          "source" : {
+            "bytes" : 92426760,
+            "file" : "tryon-klein-4b.safetensors",
+            "repo" : "xocialize/tryon-FLUX.2-klein-4B-lora",
+            "revision" : "5e590220c687190a3d8dc66d173570f9de097984",
+            "sha256" : "e251c836b4792910cb322317f58a91063f73bef7255031912886af840dc7dd43"
+          },
+          "status" : "verified",
+          "trigger" : "TRYON"
+        },
+        "flux2-klein:zoom" : {
+          "bytes" : 76039072,
+          "clearance" : {
+            "flux2-klein-4b" : "mechanical"
+          },
+          "format" : "bfl-fused",
+          "prompt_template" : "Zoom into the red highlighted area",
+          "source" : {
+            "bytes" : 76039072,
+            "file" : "flux-red-zoom-lora.safetensors",
+            "repo" : "xocialize/zoom-FLUX.2-klein-4B-lora",
+            "revision" : "ec25220671322176b8e6bc13d2bd6ab09bde43ea",
+            "sha256" : "a435808332f495450f203786a45c337163e2d6e8253043035b1202cc7a4f915b"
+          },
+          "status" : "verified",
+          "trigger" : "Zoom into the red highlighted area"
+        }
+      },
+      "limits" : {
+        "max_images" : 4,
+        "max_pixels" : 16777216,
+        "max_side" : 4096,
+        "min_side" : 256,
+        "size_multiple" : 16
+      },
+      "model" : {
+        "adapters" : [
+          {
+            "id" : "flux2-klein:refcontrol-pose",
+            "kind" : "ic",
+            "license" : {
+              "commercial_use" : true,
+              "notice" : "Self-trained by xocialize on black-forest-labs/FLUX.2-klein-base-4B (Apache-2.0). Training frames came from Wikimedia Commons contributors (CC-BY / CC-BY-SA) and Pexels videographers; they are not redistributed, only the weights.",
+              "spdx" : "Apache-2.0",
+              "terms_url" : "https://huggingface.co/xocialize/refcontrol-FLUX.2-klein-4B-pose-lora/blob/b2b0edf2622f2abd980bf868441149d71b3eb7b0/README.md"
+            },
+            "slots" : [
+              {
+                "kind" : "image",
+                "notes" : "OpenPose-style skeleton = target pose. Order is load-bearing.",
+                "required" : true,
+                "role" : "pose"
+              },
+              {
+                "kind" : "image",
+                "notes" : "Subject reference image. Order is load-bearing.",
+                "required" : true,
+                "role" : "reference"
+              }
+            ],
+            "strength" : {
+              "default" : 1,
+              "max" : 2,
+              "min" : 0
+            },
+            "title" : "RefControl Pose"
+          },
+          {
+            "id" : "flux2-klein:consistence-edit",
+            "kind" : "plain",
+            "license" : {
+              "commercial_use" : true,
+              "notice" : "Keep this repo's NOTICE file (the original author's attribution) with any redistributed copy: https://huggingface.co/xocialize/consistence-edit-FLUX.2-klein-4B-lora/blob/f043b846a356529a6b0c269945f0888522064490/NOTICE",
+              "spdx" : "Apache-2.0",
+              "terms_url" : "https://huggingface.co/xocialize/consistence-edit-FLUX.2-klein-4B-lora/blob/f043b846a356529a6b0c269945f0888522064490/LICENSE"
+            },
+            "strength" : {
+              "default" : 0.6,
+              "max" : 2,
+              "min" : 0
+            },
+            "title" : "Consistence Edit"
+          },
+          {
+            "id" : "flux2-klein:background-remove",
+            "kind" : "plain",
+            "license" : {
+              "commercial_use" : true,
+              "notice" : "Keep this repo's NOTICE file (the original author's attribution) with any redistributed copy: https://huggingface.co/xocialize/background-remove-FLUX.2-klein-4B-lora/blob/10f38b4af9de00f1a3b177e44d0aaec30d842af6/NOTICE",
+              "spdx" : "Apache-2.0",
+              "terms_url" : "https://huggingface.co/xocialize/background-remove-FLUX.2-klein-4B-lora/blob/10f38b4af9de00f1a3b177e44d0aaec30d842af6/LICENSE"
+            },
+            "strength" : {
+              "default" : 1.1,
+              "max" : 2,
+              "min" : 0
+            },
+            "title" : "Background Removal"
+          },
+          {
+            "id" : "flux2-klein:outpaint",
+            "kind" : "plain",
+            "license" : {
+              "commercial_use" : true,
+              "notice" : "Keep this repo's NOTICE file (the original author's attribution) with any redistributed copy: https://huggingface.co/xocialize/outpaint-FLUX.2-klein-4B-lora/blob/dafbfeeed5db940fd74cd9c0fb6981560e77d343/NOTICE",
+              "spdx" : "Apache-2.0",
+              "terms_url" : "https://huggingface.co/xocialize/outpaint-FLUX.2-klein-4B-lora/blob/dafbfeeed5db940fd74cd9c0fb6981560e77d343/LICENSE"
+            },
+            "strength" : {
+              "default" : 1.1,
+              "max" : 2,
+              "min" : 0
+            },
+            "title" : "Outpaint (Green Screen)"
+          },
+          {
+            "id" : "flux2-klein:spritesheet",
+            "kind" : "plain",
+            "license" : {
+              "commercial_use" : true,
+              "notice" : "Keep this repo's NOTICE file (the original author's attribution) with any redistributed copy: https://huggingface.co/xocialize/spritesheet-FLUX.2-klein-4B-lora/blob/9d68d65506dce961fef1473e1edd11def3ff9f96/NOTICE",
+              "spdx" : "Apache-2.0",
+              "terms_url" : "https://huggingface.co/xocialize/spritesheet-FLUX.2-klein-4B-lora/blob/9d68d65506dce961fef1473e1edd11def3ff9f96/LICENSE"
+            },
+            "strength" : {
+              "default" : 1.1,
+              "max" : 2,
+              "min" : 0
+            },
+            "title" : "2x2 Sprite Sheet"
+          },
+          {
+            "id" : "flux2-klein:zoom",
+            "kind" : "plain",
+            "license" : {
+              "commercial_use" : true,
+              "notice" : "Keep this repo's NOTICE file (the original author's attribution) with any redistributed copy: https://huggingface.co/xocialize/zoom-FLUX.2-klein-4B-lora/blob/ec25220671322176b8e6bc13d2bd6ab09bde43ea/NOTICE",
+              "spdx" : "Apache-2.0",
+              "terms_url" : "https://huggingface.co/xocialize/zoom-FLUX.2-klein-4B-lora/blob/ec25220671322176b8e6bc13d2bd6ab09bde43ea/LICENSE"
+            },
+            "strength" : {
+              "default" : 1.1,
+              "max" : 2,
+              "min" : 0
+            },
+            "title" : "Red Zoom"
+          },
+          {
+            "id" : "flux2-klein:tryon",
+            "kind" : "ic",
+            "license" : {
+              "commercial_use" : true,
+              "notice" : "Self-trained by xocialize on black-forest-labs/FLUX.2-klein-base-4B (Apache-2.0). Training frames came from Pexels (train-only); they are not redistributed, only the weights.",
+              "spdx" : "Apache-2.0",
+              "terms_url" : "https://huggingface.co/xocialize/tryon-FLUX.2-klein-4B-lora/blob/5e590220c687190a3d8dc66d173570f9de097984/README.md"
+            },
+            "slots" : [
+              {
+                "kind" : "image",
+                "notes" : "Full-body person with the outfit region masked/greyed (agnostic). Order is load-bearing.",
+                "required" : true,
+                "role" : "person"
+              },
+              {
+                "kind" : "image",
+                "notes" : "Isolated top garment. Order is load-bearing.",
+                "required" : true,
+                "role" : "top"
+              },
+              {
+                "kind" : "image",
+                "notes" : "Isolated bottom garment (or the dress, in both top+bottom slots). Order is load-bearing.",
+                "required" : true,
+                "role" : "bottom"
+              }
+            ],
+            "strength" : {
+              "default" : 1,
+              "max" : 2,
+              "min" : 0
+            },
+            "title" : "Virtual Try-On"
+          }
+        ],
+        "default" : true,
+        "id" : "klein-4b",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "Apache-2.0",
+          "terms_url" : "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        "memory_class" : "large",
+        "notes" : "Multi-reference editing: up to 4 images, named in the instruction in order (\"the subject from image 1, on a beach\"). Drawn from noise at 1024² unless a size is asked, and returned at the first image's size; strength does nothing. Past 1024² it draws a quarter or a sixteenth of the area and upscales it (FlowUpscaler), up to 4096².",
+        "quality_tiers" : [
+          "draft",
+          "standard"
+        ],
+        "speed_class" : "fast",
+        "title" : "FLUX.2 Klein 4B"
+      },
+      "operation" : "image.edit",
+      "params" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "x-klein.steps" : {
+            "default" : 4,
+            "description" : "Denoising steps. Klein 4B is distilled for 4.",
+            "maximum" : 100,
+            "minimum" : 1,
+            "type" : "integer",
+            "x-mes-ui" : {
+              "advanced" : true,
+              "label" : "Steps",
+              "widget" : "slider"
+            }
+          }
+        },
+        "type" : "object"
+      },
+      "profile" : "image"
+    },
+    {
+      "adapter_support" : {
+        "base_model" : "flux2-klein-4b",
+        "formats" : [
+          "bfl-fused",
+          "diffusers-peft"
+        ],
+        "kinds" : [
+          "plain",
+          "ic"
+        ],
+        "max_count" : 4,
+        "strength" : {
+          "max" : 2,
+          "min" : 0
+        }
+      },
+      "adapters_meta" : {
+        "flux2-klein:background-remove" : {
+          "bytes" : 76039072,
+          "clearance" : {
+            "flux2-klein-4b" : "mechanical"
+          },
+          "format" : "bfl-fused",
+          "prompt_template" : "Remove the background from the image",
+          "source" : {
+            "bytes" : 76039072,
+            "file" : "flux-background-remove-lora.safetensors",
+            "repo" : "xocialize/background-remove-FLUX.2-klein-4B-lora",
+            "revision" : "10f38b4af9de00f1a3b177e44d0aaec30d842af6",
+            "sha256" : "79d8cd4a5ea67c196b173aeb7c751bcfffc79823993b2a033107d4a8db68bcea"
+          },
+          "status" : "verified",
+          "trigger" : "Remove the background from the image"
+        },
+        "flux2-klein:consistence-edit" : {
+          "bytes" : 385379872,
+          "clearance" : {
+            "flux2-klein-4b" : "mechanical"
+          },
+          "format" : "diffusers-peft",
+          "prompt_template" : "transform the image to realistic photograph. add realistic details to the corrupted image. restore high frequence details from the corrupted image.",
+          "source" : {
+            "bytes" : 385379872,
+            "file" : "f2k_4B_consist_20260314.safetensors",
+            "repo" : "xocialize/consistence-edit-FLUX.2-klein-4B-lora",
+            "revision" : "f043b846a356529a6b0c269945f0888522064490",
+            "sha256" : "bed1e7e8747bc4572a20a7fcef436e82cfbfa5430d0162eda713b55d7a3c7ce4"
+          },
+          "status" : "verified",
+          "trigger" : "transform the image to realistic photograph. add realistic details to the corrupted image. restore high frequence details from the corrupted image."
+        },
+        "flux2-klein:outpaint" : {
+          "bytes" : 76039072,
+          "clearance" : {
+            "flux2-klein-4b" : "mechanical"
+          },
+          "format" : "bfl-fused",
+          "prompt_template" : "Fill the green spaces according to the image",
+          "source" : {
+            "bytes" : 76039072,
+            "file" : "flux-outpaint-lora.safetensors",
+            "repo" : "xocialize/outpaint-FLUX.2-klein-4B-lora",
+            "revision" : "dafbfeeed5db940fd74cd9c0fb6981560e77d343",
+            "sha256" : "9623927f2471613e0c9d7810da3c39f0b277a448193b223ea3cee67d5750974a"
+          },
+          "status" : "verified",
+          "trigger" : "Fill the green spaces according to the image"
+        },
+        "flux2-klein:refcontrol-pose" : {
+          "bytes" : 92426792,
+          "clearance" : {
+            "flux2-klein-4b" : "mechanical"
+          },
+          "format" : "bfl-fused",
+          "prompt_template" : "apply pose from image 1 with reference from image 2",
+          "source" : {
+            "bytes" : 92426792,
+            "file" : "refcontrol-pose-klein-4b.safetensors",
+            "repo" : "xocialize/refcontrol-FLUX.2-klein-4B-pose-lora",
+            "revision" : "b2b0edf2622f2abd980bf868441149d71b3eb7b0",
+            "sha256" : "f9880f9070576ff1603c0988ed2afc9957deb0d7dd7c52cf15decbd4087f1339"
+          },
+          "status" : "verified",
+          "trigger" : "refcontrol"
+        },
+        "flux2-klein:spritesheet" : {
+          "bytes" : 76039072,
+          "clearance" : {
+            "flux2-klein-4b" : "mechanical"
+          },
+          "format" : "bfl-fused",
+          "prompt_template" : "2x2 sprite sheet",
+          "source" : {
+            "bytes" : 76039072,
+            "file" : "flux-spritesheet-lora.safetensors",
+            "repo" : "xocialize/spritesheet-FLUX.2-klein-4B-lora",
+            "revision" : "9d68d65506dce961fef1473e1edd11def3ff9f96",
+            "sha256" : "8aff1fc288755bfc99d91c9d31313062a0d5a0e2935afc3b87edcc431a45da5a"
+          },
+          "status" : "verified",
+          "trigger" : "2x2 sprite sheet"
+        },
+        "flux2-klein:tryon" : {
+          "bytes" : 92426760,
+          "clearance" : {
+            "flux2-klein-4b" : "perceptual"
+          },
+          "format" : "bfl-fused",
+          "prompt_template" : "TRYON a full-body photo of a person. Replace the outfit with the top and bottom as shown in the reference images. The final image is a full body shot.",
+          "source" : {
+            "bytes" : 92426760,
+            "file" : "tryon-klein-4b.safetensors",
+            "repo" : "xocialize/tryon-FLUX.2-klein-4B-lora",
+            "revision" : "5e590220c687190a3d8dc66d173570f9de097984",
+            "sha256" : "e251c836b4792910cb322317f58a91063f73bef7255031912886af840dc7dd43"
+          },
+          "status" : "verified",
+          "trigger" : "TRYON"
+        },
+        "flux2-klein:zoom" : {
+          "bytes" : 76039072,
+          "clearance" : {
+            "flux2-klein-4b" : "mechanical"
+          },
+          "format" : "bfl-fused",
+          "prompt_template" : "Zoom into the red highlighted area",
+          "source" : {
+            "bytes" : 76039072,
+            "file" : "flux-red-zoom-lora.safetensors",
+            "repo" : "xocialize/zoom-FLUX.2-klein-4B-lora",
+            "revision" : "ec25220671322176b8e6bc13d2bd6ab09bde43ea",
+            "sha256" : "a435808332f495450f203786a45c337163e2d6e8253043035b1202cc7a4f915b"
+          },
+          "status" : "verified",
+          "trigger" : "Zoom into the red highlighted area"
+        }
+      },
+      "limits" : {
+        "max_images" : 4,
+        "max_pixels" : 16777216,
+        "max_side" : 4096,
+        "min_side" : 256,
+        "size_multiple" : 16
+      },
+      "model" : {
+        "adapters" : [
+          {
+            "id" : "flux2-klein:refcontrol-pose",
+            "kind" : "ic",
+            "license" : {
+              "commercial_use" : true,
+              "notice" : "Self-trained by xocialize on black-forest-labs/FLUX.2-klein-base-4B (Apache-2.0). Training frames came from Wikimedia Commons contributors (CC-BY / CC-BY-SA) and Pexels videographers; they are not redistributed, only the weights.",
+              "spdx" : "Apache-2.0",
+              "terms_url" : "https://huggingface.co/xocialize/refcontrol-FLUX.2-klein-4B-pose-lora/blob/b2b0edf2622f2abd980bf868441149d71b3eb7b0/README.md"
+            },
+            "slots" : [
+              {
+                "kind" : "image",
+                "notes" : "OpenPose-style skeleton = target pose. Order is load-bearing.",
+                "required" : true,
+                "role" : "pose"
+              },
+              {
+                "kind" : "image",
+                "notes" : "Subject reference image. Order is load-bearing.",
+                "required" : true,
+                "role" : "reference"
+              }
+            ],
+            "strength" : {
+              "default" : 1,
+              "max" : 2,
+              "min" : 0
+            },
+            "title" : "RefControl Pose"
+          },
+          {
+            "id" : "flux2-klein:consistence-edit",
+            "kind" : "plain",
+            "license" : {
+              "commercial_use" : true,
+              "notice" : "Keep this repo's NOTICE file (the original author's attribution) with any redistributed copy: https://huggingface.co/xocialize/consistence-edit-FLUX.2-klein-4B-lora/blob/f043b846a356529a6b0c269945f0888522064490/NOTICE",
+              "spdx" : "Apache-2.0",
+              "terms_url" : "https://huggingface.co/xocialize/consistence-edit-FLUX.2-klein-4B-lora/blob/f043b846a356529a6b0c269945f0888522064490/LICENSE"
+            },
+            "strength" : {
+              "default" : 0.6,
+              "max" : 2,
+              "min" : 0
+            },
+            "title" : "Consistence Edit"
+          },
+          {
+            "id" : "flux2-klein:background-remove",
+            "kind" : "plain",
+            "license" : {
+              "commercial_use" : true,
+              "notice" : "Keep this repo's NOTICE file (the original author's attribution) with any redistributed copy: https://huggingface.co/xocialize/background-remove-FLUX.2-klein-4B-lora/blob/10f38b4af9de00f1a3b177e44d0aaec30d842af6/NOTICE",
+              "spdx" : "Apache-2.0",
+              "terms_url" : "https://huggingface.co/xocialize/background-remove-FLUX.2-klein-4B-lora/blob/10f38b4af9de00f1a3b177e44d0aaec30d842af6/LICENSE"
+            },
+            "strength" : {
+              "default" : 1.1,
+              "max" : 2,
+              "min" : 0
+            },
+            "title" : "Background Removal"
+          },
+          {
+            "id" : "flux2-klein:outpaint",
+            "kind" : "plain",
+            "license" : {
+              "commercial_use" : true,
+              "notice" : "Keep this repo's NOTICE file (the original author's attribution) with any redistributed copy: https://huggingface.co/xocialize/outpaint-FLUX.2-klein-4B-lora/blob/dafbfeeed5db940fd74cd9c0fb6981560e77d343/NOTICE",
+              "spdx" : "Apache-2.0",
+              "terms_url" : "https://huggingface.co/xocialize/outpaint-FLUX.2-klein-4B-lora/blob/dafbfeeed5db940fd74cd9c0fb6981560e77d343/LICENSE"
+            },
+            "strength" : {
+              "default" : 1.1,
+              "max" : 2,
+              "min" : 0
+            },
+            "title" : "Outpaint (Green Screen)"
+          },
+          {
+            "id" : "flux2-klein:spritesheet",
+            "kind" : "plain",
+            "license" : {
+              "commercial_use" : true,
+              "notice" : "Keep this repo's NOTICE file (the original author's attribution) with any redistributed copy: https://huggingface.co/xocialize/spritesheet-FLUX.2-klein-4B-lora/blob/9d68d65506dce961fef1473e1edd11def3ff9f96/NOTICE",
+              "spdx" : "Apache-2.0",
+              "terms_url" : "https://huggingface.co/xocialize/spritesheet-FLUX.2-klein-4B-lora/blob/9d68d65506dce961fef1473e1edd11def3ff9f96/LICENSE"
+            },
+            "strength" : {
+              "default" : 1.1,
+              "max" : 2,
+              "min" : 0
+            },
+            "title" : "2x2 Sprite Sheet"
+          },
+          {
+            "id" : "flux2-klein:zoom",
+            "kind" : "plain",
+            "license" : {
+              "commercial_use" : true,
+              "notice" : "Keep this repo's NOTICE file (the original author's attribution) with any redistributed copy: https://huggingface.co/xocialize/zoom-FLUX.2-klein-4B-lora/blob/ec25220671322176b8e6bc13d2bd6ab09bde43ea/NOTICE",
+              "spdx" : "Apache-2.0",
+              "terms_url" : "https://huggingface.co/xocialize/zoom-FLUX.2-klein-4B-lora/blob/ec25220671322176b8e6bc13d2bd6ab09bde43ea/LICENSE"
+            },
+            "strength" : {
+              "default" : 1.1,
+              "max" : 2,
+              "min" : 0
+            },
+            "title" : "Red Zoom"
+          },
+          {
+            "id" : "flux2-klein:tryon",
+            "kind" : "ic",
+            "license" : {
+              "commercial_use" : true,
+              "notice" : "Self-trained by xocialize on black-forest-labs/FLUX.2-klein-base-4B (Apache-2.0). Training frames came from Pexels (train-only); they are not redistributed, only the weights.",
+              "spdx" : "Apache-2.0",
+              "terms_url" : "https://huggingface.co/xocialize/tryon-FLUX.2-klein-4B-lora/blob/5e590220c687190a3d8dc66d173570f9de097984/README.md"
+            },
+            "slots" : [
+              {
+                "kind" : "image",
+                "notes" : "Full-body person with the outfit region masked/greyed (agnostic). Order is load-bearing.",
+                "required" : true,
+                "role" : "person"
+              },
+              {
+                "kind" : "image",
+                "notes" : "Isolated top garment. Order is load-bearing.",
+                "required" : true,
+                "role" : "top"
+              },
+              {
+                "kind" : "image",
+                "notes" : "Isolated bottom garment (or the dress, in both top+bottom slots). Order is load-bearing.",
+                "required" : true,
+                "role" : "bottom"
+              }
+            ],
+            "strength" : {
+              "default" : 1,
+              "max" : 2,
+              "min" : 0
+            },
+            "title" : "Virtual Try-On"
+          }
+        ],
+        "id" : "klein-4b-base",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "Apache-2.0",
+          "terms_url" : "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        "memory_class" : "large",
+        "notes" : "Multi-reference editing with CFG, for tighter instruction adherence; about 28 steps.",
+        "quality_tiers" : [
+          "best"
+        ],
+        "speed_class" : "slow",
+        "title" : "FLUX.2 Klein 4B Base"
+      },
+      "operation" : "image.edit",
+      "params" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "x-klein.guidance" : {
+            "default" : 4,
+            "description" : "Classifier-free guidance: how strongly the prompt (and against the negative prompt) steers. 1 turns CFG off.",
+            "maximum" : 20,
+            "minimum" : 1,
+            "type" : "number",
+            "x-mes-ui" : {
+              "advanced" : true,
+              "label" : "Guidance",
+              "widget" : "slider"
+            }
+          },
+          "x-klein.steps" : {
+            "default" : 28,
+            "description" : "Denoising steps; more is slower and finer.",
+            "maximum" : 100,
+            "minimum" : 1,
+            "type" : "integer",
+            "x-mes-ui" : {
+              "advanced" : true,
+              "label" : "Steps",
+              "widget" : "slider"
+            }
+          }
+        },
+        "type" : "object"
+      },
+      "profile" : "image"
+    }
+  ],
+  "protocol" : 1,
+  "repo" : "https://github.com/xocialize-code/gaea-plugin-flux2-klein",
+  "settings" : [
+
+  ],
+  "summary" : "Black Forest Labs FLUX.2 [klein] 4B (Apache-2.0): a compact rectified-flow MMDiT with Qwen3-4B conditioning. The distilled 4-step model and the 28-step base, for generation and multi-reference editing.",
+  "team" : "CFZS6RXUCP",
+  "title" : "FLUX.2 Klein",
+  "version" : "0.5.0"
+}

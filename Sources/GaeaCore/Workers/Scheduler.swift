@@ -296,6 +296,11 @@ public actor Scheduler: WorkerControl {
     /// What the engine measured of each model's weights volume when it refused a lane (`plugin/model` → bytes per second).
     var volumeReads: [String: UInt64] = [:]
     var busy: Set<String> = []
+    /// The plugins whose worker is downloading weights for `fetch`, and how many downloads each has open. Such a worker
+    /// isn't running a job, but it mustn't be stopped as idle either.
+    var fetching: [String: Int] = [:]
+    /// Running a job, or downloading weights: not to be stopped as idle.
+    func occupied(_ id: String) -> Bool { busy.contains(id) || fetching[id] != nil }
     /// Called whenever a worker starts or stops (the System page's process list).
     var onWorkersChanged: (@Sendable () -> Void)?
     /// Where macOS writes crash reports.
@@ -390,14 +395,14 @@ public actor Scheduler: WorkerControl {
         log("scheduler: models root \(modelsRoot.path) → \(root.path)")
         modelsRoot = root
         for id in Array(slots.keys) {
-            if busy.contains(id) { restartWhenIdle.insert(id) } else { await retire(plugin: id) }
+            if occupied(id) { restartWhenIdle.insert(id) } else { await retire(plugin: id) }
         }
     }
     public func observeWorkers(_ handler: @escaping @Sendable () -> Void) { onWorkersChanged = handler }
 
     // MARK: - WorkerControl
 
-    public func isIdle(plugin id: String) -> Bool { !busy.contains(id) }
+    public func isIdle(plugin id: String) -> Bool { !occupied(id) }
 
     public func retire(plugin id: String) async {
         guard let slot = slots.removeValue(forKey: id) else { return }
@@ -448,7 +453,8 @@ public actor Scheduler: WorkerControl {
         let tenants = slots.values.sorted { $0.plugin.id < $1.plugin.id }.map { slot in
             MemoryTenant(id: slot.plugin.id, persistentBytes: slot.persistentBytes, peakTransientBytes: slot.peakTransientBytes,
                          measuredBytes: slot.worker.physFootprint,
-                         lastUsed: UInt64(max(0, slot.lastUsed.timeIntervalSinceReferenceDate) * 1000), evictable: slot.worker.isRunning)
+                         lastUsed: UInt64(max(0, slot.lastUsed.timeIntervalSinceReferenceDate) * 1000),
+                         evictable: slot.worker.isRunning && fetching[slot.plugin.id] == nil)
         }
         let runs = slots.values.filter { busy.contains($0.plugin.id) }.map {
             MemoryRun(token: "run:\($0.plugin.id)", tenant: $0.plugin.id, transientBytes: $0.peakTransientBytes)
@@ -513,7 +519,7 @@ public actor Scheduler: WorkerControl {
         slots[job.pluginID]?.runTransientBytes = nil
         busy.remove(job.pluginID)
         slots[job.pluginID]?.lastUsed = Date()
-        if restartWhenIdle.remove(job.pluginID) != nil { await retire(plugin: job.pluginID) }
+        if !occupied(job.pluginID), restartWhenIdle.remove(job.pluginID) != nil { await retire(plugin: job.pluginID) }
         await gpu.release()
         await manager.pluginBecameIdle(job.pluginID)
         return try outcome.get()
@@ -695,6 +701,53 @@ public actor Scheduler: WorkerControl {
             await gpu.release()
             throw error
         }
+    }
+
+    public struct Fetched: Sendable {
+        public var model: String
+        public var lane: String
+        public var seconds: Double
+        /// What the worker says it downloaded; 0 when everything was already under the models root.
+        public var downloadedBytes: Int64
+    }
+
+    /// Downloads `model`'s weights under the models root and loads nothing (GPP-1 §3.2 `materialize`), for the starter
+    /// set (G-33): a first job then waits for a load, not for a download.
+    /// - **It holds neither the GPU nor any memory beyond the worker itself,** so jobs run beside it. The worker isn't
+    ///   stopped as idle while it downloads.
+    /// - **The lane** is `named`, else the operator's default, else the manifest's when it fits the budget, else the
+    ///   largest that does: what a first job on an idle server would load.
+    /// - **Only for lanes the engine materializes.** A lane whose package fetches its own weights has no download-only
+    ///   step: `warm` it.
+    public func fetch(pluginID: String, model modelID: String, lane named: String? = nil,
+                      progress: (@Sendable (Double, Int64?, Int64?) -> Void)? = nil) async throws -> Fetched {
+        let plugin = try await manager.launchable(pluginID)
+        guard plugin.trusted, plugin.enabled else { throw WorkerFailure(code: "unknown_model", message: "\(plugin.title) isn't enabled and trusted") }
+        guard var model = plugin.model(modelID) else { throw WorkerFailure(code: "unknown_model", message: "no model \(modelID)") }
+        let off = controls.lanesOff(plugin: plugin.id, model: model.id)
+        if let named, off.contains(named) { throw LaneChoice.Refusal.laneOff(named, model: model.id) }
+        model = OperatorControls.applying(lanesOff: off, to: model)
+        guard !model.lanes.isEmpty else { throw WorkerFailure(code: "unknown_model", message: "every lane of \(model.id) is switched off") }
+        let preferred = (try? database.setting(Self.laneSetting(plugin: plugin.id, model: model.id))) ?? nil
+        let lane = try LaneChoice.choose(model, named: named, preferred: preferred, available: budgetBytes).lane
+        guard lane.resolved.materialization == .engine else {
+            throw WorkerFailure(code: "invalid_request", message: "\(model.id)'s package downloads its own weights when it loads: "
+                + "gaea plugins warm \(plugin.id) \(model.id)")
+        }
+        fetching[pluginID, default: 0] += 1
+        defer {
+            if let left = fetching[pluginID], left > 1 { fetching[pluginID] = left - 1 } else { fetching[pluginID] = nil }
+            slots[pluginID]?.lastUsed = Date()
+        }
+        if let slot = slots[pluginID], !busy.contains(pluginID), fetching[pluginID] == 1,
+           slot.plugin.version != plugin.version || !slot.worker.isRunning { await retire(plugin: pluginID) }
+        let worker = try await ensureWorker(plugin)
+        let started = ContinuousClock.now
+        log("scheduler: fetching \(model.id) \(lane.id) on \(pluginID)")
+        let bytes = try await worker.materialize(model: model.id, lane: lane.id, progress: progress)
+        let d = ContinuousClock.now - started
+        return Fetched(model: model.id, lane: lane.id, seconds: Double(d.components.seconds) + Double(d.components.attoseconds) / 1e18,
+                       downloadedBytes: bytes)
     }
 
     /// Picks the lane (G-23) against what stopping every idle worker would free, then admits it under the memory policy.
@@ -888,7 +941,7 @@ public actor Scheduler: WorkerControl {
             onWorkersChanged?()
         }
         // A death during a job is `run`'s to record, since it knows what became of the job.
-        if !busy.contains(id) { await crashed(worker.exitInfo, plugin: id, version: worker.version, outcome: .idle) }
+        if !busy.contains(id), fetching[id] == nil { await crashed(worker.exitInfo, plugin: id, version: worker.version, outcome: .idle) }
     }
 
     // MARK: - Crashes (SRV-8, G-26)
@@ -968,7 +1021,7 @@ public actor Scheduler: WorkerControl {
     /// Shuts down workers idle longer than the idle timeout.
     public func sweepIdle() async {
         let cutoff = Date().addingTimeInterval(-Double(idleTimeout.components.seconds))
-        for slot in slots.values where !busy.contains(slot.plugin.id) && slot.lastUsed < cutoff {
+        for slot in slots.values where !occupied(slot.plugin.id) && slot.lastUsed < cutoff {
             log("scheduler: \(slot.plugin.id) idle since \(slot.lastUsed.formatted(.iso8601)); stopping")
             await retire(plugin: slot.plugin.id)
         }
@@ -984,7 +1037,7 @@ public actor Scheduler: WorkerControl {
     }
 
     public func unload(model id: String) async {
-        guard let slot = slots.values.first(where: { $0.prepared[id] != nil }), !busy.contains(slot.plugin.id) else { return }
+        guard let slot = slots.values.first(where: { $0.prepared[id] != nil }), !occupied(slot.plugin.id) else { return }
         if slot.prepared.count == 1 {
             await retire(plugin: slot.plugin.id)
         } else {

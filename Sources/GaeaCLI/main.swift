@@ -15,6 +15,10 @@ import GaeaOperator
 //   gaea plugins enable|disable <id>
 //   gaea plugins remove <id>
 //   gaea plugins logs <id> [-n 80]      a plugin's events and its worker's stderr (UI-6)
+//   gaea plugins warm <id> [model] [lane]  download (when missing) and load a plugin's models now
+//   gaea plugins fetch <id> <model> [lane]  download a model's weights and load nothing; jobs run beside it
+//   gaea starter                        the starter set (G-33): what it would install and download on this server
+//   gaea starter add [--no-weights]     install it, each plugin pinned to Gaea's team, and download its weights
 //   gaea crashes [<plugin>] [-n 50]     worker crashes, newest first, and quarantines (SRV-8, G-26)
 //   gaea crashes show <id>              one crash: what ran, how it ended, stderr's last lines, macOS's crash report
 //   gaea trust [list]                   the trusted teams and the releases held for an answer (AB-T-0411). A notarized
@@ -49,7 +53,9 @@ import GaeaOperator
 let usage = """
     usage: gaea status | logs [-n N] | ledger
            gaea plugins [list | add <repo-url> [version] | check | update <id> [version] | rollback <id>
-                         | enable <id> | disable <id> | remove <id> | logs <id> [-n N] | warm <id> [model] [lane]]
+                         | enable <id> | disable <id> | remove <id> | logs <id> [-n N] | warm <id> [model] [lane]
+                         | fetch <id> <model> [lane]]
+           gaea starter [add [--no-weights]]
            gaea workers idle [<seconds> | default]
            gaea crashes [<plugin> | show <id>]
            gaea trust [list | approve <held-id | team> | decline <held-id> | remove <team>]
@@ -107,6 +113,12 @@ func fail(_ message: String) -> Never {
         if args.count >= 4 { a["model"] = args[3] }
         if args.count >= 5 { a["lane"] = args[4] }
         return OperatorRequest(command: .pluginsWarm, args: a)
+    case ("plugins", "fetch"):
+        guard args.count >= 4 else { fail(usage) }
+        var a = ["id": operand(), "model": args[3]]
+        if args.count >= 5 { a["lane"] = args[4] }
+        return OperatorRequest(command: .pluginsFetch, args: a)
+    case ("starter", nil): return OperatorRequest(command: .starter)
     case ("crashes", "show"): return OperatorRequest(command: .crashesShow, args: ["id": operand()])
     case ("crashes", let plugin):
         var a: [String: String] = [:]
@@ -176,7 +188,51 @@ func fail(_ message: String) -> Never {
     }
 }
 
+/// `gaea starter add`: the set in steps, one request each, so every install and every download says when it's done.
+/// A step that fails stops the rest. The weights are skipped with `--no-weights`, and refused when the models root's
+/// volume lacks the room.
+@MainActor func addStarterSet() throws -> Never {
+    let client = OperatorClient()
+    let noWeights = args.contains("--no-weights")
+    let first = try client.send(OperatorRequest(command: .starter))
+    guard first.ok, let json = first.json, let preview = try? JSONDecoder().decode(StarterPreview.self, from: Data(json.utf8)) else {
+        fail(first.text)
+    }
+    for plugin in preview.plugins {
+        if let problem = plugin.problem { fail("\(plugin.title) couldn't be read: \(problem)") }
+        if !plugin.fits {
+            print("\(plugin.title) isn't offered here: it needs a memory budget of "
+                + "\(plugin.needBytes.map(StarterPreview.gb) ?? "more"), and this server's is \(StarterPreview.gb(preview.budgetBytes)).")
+        }
+    }
+    let fetch = noWeights ? [] : preview.defaultFetch
+    if let short = preview.shortfall(fetching: fetch) {
+        fail("The models root (\(preview.modelsRoot)) lacks \(StarterPreview.gb(short)) for "
+            + "\(StarterPreview.gb(preview.downloadBytes(fetching: fetch))) of downloads. Move it with gaea models root <folder>, "
+            + "or add --no-weights.")
+    }
+    for plugin in preview.plugins where plugin.addable {
+        print("Installing \(plugin.title) \(plugin.version ?? "")…")
+        let response = try client.send(OperatorRequest(command: .starterAdd, args: ["plugin": plugin.id]))
+        print(response.text)
+        if !response.ok { exit(1) }
+    }
+    for plugin in preview.plugins where plugin.installed || plugin.addable {
+        for model in plugin.models where fetch.contains(model.id) {
+            print("Downloading \(model.title), about \(StarterPreview.gb(model.downloadBytes))…")
+            var a = ["id": plugin.id, "model": model.id]
+            if let lane = model.lane { a["lane"] = lane }
+            let response = try client.send(OperatorRequest(command: .pluginsFetch, args: a))
+            print(response.text)
+            if !response.ok { exit(1) }
+        }
+    }
+    if preview.complete { print("Nothing to add: the set is installed and its weights are there.") }
+    exit(0)
+}
+
 do {
+    if args.first == "starter", args.dropFirst().first == "add" { try addStarterSet() }
     let response = try OperatorClient().send(request())
     if wantsJSON, let json = response.json {
         print(json)

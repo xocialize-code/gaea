@@ -46,6 +46,7 @@ public actor PluginManager {
         case unknownHold(String)
         case builtInTeam(String)
         case unknownTeam(String)
+        case wrongTeam(plugin: String, found: String, wanted: String)
 
         public var description: String {
             switch self {
@@ -63,6 +64,8 @@ public actor PluginManager {
             case .builtInTeam(let team): "\(team) is Gaea's own team, trusted always."
             case .unknownTeam(let team):
                 "No installed or held plugin is signed by \(team). A team is approved from one of its releases: add the plugin first."
+            case let .wrongTeam(plugin, found, wanted):
+                "Refused: \(plugin) is signed by \(found), and this plugin is taken only from \(wanted)."
             }
         }
     }
@@ -158,8 +161,11 @@ public actor PluginManager {
     /// Adds a plugin from its repo: the newest compatible release (or the release `version` names, a pre-release
     /// included), downloaded, checked (sha256, signature, manifest) and installed enabled. A release signed by a team
     /// that isn't trusted is held for the operator (AB-T-0411).
+    ///
+    /// `requiring` pins the release to one team (the starter set, G-33): a bundle whose checked signature is another
+    /// team's is refused, and so is one that would be held. Nothing is kept and nobody is asked.
     @discardableResult
-    public func add(repository text: String, version: String? = nil,
+    public func add(repository text: String, version: String? = nil, requiring team: String? = nil,
                     progress: @escaping @Sendable (Double) -> Void = { _ in }) async throws -> AddOutcome {
         guard let repo = PluginRepository(text) else { throw ManagerError.badRepository(text) }
         progress(0.02)
@@ -172,7 +178,7 @@ public actor PluginManager {
             throw ManagerError.alreadyAdded("\(existing.title) (\(existing.id))")
         }
         let record: GaeaDatabase.VersionRecord
-        switch try await install(release, expected: releaseManifest, repo: repo, kind: .add, progress: progress) {
+        switch try await install(release, expected: releaseManifest, repo: repo, kind: .add, requiring: team, progress: progress) {
         case .verified(let verified): record = verified
         case .held(let held):
             progress(1)
@@ -186,6 +192,12 @@ public actor PluginManager {
         progress(1)
         await onChange?()
         return .installed(try launchable(releaseManifest.id))
+    }
+
+    /// What `add` would install from a repo, read and not downloaded: the newest compatible release and its manifest.
+    public func newest(repository text: String) async throws -> (release: PluginRelease, manifest: PluginManifest) {
+        guard let repo = PluginRepository(text) else { throw ManagerError.badRepository(text) }
+        return try await newestCompatible(repo, newerThan: nil)
     }
 
     /// The newest release whose manifest this Gaea can run (`compatibility`), newer than `current` when given.
@@ -281,6 +293,7 @@ public actor PluginManager {
     /// check and are held in `paths.held` for the operator instead: one Apple hasn't notarized, from a team that isn't on
     /// the trust list; and an update signed by a different team than the plugin it updates, notarized or not.
     func install(_ release: PluginRelease, expected: PluginManifest, repo: PluginRepository, kind: HeldRelease.Kind,
+                 requiring requiredTeam: String? = nil,
                  progress: @escaping @Sendable (Double) -> Void) async throws -> Installed {
         let fm = FileManager.default
         let staging = paths.staging.appending(path: UUID().uuidString, directoryHint: .isDirectory)
@@ -336,7 +349,17 @@ public actor PluginManager {
 
         let manifestDigest = SHA256.hash(data: manifestData).map { String(format: "%02x", $0) }.joined()
         let installedTeam = kind == .update ? try database.plugin(manifest.id)?.team : nil
+        if let requiredTeam, signature.team != requiredTeam {
+            database.record("refused", plugin: manifest.id, version: release.version.description,
+                            "signed by \(signature.team), taken only from \(requiredTeam)")
+            log("plugins: refused \(manifest.id) \(release.tag): signed by \(signature.team), taken only from \(requiredTeam)")
+            throw ManagerError.wrongTeam(plugin: manifest.title, found: signature.team, wanted: requiredTeam)
+        }
         if let holdReason = Self.holdReason(kind: kind, installedTeam: installedTeam, signature: signature, trusting: trustedTeams()) {
+            if requiredTeam != nil {
+                database.record("refused", plugin: manifest.id, version: release.version.description, holdReason)
+                throw ManagerError.manifest("\(manifest.title) \(release.tag) \(holdReason).")
+            }
             return .held(try hold(staged, manifest: manifest, release: release, repo: repo, kind: kind, signature: signature,
                                   zipSHA256: digest, manifestSHA256: manifestDigest, why: holdReason))
         }

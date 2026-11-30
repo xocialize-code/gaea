@@ -1,0 +1,3020 @@
+{
+  "engine" : {
+    "contract" : "1.66.0",
+    "package" : "mlx-engine-swift",
+    "version" : "0.82.1"
+  },
+  "executable" : "gaea-forge-worker",
+  "helpers" : [
+    {
+      "model" : "bopbtl-defects",
+      "operation" : "x-gaea.image.defects",
+      "params" : {
+        "properties" : {
+          "kind" : {
+            "default" : "binary",
+            "enum" : [
+              "binary",
+              "softAlpha"
+            ],
+            "type" : "string"
+          },
+          "threshold" : {
+            "maximum" : 1,
+            "minimum" : 0,
+            "type" : "number"
+          }
+        },
+        "type" : "object"
+      },
+      "summary" : "Finds scratches, dust and tears on old photos; restore's scratches inpaint them.",
+      "title" : "Defect detection"
+    }
+  ],
+  "id" : "com.xocialize.gaea.forge",
+  "license" : "Apache-2.0",
+  "manifest_version" : 1,
+  "min_gaea" : "0.6.0",
+  "models" : [
+    {
+      "id" : "lama-inpaint",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "fp16",
+          "resolved" : {
+            "capabilities" : [
+              "imageInpaint"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "fp16",
+            "materialization" : "engine",
+            "peakTransientBytes" : 4000000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 500000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "fp16",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "model.safetensors"
+                ],
+                "repo" : "mlx-community/LaMa-fp32",
+                "role" : "lama"
+              },
+              {
+                "matching" : [
+                  "model.safetensors"
+                ],
+                "repo" : "mlx-community/MI-GAN-512-places2-fp16",
+                "role" : "migan"
+              }
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "MIT"
+          },
+          "weightLicense" : {
+            "identifier" : "Apache-2.0"
+          }
+        },
+        "provenance" : {
+          "revision" : "main",
+          "sourceRepo" : "mlx-community/LaMa-fp32",
+          "tier" : 2
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "peakActivationBytes" : 4000000000,
+              "quant" : "fp16",
+              "residentBytes" : 500000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "capability" : "imageInpaint",
+            "name" : "inpaint",
+            "parameters" : [
+              {
+                "kind" : "image",
+                "name" : "image",
+                "required" : true,
+                "summary" : "The image to inpaint."
+              },
+              {
+                "kind" : "image",
+                "name" : "mask",
+                "required" : true,
+                "summary" : "Mask image; white = region to remove/fill, black = keep."
+              }
+            ],
+            "summary" : "Object removal / inpainting (image + mask → filled image). best = LaMa (large masks, structured bg) · fast = MI-GAN (mobile, 512).",
+            "supportedModes" : [
+              "best",
+              "fast"
+            ]
+          }
+        ]
+      },
+      "title" : "LaMa inpaint"
+    },
+    {
+      "id" : "nerve-upscale",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "fp16",
+          "resolved" : {
+            "capabilities" : [
+              "imageUpscale"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "fp16",
+            "materialization" : "bundled",
+            "peakTransientBytes" : 5900000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 256000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "fp16",
+            "selfMaterializing" : false,
+            "weightSources" : [
+
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "Apache-2.0"
+          },
+          "weightLicense" : {
+            "identifier" : "Apache-2.0"
+          }
+        },
+        "provenance" : {
+          "revision" : "v0.1.0",
+          "sourceRepo" : "xocialize/mlx-nerve-swift",
+          "tier" : 1
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "peakActivationBytes" : 5900000000,
+              "quant" : "fp16",
+              "residentBytes" : 256000000
+            },
+            {
+              "peakActivationBytes" : 8200000000,
+              "quant" : "fp32",
+              "residentBytes" : 256000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "capability" : "imageUpscale",
+            "name" : "nerve-upscale",
+            "parameters" : [
+              {
+                "kind" : "image",
+                "name" : "image",
+                "required" : true,
+                "summary" : "The image to upscale."
+              },
+              {
+                "kind" : "integer",
+                "name" : "scale",
+                "required" : false,
+                "summary" : "Integer scale factor; omit for the package's native scale."
+              }
+            ],
+            "rawImageFormats" : [
+              "rawBGRA8",
+              "rawRGBA16"
+            ],
+            "summary" : "NERVE fast super-resolution (x2/x4 native) for photos and graphics: restores JPEG and real-world degradations at Real-ESRGAN-class cost; 1.8M-param pure-conv, CC0-trained; tile-based.",
+            "supportedModes" : [
+
+            ]
+          }
+        ]
+      },
+      "title" : "NERVE upscale"
+    },
+    {
+      "id" : "realplksr-upscale",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "fp32",
+          "resolved" : {
+            "capabilities" : [
+              "imageUpscale"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "fp32",
+            "materialization" : "bundled",
+            "peakTransientBytes" : 8600000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 100000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "fp32",
+            "selfMaterializing" : false,
+            "weightSources" : [
+
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "Apache-2.0"
+          },
+          "weightLicense" : {
+            "identifier" : "Apache-2.0"
+          }
+        },
+        "provenance" : {
+          "revision" : "main",
+          "sourceRepo" : "xocialize/4x_webphoto_realplksr",
+          "tier" : 1
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "peakActivationBytes" : 8600000000,
+              "quant" : "fp32",
+              "residentBytes" : 100000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "capability" : "imageUpscale",
+            "name" : "realplksr-webphoto-upscale",
+            "parameters" : [
+              {
+                "kind" : "image",
+                "name" : "image",
+                "required" : true,
+                "summary" : "The image to upscale."
+              },
+              {
+                "kind" : "integer",
+                "name" : "scale",
+                "required" : false,
+                "summary" : "Integer scale factor; omit for the package's native scale."
+              }
+            ],
+            "rawImageFormats" : [
+              "rawBGRA8",
+              "rawRGBA16"
+            ],
+            "summary" : "RealPLKSR 4x super-resolution trained on Commons-SR for web-photo degradations (blur, noise, JPEG/WebP, chroma subsampling); tile-based.",
+            "supportedModes" : [
+
+            ]
+          }
+        ]
+      },
+      "title" : "RealPLKSR upscale"
+    },
+    {
+      "id" : "heart-upscale",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "fp16",
+          "resolved" : {
+            "capabilities" : [
+              "imageUpscale"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "fp16",
+            "materialization" : "engine",
+            "peakTransientBytes" : 7600000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 1060000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "fp16",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "heart_4x_otf_v2_fp16.safetensors",
+                  "config.json"
+                ],
+                "repo" : "mlx-community/HEART-fp16",
+                "revision" : "main",
+                "role" : "heart-fidelity-fp16"
+              }
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "Apache-2.0"
+          },
+          "weightLicense" : {
+            "identifier" : "Apache-2.0"
+          }
+        },
+        "provenance" : {
+          "revision" : "main",
+          "sourceRepo" : "mlx-community/HEART-fp16",
+          "tier" : 1
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "peakActivationBytes" : 7600000000,
+              "quant" : "fp16",
+              "residentBytes" : 1060000000
+            },
+            {
+              "peakActivationBytes" : 12600000000,
+              "quant" : "fp32",
+              "residentBytes" : 1090000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "capability" : "imageUpscale",
+            "name" : "heart-upscale",
+            "parameters" : [
+              {
+                "kind" : "image",
+                "name" : "image",
+                "required" : true,
+                "summary" : "The image to upscale."
+              },
+              {
+                "kind" : "integer",
+                "name" : "scale",
+                "required" : false,
+                "summary" : "Integer scale factor; omit for the package's native scale."
+              }
+            ],
+            "rawImageFormats" : [
+              "rawBGRA8",
+              "rawRGBA16"
+            ],
+            "summary" : "HEART 4x super-resolution (HAT-iLN window attention, 16.7M params, CC0-trained): the fidelity tier for damaged photos and screenshots — best detail recovery on blurred, noisy or JPEG'd sources at ~5x RealPLKSR's cost; native 2x via the clean2x variant.",
+            "supportedModes" : [
+
+            ]
+          }
+        ]
+      },
+      "title" : "HEART upscale"
+    },
+    {
+      "id" : "birefnet-matte",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "fp16",
+          "resolved" : {
+            "capabilities" : [
+              "matting"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "fp16",
+            "materialization" : "engine",
+            "peakTransientBytes" : 14000000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 900000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "fp16",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "model.safetensors"
+                ],
+                "repo" : "mlx-community/BiRefNet-fp16",
+                "role" : "fast"
+              },
+              {
+                "matching" : [
+                  "model.safetensors"
+                ],
+                "repo" : "mlx-community/BiRefNet_HR-matting-fp16",
+                "role" : "best"
+              }
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "MIT"
+          },
+          "weightLicense" : {
+            "identifier" : "MIT"
+          }
+        },
+        "provenance" : {
+          "revision" : "main",
+          "sourceRepo" : "mlx-community/BiRefNet-fp16",
+          "tier" : 2
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "peakActivationBytes" : 14000000000,
+              "quant" : "fp16",
+              "residentBytes" : 900000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "capability" : "matting",
+            "name" : "birefnet",
+            "parameters" : [
+              {
+                "kind" : "image",
+                "name" : "image",
+                "required" : true,
+                "summary" : "The image to extract a foreground matte from."
+              },
+              {
+                "kind" : "string",
+                "name" : "preferredKind",
+                "required" : false,
+                "summary" : "Matte kind: \"binary\" (hard segmentation) or \"softAlpha\" (soft matte, fine hair/fur). Default softAlpha."
+              }
+            ],
+            "summary" : "BiRefNet foreground matting → single-channel soft-alpha matte. fast = general @1024 (~0.5s) · best = HR-matting @2048 (~2s).",
+            "supportedModes" : [
+              "fast",
+              "best"
+            ]
+          }
+        ]
+      },
+      "title" : "BiRefNet matte"
+    },
+    {
+      "id" : "edgetam-segment",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "fp16",
+          "resolved" : {
+            "capabilities" : [
+              "promptSegment",
+              "trackObject"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "fp16",
+            "materialization" : "engine",
+            "peakTransientBytes" : 500000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 1000000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "fp16",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "model.safetensors"
+                ],
+                "repo" : "mlx-community/EdgeTAM-fp16",
+                "role" : "weights"
+              }
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "MIT"
+          },
+          "weightLicense" : {
+            "identifier" : "Apache-2.0"
+          }
+        },
+        "provenance" : {
+          "revision" : "main",
+          "sourceRepo" : "mlx-community/EdgeTAM-fp16",
+          "tier" : 2
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "peakActivationBytes" : 500000000,
+              "quant" : "fp16",
+              "residentBytes" : 1000000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "capability" : "promptSegment",
+            "name" : "edgetam",
+            "parameters" : [
+              {
+                "kind" : "image",
+                "name" : "image",
+                "required" : true,
+                "summary" : "The image to segment."
+              },
+              {
+                "kind" : "array",
+                "name" : "points",
+                "required" : false,
+                "summary" : "Point prompts as [[x,y],...] in source pixels."
+              },
+              {
+                "kind" : "array",
+                "name" : "pointLabels",
+                "required" : false,
+                "summary" : "Per-point label: 1 = foreground (include), 0 = background (exclude)."
+              },
+              {
+                "kind" : "array",
+                "name" : "box",
+                "required" : false,
+                "summary" : "Optional box prompt [x0,y0,x1,y1] in source pixels."
+              }
+            ],
+            "summary" : "EdgeTAM promptable segmentation — image + point/box → object mask. On-device SAM 2; click/box-select for cutout + erase masks.",
+            "supportedModes" : [
+              "softMatte"
+            ]
+          },
+          {
+            "capability" : "trackObject",
+            "name" : "edgetam-track",
+            "parameters" : [
+              {
+                "kind" : "video",
+                "name" : "video",
+                "required" : true,
+                "summary" : "The source video to track the object through."
+              },
+              {
+                "kind" : "integer",
+                "name" : "promptFrame",
+                "required" : false,
+                "summary" : "Frame index the prompt is given on (0-based; default 0)."
+              },
+              {
+                "kind" : "array",
+                "name" : "points",
+                "required" : false,
+                "summary" : "Point prompts as [[x,y],...] in source-video pixels."
+              },
+              {
+                "kind" : "array",
+                "name" : "pointLabels",
+                "required" : false,
+                "summary" : "Per-point label: 1 = foreground (include), 0 = background (exclude)."
+              },
+              {
+                "kind" : "array",
+                "name" : "box",
+                "required" : false,
+                "summary" : "Optional box prompt [x0,y0,x1,y1] in source-video pixels."
+              }
+            ],
+            "summary" : "EdgeTAM promptable video tracking — video + a click on one frame → a per-frame object mask track (masklet). On-device SAM 2; Erase/Extract across frames.",
+            "supportedModes" : [
+
+            ]
+          }
+        ]
+      },
+      "title" : "EdgeTAM segment"
+    },
+    {
+      "id" : "sam21-segment",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "fp16",
+          "resolved" : {
+            "capabilities" : [
+              "promptSegment"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "fp16",
+            "materialization" : "engine",
+            "peakTransientBytes" : 2600000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 250000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "fp16",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "model.safetensors"
+                ],
+                "repo" : "mlx-community/SAM2.1-hiera-small-fp16",
+                "role" : "weights"
+              }
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "MIT"
+          },
+          "weightLicense" : {
+            "identifier" : "Apache-2.0"
+          }
+        },
+        "provenance" : {
+          "revision" : "main",
+          "sourceRepo" : "mlx-community/SAM2.1-hiera-small-fp16",
+          "tier" : 2
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "peakActivationBytes" : 2600000000,
+              "quant" : "fp16",
+              "residentBytes" : 250000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "capability" : "promptSegment",
+            "name" : "sam2.1-small",
+            "parameters" : [
+              {
+                "kind" : "image",
+                "name" : "image",
+                "required" : true,
+                "summary" : "The image to segment."
+              },
+              {
+                "kind" : "array",
+                "name" : "points",
+                "required" : false,
+                "summary" : "Point prompts as [[x,y],...] in source pixels."
+              },
+              {
+                "kind" : "array",
+                "name" : "pointLabels",
+                "required" : false,
+                "summary" : "Per-point label: 1 = foreground (include), 0 = background (exclude)."
+              },
+              {
+                "kind" : "array",
+                "name" : "box",
+                "required" : false,
+                "summary" : "Optional box prompt [x0,y0,x1,y1] in source pixels."
+              }
+            ],
+            "summary" : "SAM 2.1 (Hiera-S) promptable segmentation — image + point/box → object mask. Quality tier for click/box selection (better single clicks than EdgeTAM on flat or synthetic images); image only.",
+            "supportedModes" : [
+              "softMatte"
+            ]
+          }
+        ]
+      },
+      "title" : "SAM 2.1 segment"
+    },
+    {
+      "id" : "nafnet-restore",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "fp16",
+          "resolved" : {
+            "capabilities" : [
+              "imageRestore"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "fp16",
+            "materialization" : "bundled",
+            "peakTransientBytes" : 5790000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 70000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "fp16",
+            "selfMaterializing" : false,
+            "weightSources" : [
+
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "MIT"
+          },
+          "weightLicense" : {
+            "identifier" : "MIT"
+          }
+        },
+        "provenance" : {
+          "revision" : "main",
+          "sourceRepo" : "mlx-community/NAFNet-SIDD-width64",
+          "tier" : 1
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "peakActivationBytes" : 5790000000,
+              "quant" : "fp16",
+              "residentBytes" : 70000000
+            },
+            {
+              "peakActivationBytes" : 8000000000,
+              "quant" : "fp32",
+              "residentBytes" : 512000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "capability" : "imageRestore",
+            "name" : "nafnet-restore",
+            "parameters" : [
+              {
+                "kind" : "image",
+                "name" : "image",
+                "required" : true,
+                "summary" : "The image to restore (denoise / deblock)."
+              }
+            ],
+            "rawImageFormats" : [
+              "rawBGRA8",
+              "rawRGBA16"
+            ],
+            "summary" : "NAFNet image restoration: denoise / deblock / encode-artifact removal at constant resolution.",
+            "supportedModes" : [
+
+            ]
+          }
+        ]
+      },
+      "title" : "NAFNet restore"
+    },
+    {
+      "id" : "restormer-motion",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "fp32",
+          "resolved" : {
+            "capabilities" : [
+              "imageRestore"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "fp32",
+            "materialization" : "engine",
+            "peakTransientBytes" : 5500000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 180000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "fp32",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "model.safetensors"
+                ],
+                "repo" : "mlx-community/Restormer-motion-deblurring-fp32",
+                "role" : "weights"
+              }
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "MIT"
+          },
+          "weightLicense" : {
+            "identifier" : "MIT"
+          }
+        },
+        "provenance" : {
+          "revision" : "main",
+          "sourceRepo" : "swz30/Restormer",
+          "tier" : 1
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "peakActivationBytes" : 5500000000,
+              "quant" : "fp32",
+              "residentBytes" : 180000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "capability" : "imageRestore",
+            "name" : "restormer-restore",
+            "parameters" : [
+              {
+                "kind" : "image",
+                "name" : "image",
+                "required" : true,
+                "summary" : "The image to restore (denoise / deblock)."
+              }
+            ],
+            "summary" : "Restormer image restoration: motion deblur, single-image defocus deblur, or real denoise — one architecture, selected by variant.",
+            "supportedModes" : [
+
+            ]
+          }
+        ]
+      },
+      "title" : "Restormer motion deblur"
+    },
+    {
+      "id" : "restormer-defocus",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "fp32",
+          "resolved" : {
+            "capabilities" : [
+              "imageRestore"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "fp32",
+            "materialization" : "engine",
+            "peakTransientBytes" : 5500000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 180000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "fp32",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "model.safetensors"
+                ],
+                "repo" : "mlx-community/Restormer-defocus-deblurring-fp32",
+                "role" : "weights"
+              }
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "MIT"
+          },
+          "weightLicense" : {
+            "identifier" : "MIT"
+          }
+        },
+        "provenance" : {
+          "revision" : "main",
+          "sourceRepo" : "swz30/Restormer",
+          "tier" : 1
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "peakActivationBytes" : 5500000000,
+              "quant" : "fp32",
+              "residentBytes" : 180000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "capability" : "imageRestore",
+            "name" : "restormer-restore",
+            "parameters" : [
+              {
+                "kind" : "image",
+                "name" : "image",
+                "required" : true,
+                "summary" : "The image to restore (denoise / deblock)."
+              }
+            ],
+            "summary" : "Restormer image restoration: motion deblur, single-image defocus deblur, or real denoise — one architecture, selected by variant.",
+            "supportedModes" : [
+
+            ]
+          }
+        ]
+      },
+      "title" : "Restormer defocus deblur"
+    },
+    {
+      "id" : "restormer-denoise",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "fp32",
+          "resolved" : {
+            "capabilities" : [
+              "imageRestore"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "fp32",
+            "materialization" : "engine",
+            "peakTransientBytes" : 5500000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 180000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "fp32",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "model.safetensors"
+                ],
+                "repo" : "mlx-community/Restormer-real-denoising-fp32",
+                "role" : "weights"
+              }
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "MIT"
+          },
+          "weightLicense" : {
+            "identifier" : "MIT"
+          }
+        },
+        "provenance" : {
+          "revision" : "main",
+          "sourceRepo" : "swz30/Restormer",
+          "tier" : 1
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "peakActivationBytes" : 5500000000,
+              "quant" : "fp32",
+              "residentBytes" : 180000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "capability" : "imageRestore",
+            "name" : "restormer-restore",
+            "parameters" : [
+              {
+                "kind" : "image",
+                "name" : "image",
+                "required" : true,
+                "summary" : "The image to restore (denoise / deblock)."
+              }
+            ],
+            "summary" : "Restormer image restoration: motion deblur, single-image defocus deblur, or real denoise — one architecture, selected by variant.",
+            "supportedModes" : [
+
+            ]
+          }
+        ]
+      },
+      "title" : "Restormer denoise"
+    },
+    {
+      "id" : "drunet-denoise",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "fp32",
+          "resolved" : {
+            "capabilities" : [
+              "imageRestore"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "fp32",
+            "materialization" : "engine",
+            "peakTransientBytes" : 7000000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 200000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "fp32",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "model.safetensors"
+                ],
+                "repo" : "mlx-community/DRUNet-color-fp32",
+                "role" : "weights"
+              }
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "MIT"
+          },
+          "weightLicense" : {
+            "identifier" : "MIT"
+          }
+        },
+        "provenance" : {
+          "revision" : "master",
+          "sourceRepo" : "cszn/DPIR",
+          "tier" : 1
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "peakActivationBytes" : 7000000000,
+              "quant" : "fp32",
+              "residentBytes" : 200000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "capability" : "imageRestore",
+            "name" : "drunet-denoise",
+            "parameters" : [
+              {
+                "kind" : "image",
+                "name" : "image",
+                "required" : true,
+                "summary" : "The image to restore (denoise / deblock)."
+              },
+              {
+                "kind" : "number",
+                "name" : "strength",
+                "required" : false,
+                "summary" : "How hard to restore, 0…1. Default is the package's own."
+              }
+            ],
+            "summary" : "DRUNet denoising with a continuous strength dial: the noise level is a model input, so one checkpoint spans the range.",
+            "supportedModes" : [
+
+            ]
+          }
+        ]
+      },
+      "title" : "DRUNet denoise"
+    },
+    {
+      "id" : "scunet-denoise",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "fp32",
+          "resolved" : {
+            "capabilities" : [
+              "imageRestore"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "fp32",
+            "materialization" : "engine",
+            "peakTransientBytes" : 5000000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 180000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "fp32",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "model.safetensors"
+                ],
+                "repo" : "mlx-community/SCUNet-color-real-psnr-fp32",
+                "role" : "weights"
+              }
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "MIT"
+          },
+          "weightLicense" : {
+            "identifier" : "MIT"
+          }
+        },
+        "provenance" : {
+          "revision" : "main",
+          "sourceRepo" : "cszn/SCUNet",
+          "tier" : 1
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "peakActivationBytes" : 5000000000,
+              "quant" : "fp32",
+              "residentBytes" : 180000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "capability" : "imageRestore",
+            "name" : "scunet-denoise",
+            "parameters" : [
+              {
+                "kind" : "image",
+                "name" : "image",
+                "required" : true,
+                "summary" : "The image to restore (denoise / deblock)."
+              }
+            ],
+            "summary" : "SCUNet blind real-world denoising: no noise level to supply, one forward pass. Fidelity (real-psnr) or perceptual (real-gan) by variant.",
+            "supportedModes" : [
+
+            ]
+          }
+        ]
+      },
+      "title" : "SCUNet denoise"
+    },
+    {
+      "id" : "gfpgan-face",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "fp32",
+          "resolved" : {
+            "capabilities" : [
+              "imageRestore"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "fp32",
+            "materialization" : "engine",
+            "peakTransientBytes" : 2000000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 400000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "fp32",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "model.safetensors"
+                ],
+                "repo" : "mlx-community/GFPGANv1.4-fp32",
+                "role" : "weights"
+              }
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "Apache-2.0"
+          },
+          "weightLicense" : {
+            "identifier" : "Apache-2.0"
+          }
+        },
+        "provenance" : {
+          "revision" : "master",
+          "sourceRepo" : "TencentARC/GFPGAN",
+          "tier" : 1
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "peakActivationBytes" : 2000000000,
+              "quant" : "fp32",
+              "residentBytes" : 400000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "capability" : "imageRestore",
+            "name" : "gfpgan-face-restore",
+            "parameters" : [
+              {
+                "kind" : "image",
+                "name" : "image",
+                "required" : true,
+                "summary" : "The image to restore (denoise / deblock)."
+              },
+              {
+                "kind" : "number",
+                "name" : "strength",
+                "required" : false,
+                "summary" : "How hard to restore, 0…1. Default is the package's own."
+              }
+            ],
+            "rawImageFormats" : [
+              "rawBGRA8",
+              "rawRGBA16"
+            ],
+            "summary" : "GFPGAN v1.4 blind face restoration: detects and aligns every face, restores each with a StyleGAN2 generative prior, and pastes back. Non-face regions pass through. strength blends restored vs original face (1 = full restoration).",
+            "supportedModes" : [
+
+            ]
+          }
+        ]
+      },
+      "title" : "GFPGAN face restore"
+    },
+    {
+      "id" : "restoreformer-face",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "fp32",
+          "resolved" : {
+            "capabilities" : [
+              "imageRestore"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "fp32",
+            "materialization" : "engine",
+            "peakTransientBytes" : 2000000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 350000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "fp32",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "model.safetensors"
+                ],
+                "repo" : "mlx-community/RestoreFormerPlusPlus-fp32",
+                "role" : "weights"
+              }
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "Apache-2.0"
+          },
+          "weightLicense" : {
+            "identifier" : "Apache-2.0"
+          }
+        },
+        "provenance" : {
+          "revision" : "v1.0.0",
+          "sourceRepo" : "wzhouxiff/RestoreFormerPlusPlus",
+          "tier" : 1
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "peakActivationBytes" : 2000000000,
+              "quant" : "fp32",
+              "residentBytes" : 350000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "capability" : "imageRestore",
+            "name" : "restoreformer-face-restore",
+            "parameters" : [
+              {
+                "kind" : "image",
+                "name" : "image",
+                "required" : true,
+                "summary" : "The image to restore (denoise / deblock)."
+              },
+              {
+                "kind" : "number",
+                "name" : "strength",
+                "required" : false,
+                "summary" : "How hard to restore, 0…1. Default is the package's own."
+              }
+            ],
+            "rawImageFormats" : [
+              "rawBGRA8",
+              "rawRGBA16"
+            ],
+            "summary" : "RestoreFormer++ blind face restoration: detects and aligns every face, reconstructs each through a learned HQ facial codebook with cross-attention (more conservative than a GAN prior), and pastes back. Non-face regions pass through. strength blends restored vs original face (1 = full restoration).",
+            "supportedModes" : [
+
+            ]
+          }
+        ]
+      },
+      "title" : "RestoreFormer++ face restore"
+    },
+    {
+      "id" : "cidnet-relight",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "fp32",
+          "resolved" : {
+            "capabilities" : [
+              "imageRelight"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "fp32",
+            "materialization" : "engine",
+            "peakTransientBytes" : 6500000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 80000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "fp32",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "model.safetensors"
+                ],
+                "repo" : "mlx-community/HVI-CIDNet-Generalization-fp32",
+                "role" : "weights"
+              }
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "MIT"
+          },
+          "weightLicense" : {
+            "identifier" : "MIT"
+          }
+        },
+        "provenance" : {
+          "revision" : "main",
+          "sourceRepo" : "Fediory/HVI-CIDNet",
+          "tier" : 1
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "peakActivationBytes" : 6500000000,
+              "quant" : "fp32",
+              "residentBytes" : 80000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "capability" : "imageRelight",
+            "name" : "cidnet-relight",
+            "parameters" : [
+              {
+                "kind" : "image",
+                "name" : "image",
+                "required" : true,
+                "summary" : "The image to re-expose."
+              },
+              {
+                "kind" : "number",
+                "name" : "strength",
+                "required" : false,
+                "summary" : "How far to apply the correction, 0…1 (0 = unchanged, 1 = full model output). Default 1."
+              }
+            ],
+            "summary" : "HVI-CIDNet exposure correction: lifts shadows and recovers mid-tones in underexposed images, with a strength dial and an automatic bypass for images that are already correctly exposed.",
+            "supportedModes" : [
+
+            ]
+          }
+        ]
+      },
+      "title" : "HVI-CIDNet relight"
+    },
+    {
+      "id" : "ddcolor-colorize",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "fp16",
+          "resolved" : {
+            "capabilities" : [
+              "imageColorize"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "fp16",
+            "materialization" : "engine",
+            "peakTransientBytes" : 4540000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 512000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "fp16",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "model.safetensors"
+                ],
+                "repo" : "mlx-community/DDColor-paper-tiny-fp16",
+                "role" : "fast"
+              },
+              {
+                "matching" : [
+                  "model.safetensors"
+                ],
+                "repo" : "mlx-community/DDColor-modelscope-fp16",
+                "role" : "best"
+              },
+              {
+                "matching" : [
+                  "model.safetensors"
+                ],
+                "repo" : "mlx-community/DDColor-artistic-fp16",
+                "role" : "artistic"
+              }
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "MIT"
+          },
+          "weightLicense" : {
+            "identifier" : "Apache-2.0"
+          }
+        },
+        "provenance" : {
+          "revision" : "main",
+          "sourceRepo" : "mlx-community/DDColor-modelscope-fp16",
+          "tier" : 2
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "peakActivationBytes" : 4540000000,
+              "quant" : "fp16",
+              "residentBytes" : 512000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "capability" : "imageColorize",
+            "name" : "ddcolor",
+            "parameters" : [
+              {
+                "kind" : "image",
+                "name" : "image",
+                "required" : true,
+                "summary" : "The grayscale / desaturated image to colorize."
+              }
+            ],
+            "summary" : "DDColor automatic colorization → colorized image at source resolution. fast = convnext-t (~0.1s) · best = convnext-l/modelscope · artistic = stylized.",
+            "supportedModes" : [
+              "fast",
+              "best",
+              "artistic"
+            ]
+          }
+        ]
+      },
+      "title" : "DDColor colorize"
+    },
+    {
+      "id" : "siglip2-quality",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "int8",
+          "resolved" : {
+            "capabilities" : [
+              "imageQualityScore"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "int8",
+            "materialization" : "engine",
+            "peakTransientBytes" : 0,
+            "peakTransientSource" : "largestThatFits",
+            "persistentBytes" : 1200000000,
+            "persistentSource" : "largestThatFits",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "config.json",
+                  "model.safetensors"
+                ],
+                "repo" : "mlx-community/siglip2-base-patch16-224-8bit",
+                "revision" : "5249fc157310584fe99dae6964707278eb6df50f",
+                "role" : "siglip2-backbone-int8"
+              }
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "MIT"
+          },
+          "weightLicense" : {
+            "identifier" : "Apache-2.0"
+          }
+        },
+        "provenance" : {
+          "revision" : "5249fc157310584fe99dae6964707278eb6df50f",
+          "sourceRepo" : "mlx-community/siglip2-base-patch16-224-8bit",
+          "tier" : 1
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "peakActivationBytes" : 0,
+              "quant" : "int8",
+              "residentBytes" : 1200000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "capability" : "imageQualityScore",
+            "name" : "siglip2-iqa",
+            "parameters" : [
+              {
+                "kind" : "image",
+                "name" : "image",
+                "required" : true,
+                "summary" : "The image to assess (no-reference)."
+              }
+            ],
+            "summary" : "SigLIP2 no-reference image quality: 0-1 'restoration-pays' score (low = enhancement helps, high = clean).",
+            "supportedModes" : [
+
+            ]
+          }
+        ]
+      },
+      "title" : "SigLIP2 quality score"
+    },
+    {
+      "id" : "anime4k-upscale",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "fp32",
+          "resolved" : {
+            "capabilities" : [
+              "imageUpscale"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "fp32",
+            "materialization" : "bundled",
+            "peakTransientBytes" : 1000000000,
+            "peakTransientSource" : "largestThatFits",
+            "persistentBytes" : 16000000,
+            "persistentSource" : "largestThatFits",
+            "selfMaterializing" : false,
+            "weightSources" : [
+
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "MIT"
+          },
+          "weightLicense" : {
+            "identifier" : "MIT"
+          }
+        },
+        "provenance" : {
+          "revision" : "v0.1.0",
+          "sourceRepo" : "xocialize/anime4k-metal",
+          "tier" : 1
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "peakActivationBytes" : 500000000,
+              "quant" : "fp16",
+              "residentBytes" : 16000000
+            },
+            {
+              "peakActivationBytes" : 1000000000,
+              "quant" : "fp32",
+              "residentBytes" : 16000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "capability" : "imageUpscale",
+            "name" : "anime4k-upscale",
+            "parameters" : [
+              {
+                "kind" : "image",
+                "name" : "image",
+                "required" : true,
+                "summary" : "The image to upscale."
+              },
+              {
+                "kind" : "integer",
+                "name" : "scale",
+                "required" : false,
+                "summary" : "Integer scale factor; omit for the package's native scale."
+              }
+            ],
+            "rawImageFormats" : [
+              "rawBGRA8",
+              "rawRGBA16"
+            ],
+            "summary" : "Anime4K VL: instant, model-free ×2 super-resolution on Metal shaders (×4/×8 by doubling, ×6 fitted from ×8). The efficient choice when speed matters more than the learned tiers' quality; nothing to download.",
+            "supportedModes" : [
+
+            ]
+          }
+        ]
+      },
+      "title" : "Anime4K VL"
+    },
+    {
+      "id" : "vosr2-upscale",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "fp16",
+          "resolved" : {
+            "capabilities" : [
+              "imageUpscale"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "fp16",
+            "materialization" : "engine",
+            "peakTransientBytes" : 6600000000,
+            "peakTransientSource" : "quantMatch",
+            "persistentBytes" : 3400000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "fp16",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "transformer_fp16.safetensors",
+                  "vae_fp16.safetensors",
+                  "dinov2_fp16.safetensors",
+                  "config.json"
+                ],
+                "repo" : "mlx-community/VOSR2-fp16",
+                "revision" : "main",
+                "role" : "vosr2-fp16"
+              }
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "Apache-2.0"
+          },
+          "weightLicense" : {
+            "identifier" : "Apache-2.0"
+          }
+        },
+        "provenance" : {
+          "revision" : "main",
+          "sourceRepo" : "mlx-community/VOSR2-fp16",
+          "tier" : 2
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "peakActivationBytes" : 6600000000,
+              "quant" : "fp16",
+              "residentBytes" : 3400000000
+            },
+            {
+              "peakActivationBytes" : 6800000000,
+              "quant" : "int8",
+              "residentBytes" : 2000000000
+            },
+            {
+              "peakActivationBytes" : 13200000000,
+              "quant" : "fp32",
+              "residentBytes" : 6700000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "capability" : "imageUpscale",
+            "name" : "vosr2-upscale",
+            "parameters" : [
+              {
+                "kind" : "image",
+                "name" : "image",
+                "required" : true,
+                "summary" : "The image to upscale."
+              },
+              {
+                "kind" : "integer",
+                "name" : "scale",
+                "required" : false,
+                "summary" : "Integer scale factor; omit for the package's native scale."
+              }
+            ],
+            "rawImageFormats" : [
+              "rawBGRA8",
+              "rawRGBA16"
+            ],
+            "summary" : "VOSR2 one-step generative super-resolution (1.4B DiT + DINOv2-L conditioning), ×1–×4, 512² latent-tiled; the generative stills tier.",
+            "supportedModes" : [
+
+            ]
+          }
+        ]
+      },
+      "title" : "VOSR2 upscale"
+    },
+    {
+      "id" : "nacre-upscale",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "fp16",
+          "resolved" : {
+            "capabilities" : [
+              "imageUpscale"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "fp16",
+            "materialization" : "engine",
+            "peakTransientBytes" : 5400000000,
+            "peakTransientSource" : "hint",
+            "persistentBytes" : 400000000,
+            "persistentSource" : "quantMatch",
+            "quant" : "fp16",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "nacre_v1_mlx_fp16.safetensors",
+                  "vq_f4_mlx_fp16.safetensors",
+                  "config.json"
+                ],
+                "repo" : "xocialize/nacre-v1-mlx",
+                "revision" : "main",
+                "role" : "nacre-v1-fp16"
+              }
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "Apache-2.0"
+          },
+          "weightLicense" : {
+            "identifier" : "Apache-2.0"
+          }
+        },
+        "provenance" : {
+          "revision" : "main",
+          "sourceRepo" : "xocialize/nacre-v1-mlx",
+          "tier" : 1
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "peakActivationBytes" : 5400000000,
+              "quant" : "fp16",
+              "residentBytes" : 400000000
+            },
+            {
+              "peakActivationBytes" : 5980000000,
+              "quant" : "fp32",
+              "residentBytes" : 780000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "capability" : "imageUpscale",
+            "name" : "nacre-upscale",
+            "parameters" : [
+              {
+                "kind" : "image",
+                "name" : "image",
+                "required" : true,
+                "summary" : "The image to upscale."
+              },
+              {
+                "kind" : "integer",
+                "name" : "scale",
+                "required" : false,
+                "summary" : "Integer scale factor; omit for the package's native scale."
+              }
+            ],
+            "summary" : "Nacre 4x generative super-resolution (ResShift-class residual-shift diffusion, 4 steps; Apache-2.0, trained only on Commons CC0/PD/CC-BY images): restores heavily degraded real-world photos with plausible fine detail. Generative — keep already-legible small text on a fidelity tier.",
+            "supportedModes" : [
+
+            ]
+          }
+        ]
+      },
+      "title" : "Nacre upscale"
+    },
+    {
+      "id" : "bopbtl-defects",
+      "lanes" : [
+        {
+          "default" : true,
+          "id" : "fp32",
+          "resolved" : {
+            "capabilities" : [
+              "defectDetect"
+            ],
+            "contractVersion" : {
+              "major" : 1,
+              "minor" : 66,
+              "patch" : 0
+            },
+            "footprintQuant" : "fp32",
+            "materialization" : "engine",
+            "peakTransientBytes" : 3900000000,
+            "peakTransientSource" : "largestThatFits",
+            "persistentBytes" : 200000000,
+            "persistentSource" : "largestThatFits",
+            "selfMaterializing" : false,
+            "weightSources" : [
+              {
+                "matching" : [
+                  "model.safetensors"
+                ],
+                "repo" : "mlx-community/BOPBTL-scratch-detection-fp32-mlx",
+                "role" : "weights"
+              }
+            ]
+          }
+        }
+      ],
+      "package" : {
+        "contractVersion" : {
+          "major" : 1,
+          "minor" : 66,
+          "patch" : 0
+        },
+        "license" : {
+          "portCodeLicense" : {
+            "identifier" : "MIT"
+          },
+          "weightLicense" : {
+            "identifier" : "MIT"
+          }
+        },
+        "provenance" : {
+          "revision" : "main",
+          "sourceRepo" : "mlx-community/BOPBTL-scratch-detection-fp32-mlx",
+          "tier" : 1
+        },
+        "requirements" : {
+          "footprints" : [
+            {
+              "peakActivationBytes" : 3900000000,
+              "quant" : "fp32",
+              "residentBytes" : 200000000
+            }
+          ],
+          "os" : {
+            "minMacOS" : {
+              "major" : 26,
+              "minor" : 0,
+              "patch" : 0
+            }
+          },
+          "processEnvironment" : {
+
+          },
+          "requiredBackends" : [
+            "metalGPU"
+          ]
+        },
+        "specialties" : [
+
+        ],
+        "surfaces" : [
+          {
+            "capability" : "defectDetect",
+            "name" : "bopbtl-scratch-detect",
+            "parameters" : [
+              {
+                "kind" : "image",
+                "name" : "image",
+                "required" : true,
+                "summary" : "The image to inspect for physical damage."
+              },
+              {
+                "kind" : "string",
+                "name" : "preferredKind",
+                "required" : false,
+                "summary" : "\"binary\" (thresholded mask, default) or \"softAlpha\" (raw defect probability)."
+              },
+              {
+                "kind" : "number",
+                "name" : "threshold",
+                "required" : false,
+                "summary" : "Binarization threshold 0…1 for binary masks; omitted = the package's documented default."
+              }
+            ],
+            "summary" : "BOPBTL scratch/defect detection: photo in, damage mask out (binary at a 0…1 threshold, default 0.4, or raw probability).",
+            "supportedModes" : [
+
+            ]
+          }
+        ]
+      },
+      "title" : "BOPBTL defect detection"
+    }
+  ],
+  "offers" : [
+    {
+      "limits" : {
+        "max_images" : 1,
+        "max_pixels" : 4194304,
+        "size_multiple" : 1
+      },
+      "model" : {
+        "id" : "lama-inpaint",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "Apache-2.0"
+        },
+        "memory_class" : "small",
+        "notes" : "Removes the masked region and fills it from the picture. MI-GAN at draft.",
+        "quality_tiers" : [
+          "draft",
+          "standard",
+          "best"
+        ],
+        "speed_class" : "fast",
+        "title" : "LaMa inpaint"
+      },
+      "operation" : "image.fill",
+      "profile" : "image"
+    },
+    {
+      "limits" : {
+        "max_images" : 1,
+        "max_pixels" : 4194304,
+        "size_multiple" : 1
+      },
+      "model" : {
+        "id" : "nerve-upscale",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "Apache-2.0"
+        },
+        "memory_class" : "small",
+        "notes" : "Fast ×2 and ×4 super-resolution (CC0-trained).",
+        "quality_tiers" : [
+          "draft",
+          "standard",
+          "best"
+        ],
+        "speed_class" : "fast",
+        "title" : "NERVE upscale"
+      },
+      "operation" : "image.upscale",
+      "profile" : "image"
+    },
+    {
+      "limits" : {
+        "max_images" : 1,
+        "max_pixels" : 4194304,
+        "size_multiple" : 1
+      },
+      "model" : {
+        "id" : "realplksr-upscale",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "Apache-2.0"
+        },
+        "memory_class" : "small",
+        "notes" : "Fidelity ×4 super-resolution trained on Commons-SR.",
+        "quality_tiers" : [
+          "draft",
+          "standard",
+          "best"
+        ],
+        "speed_class" : "standard",
+        "title" : "RealPLKSR upscale"
+      },
+      "operation" : "image.upscale",
+      "profile" : "image"
+    },
+    {
+      "limits" : {
+        "max_images" : 1,
+        "max_pixels" : 2359296,
+        "size_multiple" : 1
+      },
+      "model" : {
+        "id" : "heart-upscale",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "Apache-2.0"
+        },
+        "memory_class" : "small",
+        "notes" : "High-fidelity ×4 window-attention upscaler; slower.",
+        "quality_tiers" : [
+          "draft",
+          "standard",
+          "best"
+        ],
+        "speed_class" : "slow",
+        "title" : "HEART upscale"
+      },
+      "operation" : "image.upscale",
+      "profile" : "image"
+    },
+    {
+      "limits" : {
+        "max_images" : 1,
+        "max_pixels" : 16777216,
+        "size_multiple" : 1
+      },
+      "model" : {
+        "id" : "birefnet-matte",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "MIT"
+        },
+        "memory_class" : "small",
+        "notes" : "Foreground matte and background removal.",
+        "quality_tiers" : [
+          "draft",
+          "standard",
+          "best"
+        ],
+        "speed_class" : "fast",
+        "title" : "BiRefNet matte"
+      },
+      "operation" : "image.matte",
+      "profile" : "image"
+    },
+    {
+      "limits" : {
+        "max_images" : 1,
+        "max_pixels" : 16777216,
+        "size_multiple" : 1
+      },
+      "model" : {
+        "id" : "edgetam-segment",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "Apache-2.0"
+        },
+        "memory_class" : "small",
+        "notes" : "Segments the object at the given points or box; the fast tier.",
+        "quality_tiers" : [
+          "draft",
+          "standard",
+          "best"
+        ],
+        "speed_class" : "fast",
+        "title" : "EdgeTAM segment"
+      },
+      "operation" : "image.segment",
+      "profile" : "image"
+    },
+    {
+      "limits" : {
+        "max_images" : 1,
+        "max_pixels" : 16777216,
+        "size_multiple" : 1
+      },
+      "model" : {
+        "id" : "sam21-segment",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "Apache-2.0"
+        },
+        "memory_class" : "small",
+        "notes" : "Higher-quality promptable segmentation (SAM 2.1-Small).",
+        "quality_tiers" : [
+          "draft",
+          "standard",
+          "best"
+        ],
+        "speed_class" : "fast",
+        "title" : "SAM 2.1 segment"
+      },
+      "operation" : "image.segment",
+      "profile" : "image"
+    },
+    {
+      "limits" : {
+        "max_images" : 1,
+        "max_pixels" : 16777216,
+        "size_multiple" : 1
+      },
+      "model" : {
+        "id" : "nafnet-restore",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "MIT"
+        },
+        "memory_class" : "small",
+        "notes" : "Conservative general restoration: denoise and deblur.",
+        "quality_tiers" : [
+          "draft",
+          "standard",
+          "best"
+        ],
+        "speed_class" : "fast",
+        "title" : "NAFNet restore"
+      },
+      "operation" : "image.restore",
+      "profile" : "image"
+    },
+    {
+      "limits" : {
+        "max_images" : 1,
+        "max_pixels" : 16777216,
+        "size_multiple" : 1
+      },
+      "model" : {
+        "id" : "restormer-motion",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "MIT"
+        },
+        "memory_class" : "small",
+        "notes" : "Motion-blur removal.",
+        "quality_tiers" : [
+          "draft",
+          "standard",
+          "best"
+        ],
+        "speed_class" : "standard",
+        "title" : "Restormer motion deblur"
+      },
+      "operation" : "image.restore",
+      "profile" : "image"
+    },
+    {
+      "limits" : {
+        "max_images" : 1,
+        "max_pixels" : 16777216,
+        "size_multiple" : 1
+      },
+      "model" : {
+        "id" : "restormer-defocus",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "MIT"
+        },
+        "memory_class" : "small",
+        "notes" : "Defocus-blur removal.",
+        "quality_tiers" : [
+          "draft",
+          "standard",
+          "best"
+        ],
+        "speed_class" : "standard",
+        "title" : "Restormer defocus deblur"
+      },
+      "operation" : "image.restore",
+      "profile" : "image"
+    },
+    {
+      "limits" : {
+        "max_images" : 1,
+        "max_pixels" : 16777216,
+        "size_multiple" : 1
+      },
+      "model" : {
+        "id" : "restormer-denoise",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "MIT"
+        },
+        "memory_class" : "small",
+        "notes" : "Real-noise denoising.",
+        "quality_tiers" : [
+          "draft",
+          "standard",
+          "best"
+        ],
+        "speed_class" : "standard",
+        "title" : "Restormer denoise"
+      },
+      "operation" : "image.restore",
+      "profile" : "image"
+    },
+    {
+      "limits" : {
+        "max_images" : 1,
+        "max_pixels" : 16777216,
+        "size_multiple" : 1
+      },
+      "model" : {
+        "id" : "drunet-denoise",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "MIT"
+        },
+        "memory_class" : "small",
+        "notes" : "Denoising with a strength dial (params.strength).",
+        "quality_tiers" : [
+          "draft",
+          "standard",
+          "best"
+        ],
+        "speed_class" : "fast",
+        "title" : "DRUNet denoise"
+      },
+      "operation" : "image.restore",
+      "profile" : "image"
+    },
+    {
+      "limits" : {
+        "max_images" : 1,
+        "max_pixels" : 16777216,
+        "size_multiple" : 1
+      },
+      "model" : {
+        "id" : "scunet-denoise",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "MIT"
+        },
+        "memory_class" : "small",
+        "notes" : "Strong blind denoising.",
+        "quality_tiers" : [
+          "draft",
+          "standard",
+          "best"
+        ],
+        "speed_class" : "slow",
+        "title" : "SCUNet denoise"
+      },
+      "operation" : "image.restore",
+      "profile" : "image"
+    },
+    {
+      "limits" : {
+        "max_images" : 1,
+        "max_pixels" : 16777216,
+        "size_multiple" : 1
+      },
+      "model" : {
+        "id" : "gfpgan-face",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "Apache-2.0"
+        },
+        "memory_class" : "small",
+        "notes" : "Face restoration (GFPGAN v1.4).",
+        "quality_tiers" : [
+          "draft",
+          "standard",
+          "best"
+        ],
+        "speed_class" : "standard",
+        "title" : "GFPGAN face restore"
+      },
+      "operation" : "image.restore",
+      "profile" : "image"
+    },
+    {
+      "limits" : {
+        "max_images" : 1,
+        "max_pixels" : 16777216,
+        "size_multiple" : 1
+      },
+      "model" : {
+        "id" : "restoreformer-face",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "Apache-2.0"
+        },
+        "memory_class" : "small",
+        "notes" : "Face restoration with a VQ dictionary.",
+        "quality_tiers" : [
+          "draft",
+          "standard",
+          "best"
+        ],
+        "speed_class" : "standard",
+        "title" : "RestoreFormer++ face restore"
+      },
+      "operation" : "image.restore",
+      "profile" : "image"
+    },
+    {
+      "limits" : {
+        "max_images" : 1,
+        "max_pixels" : 16777216,
+        "size_multiple" : 1
+      },
+      "model" : {
+        "id" : "cidnet-relight",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "MIT"
+        },
+        "memory_class" : "small",
+        "notes" : "Exposure correction for under- and over-exposed images (params.strength).",
+        "quality_tiers" : [
+          "draft",
+          "standard",
+          "best"
+        ],
+        "speed_class" : "fast",
+        "title" : "HVI-CIDNet relight"
+      },
+      "operation" : "image.relight",
+      "profile" : "image"
+    },
+    {
+      "limits" : {
+        "max_images" : 1,
+        "max_pixels" : 16777216,
+        "size_multiple" : 1
+      },
+      "model" : {
+        "id" : "ddcolor-colorize",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "Apache-2.0"
+        },
+        "memory_class" : "small",
+        "notes" : "Colorizes black-and-white photos.",
+        "quality_tiers" : [
+          "draft",
+          "standard",
+          "best"
+        ],
+        "speed_class" : "fast",
+        "title" : "DDColor colorize"
+      },
+      "operation" : "image.colorize",
+      "profile" : "image"
+    },
+    {
+      "limits" : {
+        "max_images" : 1,
+        "max_pixels" : 16777216,
+        "size_multiple" : 1
+      },
+      "model" : {
+        "id" : "siglip2-quality",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "Apache-2.0"
+        },
+        "memory_class" : "small",
+        "notes" : "No-reference image quality score (higher is better).",
+        "quality_tiers" : [
+          "draft",
+          "standard",
+          "best"
+        ],
+        "speed_class" : "fast",
+        "title" : "SigLIP2 quality score"
+      },
+      "operation" : "image.score",
+      "profile" : "image"
+    },
+    {
+      "limits" : {
+        "max_images" : 1,
+        "max_pixels" : 4194304,
+        "size_multiple" : 1
+      },
+      "model" : {
+        "id" : "anime4k-upscale",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "MIT"
+        },
+        "memory_class" : "small",
+        "notes" : "Instant, model-free ×2 and ×4 upscaler on Metal shaders (MIT, nothing to download): the efficient choice, not a quality rival to the learned tiers.",
+        "quality_tiers" : [
+          "draft",
+          "standard",
+          "best"
+        ],
+        "speed_class" : "fast",
+        "title" : "Anime4K VL"
+      },
+      "operation" : "image.upscale",
+      "profile" : "image"
+    },
+    {
+      "limits" : {
+        "max_images" : 1,
+        "max_pixels" : 1048576,
+        "size_multiple" : 1
+      },
+      "model" : {
+        "id" : "vosr2-upscale",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "Apache-2.0"
+        },
+        "memory_class" : "medium",
+        "notes" : "Generative ×4 stills upscaler (Apache-2.0 DiT), behind the text-legibility guard. Stills only.",
+        "quality_tiers" : [
+          "draft",
+          "standard",
+          "best"
+        ],
+        "speed_class" : "slow",
+        "title" : "VOSR2 upscale"
+      },
+      "operation" : "image.upscale",
+      "profile" : "image"
+    },
+    {
+      "limits" : {
+        "max_images" : 1,
+        "max_pixels" : 1048576,
+        "size_multiple" : 1
+      },
+      "model" : {
+        "id" : "nacre-upscale",
+        "license" : {
+          "commercial_use" : true,
+          "spdx" : "Apache-2.0"
+        },
+        "memory_class" : "medium",
+        "notes" : "Provenance-clean generative ×4 upscaler (Apache-2.0, Commons-trained), behind the text-legibility guard.",
+        "quality_tiers" : [
+          "draft",
+          "standard",
+          "best"
+        ],
+        "speed_class" : "slow",
+        "title" : "Nacre upscale"
+      },
+      "operation" : "image.upscale",
+      "profile" : "image"
+    }
+  ],
+  "protocol" : 1,
+  "repo" : "https://github.com/xocialize-code/gaea-plugin-forge",
+  "settings" : [
+
+  ],
+  "summary" : "ForgeCore's image models in one process: inpaint (LaMa, MI-GAN), upscale (NERVE, RealPLKSR, HEART, Anime4K VL, and VOSR2 and Nacre behind the text guard), matte (BiRefNet), segment (EdgeTAM, SAM 2.1), restore (NAFNet, Restormer, DRUNet, SCUNet, GFPGAN, RestoreFormer++, and BOPBTL's defect detection for scratches), relight (HVI-CIDNet), colorize (DDColor) and score (SigLIP2), for Gaea's image normalizer to compose.",
+  "team" : "CFZS6RXUCP",
+  "title" : "Forge processing pack",
+  "version" : "0.2.2"
+}
