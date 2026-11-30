@@ -71,7 +71,7 @@ ui() { # ui <name>: run that step in the guest's Terminal, print what it read, a
      for i in {1..120}; do [[ -f ~/starter/$1.exit ]] && break; sleep 1; done; cat ~/starter/$1.out 2>/dev/null; exit \$(cat ~/starter/$1.exit 2>/dev/null || echo 9)"
 }
 
-say "# The starter set in a clean Mac (AB-T-0731, G-33) $(date -u +%FT%TZ): ${TAG:+Gaea $TAG from GitHub}${TAG:-$APP, this checkout's build} in $VM, a clone of $GOLDEN"
+say "# The starter set in a clean Mac (AB-T-0731, G-33) $(date -u +%FT%TZ): $([[ -n $TAG ]] && print "Gaea $TAG from GitHub" || print "$APP, this checkout's build") in $VM, a clone of $GOLDEN"
 tart clone $GOLDEN $VM
 tart run $VM --no-graphics --dir="work:${WORK}:ro" >/dev/null 2>&1 &
 IP=$(vm_wait_ip $VM) || { say "FAIL  the VM has no SSH"; exit 1 }

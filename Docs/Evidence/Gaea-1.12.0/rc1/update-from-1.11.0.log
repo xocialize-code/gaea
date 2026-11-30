@@ -1,0 +1,959 @@
+# Update acceptance (AB-T-0410) 2026-11-30T01:31:55Z: Gaea 1.11.0 → 1.12.0-rc.1, releases from GitHub
+host: Mac17,14, macOS 27.3; app copied to /tmp/gaea-up.kFd3/Applications/Gaea.app
+headless Gaea 1.11.0 pid 9349 on 17761
+{"gpp":[1],"manifest":[1],"version":"1.11.0"}
+PASS  Gaea --version names its protocols
+Installed Z-Image 0.2.2 (com.xocialize.gaea.z-image), enabled.
+These weights aren't under the models root (/Users/dustinnielson/Library/Application Support/MLXEngine/Models), so the first job on them downloads them first:
+  z-image-nitrofusion2 int4: ChenDY/NitroFusion2
+Run gaea plugins warm com.xocialize.gaea.z-image to download and load them now, or point gaea models root at the folder that has them.
+Gaea 1.11.0: up to date
+App:       /tmp/gaea-up.kFd3/Applications/Gaea.app
+Releases:  https://github.com/xocialize-code/gaea/releases, pre-releases skipped, checked 2026-11-30T01:31:57Z
+PASS  pre-releases skipped: up to date
+Gaea 1.11.0: 1.12.0-rc.1 (pre-release) is available: gaea update
+App:       /tmp/gaea-up.kFd3/Applications/Gaea.app
+Releases:  https://github.com/xocialize-code/gaea/releases, pre-releases included, checked 2026-11-30T01:31:57Z
+PASS  pre-releases on: 1.12.0-rc.1 offered
+Installing Gaea 1.12.0-rc.1 once no job is running or waiting (now: 1 running); Gaea relaunches itself. gaea update --cancel stops it.
+PASS  gaea update waits for the running job
+Gaea 1.11.0: installing 1.12.0-rc.1 once quiet (1 running)
+App:       /tmp/gaea-up.kFd3/Applications/Gaea.app
+Releases:  https://github.com/xocialize-code/gaea/releases, pre-releases included, checked 2026-11-30T01:32:00Z
+PASS  status says what it waits for
+Gaea 1.11.0
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 9386 (busy)
+Memory:    39.90 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.04 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 running)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 9424, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+PASS  still 1.11.0 while jobs run
+PASS  the running job finished
+PASS  the job queued during the update finished
+PASS  its output was fetched (PNG)
+Gaea 1.11.0
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 9386
+Memory:    14.32 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.05 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 running, 1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 9697, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 9386
+Memory:    14.32 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.05 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 running, 1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 9711, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 9386
+Memory:    14.16 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.05 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (2 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 9738, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 9386
+Memory:    14.16 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.05 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (2 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 9773, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 9386
+Memory:    14.16 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.05 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (2 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 9911, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 9386
+Memory:    14.16 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.05 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (2 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 9945, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 9386
+Memory:    14.16 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.05 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (2 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 9953, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 9386
+Memory:    14.16 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.05 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (2 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 9987, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 9386
+Memory:    14.16 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.05 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (2 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10002, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 9386
+Memory:    14.16 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.05 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (2 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10024, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 9386
+Memory:    14.16 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.05 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (2 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10031, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 9386
+Memory:    14.16 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.05 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (2 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10035, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 9386
+Memory:    14.16 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.05 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (2 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10080, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 9386
+Memory:    14.16 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.05 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10091, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 9386
+Memory:    14.16 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.05 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10095, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 9386
+Memory:    14.16 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.05 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10099, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 9386
+Memory:    14.16 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.05 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10103, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 9386
+Memory:    14.16 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.05 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10107, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 9386
+Memory:    14.16 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.05 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10111, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 9386
+Memory:    14.16 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.05 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10115, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 9386
+Memory:    14.16 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.05 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10119, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.12.0-rc.1
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   none
+Memory:    0.00 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.01 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    not checked yet
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10142, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+PASS  Gaea relaunched as 1.12.0-rc.1
+  relaunched 11s after the jobs settled (10 s grace)
+/tmp/gaea-up.kFd3/Applications/Gaea.app/Contents/MacOS/Gaea --headless --port 17761 --no-advertise --update-grace 10
+PASS  in place: the same pid 9349
+PASS  the same port answers as 1.12.0-rc.1
+Gaea 1.12.0-rc.1: up to date
+App:       /tmp/gaea-up.kFd3/Applications/Gaea.app
+Kept:      1.11.0, for gaea update --rollback
+Releases:  https://github.com/xocialize-code/gaea/releases, pre-releases included, checked 2026-11-30T01:32:25Z
+PASS  1.11.0 is kept for rollback
+on  com.xocialize.gaea.z-image 0.2.2  Z-Image  https://github.com/xocialize-code/gaea-plugin-z-image
+PASS  the plugin is still installed
+PASS  Z-Image runs on 1.12.0-rc.1
+PASS  the app on disk is 1.12.0-rc.1, signed and notarized
+Rolling back to Gaea 1.11.0 once no job is running or waiting (now: 1 just finished, held for its client); Gaea relaunches itself. gaea update --cancel stops it.
+PASS  gaea update --rollback goes back
+Gaea 1.12.0-rc.1
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10277
+Memory:    14.00 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.02 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    rolling back to 1.11.0 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10335, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.12.0-rc.1
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10277
+Memory:    14.00 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.02 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    rolling back to 1.11.0 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10350, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.12.0-rc.1
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10277
+Memory:    13.85 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.02 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    rolling back to 1.11.0 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10354, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.12.0-rc.1
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10277
+Memory:    13.85 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.02 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    rolling back to 1.11.0 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10358, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.12.0-rc.1
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10277
+Memory:    13.85 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.02 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    rolling back to 1.11.0 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10364, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.12.0-rc.1
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10277
+Memory:    13.85 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.02 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    rolling back to 1.11.0 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10369, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.12.0-rc.1
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10277
+Memory:    13.85 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.02 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    rolling back to 1.11.0 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10373, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.12.0-rc.1
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10277
+Memory:    13.85 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.02 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    rolling back to 1.11.0 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10377, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.12.0-rc.1
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10277
+Memory:    13.85 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.02 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    rolling back to 1.11.0 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10381, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.12.0-rc.1
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10277
+Memory:    13.85 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.02 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    rolling back to 1.11.0 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10386, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.12.0-rc.1
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10277
+Memory:    13.85 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.02 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    rolling back to 1.11.0 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10390, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.12.0-rc.1
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10277
+Memory:    13.85 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.02 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    rolling back to 1.11.0 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10394, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.12.0-rc.1
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10277
+Memory:    13.85 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.02 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    rolling back to 1.11.0 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10398, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.12.0-rc.1
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10277
+Memory:    13.85 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.02 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    rolling back to 1.11.0 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10402, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.12.0-rc.1
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10277
+Memory:    13.85 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.02 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    rolling back to 1.11.0 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10406, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.12.0-rc.1
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10277
+Memory:    13.85 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.02 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    rolling back to 1.11.0 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10410, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.12.0-rc.1
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10277
+Memory:    13.85 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.02 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    rolling back to 1.11.0 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10415, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.12.0-rc.1
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10277
+Memory:    13.85 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.02 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    rolling back to 1.11.0 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10419, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.12.0-rc.1
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10277
+Memory:    13.85 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.02 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    rolling back to 1.11.0 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10423, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.12.0-rc.1
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10277
+Memory:    13.85 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.02 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    rolling back to 1.11.0 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10427, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17761/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   none
+Memory:    0.00 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.01 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    not checked yet
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10431, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+PASS  Gaea relaunched as 1.11.0
+PASS  still pid 9349
+Gaea 1.11.0: 1.12.0-rc.1 (pre-release) is available: gaea update
+App:       /tmp/gaea-up.kFd3/Applications/Gaea.app
+Kept:      1.12.0-rc.1, for gaea update --rollback
+Releases:  https://github.com/xocialize-code/gaea/releases, pre-releases included, checked 2026-11-30T01:32:43Z
+PASS  1.12.0-rc.1 is kept in turn
+app Gaea 1.11.0 pid 10448 on 17762
+Gaea 1.11.0: up to date
+App:       /tmp/gaea-up.kFd3/Applications/Gaea.app
+Kept:      1.12.0-rc.1, for gaea update --rollback
+Releases:  https://github.com/xocialize-code/gaea/releases, pre-releases skipped, checked 2026-11-30T01:32:47Z
+Installing Gaea 1.12.0-rc.1 once no job is running or waiting (now: 1 running); Gaea relaunches itself. gaea update --cancel stops it.
+PASS  gaea update 1.12.0-rc.1 by version, pre-releases off, waits for the job
+PASS  the job during the app's update finished
+PASS  its output was fetched
+Gaea 1.11.0
+MES:       http://127.0.0.1:17762/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10462
+Memory:    14.13 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.08 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 running)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10536, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17762/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10462
+Memory:    14.13 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.08 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 running)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10541, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17762/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10462
+Memory:    13.98 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.08 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10545, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17762/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10462
+Memory:    13.98 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.08 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10549, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17762/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10462
+Memory:    13.98 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.08 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10553, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17762/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10462
+Memory:    13.98 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.08 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10557, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17762/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10462
+Memory:    13.98 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.08 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10561, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17762/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10462
+Memory:    13.98 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.08 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10565, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17762/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10462
+Memory:    13.98 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.08 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10569, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17762/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10462
+Memory:    13.98 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.08 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10573, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17762/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10462
+Memory:    13.98 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.08 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10577, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17762/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10462
+Memory:    13.98 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.08 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10581, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17762/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10462
+Memory:    13.98 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.08 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10585, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17762/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10462
+Memory:    13.98 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.08 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10589, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17762/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10462
+Memory:    13.98 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.08 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10593, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17762/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10462
+Memory:    13.98 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.08 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10597, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17762/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10462
+Memory:    13.98 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.08 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10601, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17762/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10462
+Memory:    13.98 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.08 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10605, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17762/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10462
+Memory:    13.98 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.08 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10614, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17762/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   com.xocialize.gaea.z-image pid 10462
+Memory:    13.98 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.08 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    installing 1.12.0-rc.1 once quiet (1 just finished, held for its client)
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10618, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.12.0-rc.1
+MES:       http://127.0.0.1:17762/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   none
+Memory:    0.00 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.05 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    up to date
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10668, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+PASS  the app relaunched as 1.12.0-rc.1
+/tmp/gaea-up.kFd3/Applications/Gaea.app/Contents/MacOS/Gaea --port 17762 --no-advertise --update-grace 10
+PASS  a new process (10448 → 10622), the app, not headless
+PASS  the app answers MES on 17762 as 1.12.0-rc.1
+Rolling back to Gaea 1.11.0; Gaea relaunches itself. gaea update --cancel stops it.
+PASS  the app rolls back
+Gaea 1.12.0-rc.1
+MES:       http://127.0.0.1:17762/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   none
+Memory:    0.00 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.05 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    rolling back to 1.11.0, relaunching
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10700, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+Gaea 1.11.0
+MES:       http://127.0.0.1:17762/mes/v0 (open, this Mac only)
+Operations: image.generate [z-image-turbo, z-image, z-image-nitrofusion2]; image.edit [z-image, z-image-turbo]
+Plugins:   1 installed, 1 enabled
+Trust:     any notarized plugin; builds that aren't, from CFZS6RXUCP
+Crashes:   none in the last 24 h
+Workers:   none
+Memory:    0.00 GB charged of 103.08 GB budget (three quarters of memory, the default); host 0.05 GB
+Idle:      a worker idle 900 s is stopped and its memory freed (gaea workers idle <seconds>)
+Models:    /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+Update:    not checked yet
+Operator:  /tmp/gaea-up.kFd3/h/operator.sock (same user, Developer ID team); you are pid 10712, uid 501, Developer ID CFZS6RXUCP
+Database:  /tmp/gaea-up.kFd3/h/gaea.sqlite
+PASS  the app relaunched as 1.11.0
+app pids: 10448 → 10622 → 10703
+== events ==
+2026-11-30T01:31:57Z installed 0.2.2: added from xocialize-code/gaea-plugin-z-image (v0.2.2); Developer ID Application: Dustin Nielson (CFZS6RXUCP), id com.xocialize.gaea.z-image, notarized, hardened runtime
+== worker stderr (/tmp/gaea-up.kFd3/h/Logs/plugins/com.xocialize.gaea.z-image.log) ==
+
+2026-11-30T01:31:57Z update: pre-releases included
+2026-11-30T01:31:57Z update: Gaea 1.12.0-rc.1 (pre-release) is available
+2026-11-30T01:31:58Z update: Gaea 1.12.0-rc.1 (pre-release) is available
+2026-11-30T01:32:00Z update: verified Gaea 1.12.0-rc.1: sha256 cb268a076280…, Developer ID Application: Dustin Nielson (CFZS6RXUCP), id com.xocialize.gaea, notarized, hardened runtime
+2026-11-30T01:32:00Z update: Gaea 1.12.0-rc.1 downloaded and verified; installing when no job is running or waiting
+2026-11-30T01:32:00Z update: Gaea 1.12.0-rc.1 (pre-release) is available
+2026-11-30T01:32:25Z update: Gaea 1.12.0-rc.1 is in place (kept 1.11.0); relaunching
+2026-11-30T01:32:32Z update: rolling back to Gaea 1.11.0 when no job is running or waiting
+2026-11-30T01:32:42Z update: Gaea 1.11.0 is in place (kept 1.12.0-rc.1); relaunching
+2026-11-30T01:32:46Z update: Gaea 1.12.0-rc.1 (pre-release) is available
+2026-11-30T01:32:47Z update: pre-releases skipped
+2026-11-30T01:32:49Z update: verified Gaea 1.12.0-rc.1: sha256 cb268a076280…, Developer ID Application: Dustin Nielson (CFZS6RXUCP), id com.xocialize.gaea, notarized, hardened runtime
+2026-11-30T01:32:49Z update: Gaea 1.12.0-rc.1 downloaded and verified; installing when no job is running or waiting
+2026-11-30T01:33:01Z update: Gaea 1.12.0-rc.1 is in place (kept 1.11.0); relaunching
+2026-11-30T01:33:02Z update: rolling back to Gaea 1.11.0 when no job is running or waiting
+2026-11-30T01:33:02Z update: Gaea 1.11.0 is in place (kept 1.12.0-rc.1); relaunching
+== 28 passed, 0 failed ==

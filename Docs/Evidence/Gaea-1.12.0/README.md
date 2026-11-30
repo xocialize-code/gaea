@@ -14,6 +14,13 @@ GitHub (FLUX.2 Klein 0.5.0, Forge 0.2.2). The pictures and the jobs' JSON are on
 | In a clean VM: the window, the link, a second copy (`tools/acceptance-starter-vm.sh`) | the same build, copied in | **26 passed, 0 failed** | [starter-vm-local/acceptance.log](starter-vm-local/acceptance.log) |
 | `gaea starter add` on an empty models root, both Klein downloads | a debug build | 16.1 GB and 16.0 GB, nothing loaded | [starter-add-full-download.log](starter-add-full-download.log) |
 | Unit tests (`GAEA_TEST_SKIP_TRAP=1 swift test`) | this checkout | 133 passed in 23 suites | |
+| The self-update, headless and as the app, and back (`tools/acceptance-update.sh`) | 1.11.0 → 1.12.0-rc.1, both from GitHub | **28 passed, 0 failed** | [rc1/update-from-1.11.0.log](rc1/update-from-1.11.0.log) |
+| The clean-VM starter run again | 1.12.0-rc.1 from GitHub, CI-built and notarized | **26 passed, 0 failed** | [rc1/starter-vm.log](rc1/starter-vm.log) |
+| A clean install (`tools/acceptance-clean-install.sh`) | 1.12.0-rc.1 from GitHub | **13 passed, 0 failed** | [rc1/clean-install.log](rc1/clean-install.log) |
+
+1.12.0 is 1.12.0-rc.1 with its version bumped. The candidate was cut so the self-update from 1.11.0 ran before any
+installed server could take the release: both launch paths now begin by asking the operator socket whether a Gaea is
+already serving, and a relaunch after an update runs those lines first.
 
 ## What the runs showed
 
