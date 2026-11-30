@@ -38,6 +38,36 @@ This is the operator's guide: one Mac running Gaea for the MES clients on it or 
 - **What it's doing:** `gaea status` gives the server, plugins, workers, memory and crashes; `gaea logs` is Gaea's own
   log.
 
+### The starter set
+
+A new Gaea has no plugins, so it offers nothing. The starter set adds the two an image editor needs first, in one
+step (G-33).
+
+- **In the app:** a Gaea with no plugins opens on **Get Started**, which is also under the app menu. It shows the
+  models folder and the space free there, this Mac's memory budget, and each plugin with what it downloads. **Add**
+  installs them and downloads the weights you left ticked.
+- **On the command line:** `gaea starter` shows the same, and `gaea starter add` does it (`--no-weights` leaves the
+  weights for each model's first job).
+- **What is in it:**
+
+  | Plugin | For | Weights it downloads | Needs a budget of |
+  |---|---|---|---|
+  | FLUX.2 Klein | Fill, Expand and Edit with a prompt; Generate | Klein 4B and its one-step model, about 16 GB each | 20.5 GB (a 32 GB Mac) |
+  | Forge processing pack | Remove, and Fill and Expand with no prompt | LaMa, about 0.2 GB | 4.5 GB |
+
+  - On a Mac whose budget can't hold Klein, the set is the Forge pack alone, and Get Started says so. There, a Fill or
+    an Expand with a prompt runs on LaMa and warns `prompt_ignored`.
+  - The Forge pack's other models (upscale, matte, restore) and Klein 4B Base download on their first job.
+- **Where it comes from:** the list is compiled into Gaea, and each plugin is taken only from Gaea's own team. A
+  release of one signed by anyone else is refused.
+- **Weights download without loading.** `gaea plugins fetch <id> <model>` does the same for any model whose weights
+  the engine downloads: it takes no memory and doesn't hold the GPU, so jobs run beside it.
+- **A client can open the window, and nothing more:** `gaea://starter`. The link carries nothing and installs
+  nothing, so the person adds the set in Gaea. Anything else after `gaea://` opens the console. A client on this Mac
+  that finds no model for its job can send its person there.
+  - If Gaea is already running headless, the link starts a second copy that changes nothing and shows the commands
+    to run.
+
 ### Plugins
 
 Every model is a plugin's. A plugin is a signed bundle from a GitHub repo, and each one runs in a process of its own.

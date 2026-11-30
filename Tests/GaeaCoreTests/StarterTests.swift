@@ -115,6 +115,19 @@ import Testing
         #expect(StarterPreview(modelsRoot: "/x", freeBytes: nil, budgetBytes: 1, plugins: [plugin]).defaultFetch.isEmpty)
     }
 
+    /// The link carries nothing: only `gaea://starter` itself is it.
+    @Test func onlyTheBareLinkIsTheStarterLink() throws {
+        #expect(StarterSet.isLink(StarterSet.link))
+        for yes in ["gaea://starter", "GAEA://Starter", "gaea://starter/"] {
+            #expect(StarterSet.isLink(try #require(URL(string: yes))), "\(yes)")
+        }
+        for no in ["gaea://starter?plugin=https://github.com/evil/plugin", "gaea://starter/add", "gaea://starter#x", "gaea://console",
+                   "gaea://", "gaea:starter", "https://starter", "gaea://user@starter", "gaea://starter:80",
+                   "gaea://starter.example.com", "gaea://add?repo=x"] {
+            if let url = URL(string: no) { #expect(!StarterSet.isLink(url), "\(no)") }
+        }
+    }
+
     @Test func thePreviewRoundTripsAsJSON() throws {
         let preview = try Self.preview(budget: 24_000_000_000)
         let text = try #require(GaeaHost.json(preview))

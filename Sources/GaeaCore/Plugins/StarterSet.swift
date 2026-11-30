@@ -51,6 +51,15 @@ public enum StarterSet {
 
     public static func entry(_ id: String) -> Entry? { entries.first { $0.id == id } }
 
+    /// The link a client may open (G-33): `gaea://starter`, exactly. It carries nothing, so a link with a path, a query,
+    /// a fragment, a user or a port isn't it, and Gaea shows its console for those instead.
+    public static let link = URL(string: "gaea://starter")!
+
+    public static func isLink(_ url: URL) -> Bool {
+        url.scheme?.lowercased() == "gaea" && url.host()?.lowercased() == "starter" && (url.path.isEmpty || url.path == "/")
+            && url.query == nil && url.fragment == nil && url.user == nil && url.password == nil && url.port == nil
+    }
+
     /// The lane a first job on an idle server would load: the manifest's default when the budget holds it, else the
     /// largest lane that fits. Nil when none does.
     static func lane(_ model: PluginManifest.Model, budget: UInt64) -> PluginManifest.Lane? {

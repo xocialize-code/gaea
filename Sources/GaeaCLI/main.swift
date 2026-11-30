@@ -18,7 +18,8 @@ import GaeaOperator
 //   gaea plugins warm <id> [model] [lane]  download (when missing) and load a plugin's models now
 //   gaea plugins fetch <id> <model> [lane]  download a model's weights and load nothing; jobs run beside it
 //   gaea starter                        the starter set (G-33): what it would install and download on this server
-//   gaea starter add [--no-weights]     install it, each plugin pinned to Gaea's team, and download its weights
+//   gaea starter add [<plugin-id>] [--no-weights]  install it (or one plugin of it), each plugin pinned to Gaea's
+//                                       team, and download its weights
 //   gaea crashes [<plugin>] [-n 50]     worker crashes, newest first, and quarantines (SRV-8, G-26)
 //   gaea crashes show <id>              one crash: what ran, how it ended, stderr's last lines, macOS's crash report
 //   gaea trust [list]                   the trusted teams and the releases held for an answer (AB-T-0411). A notarized
@@ -55,7 +56,7 @@ let usage = """
            gaea plugins [list | add <repo-url> [version] | check | update <id> [version] | rollback <id>
                          | enable <id> | disable <id> | remove <id> | logs <id> [-n N] | warm <id> [model] [lane]
                          | fetch <id> <model> [lane]]
-           gaea starter [add [--no-weights]]
+           gaea starter [add [<plugin-id>] [--no-weights]]
            gaea workers idle [<seconds> | default]
            gaea crashes [<plugin> | show <id>]
            gaea trust [list | approve <held-id | team> | decline <held-id> | remove <team>]
@@ -194,30 +195,39 @@ func fail(_ message: String) -> Never {
 @MainActor func addStarterSet() throws -> Never {
     let client = OperatorClient()
     let noWeights = args.contains("--no-weights")
+    /// One plugin of the set, when named: the server answers for it, so a plugin that isn't in the set or doesn't fit
+    /// is refused in its words.
+    let only = args.dropFirst(2).first { !$0.hasPrefix("--") }
     let first = try client.send(OperatorRequest(command: .starter))
     guard first.ok, let json = first.json, let preview = try? JSONDecoder().decode(StarterPreview.self, from: Data(json.utf8)) else {
         fail(first.text)
     }
-    for plugin in preview.plugins {
+    if let only, !preview.plugins.contains(where: { $0.id == only }) {
+        let response = try client.send(OperatorRequest(command: .starterAdd, args: ["plugin": only]))
+        print(response.text)
+        exit(response.ok ? 0 : 1)
+    }
+    let plugins = preview.plugins.filter { only == nil || $0.id == only }
+    for plugin in plugins {
         if let problem = plugin.problem { fail("\(plugin.title) couldn't be read: \(problem)") }
         if !plugin.fits {
             print("\(plugin.title) isn't offered here: it needs a memory budget of "
                 + "\(plugin.needBytes.map(StarterPreview.gb) ?? "more"), and this server's is \(StarterPreview.gb(preview.budgetBytes)).")
         }
     }
-    let fetch = noWeights ? [] : preview.defaultFetch
+    let fetch = noWeights ? [] : preview.defaultFetch.intersection(plugins.flatMap(\.models).map(\.id))
     if let short = preview.shortfall(fetching: fetch) {
         fail("The models root (\(preview.modelsRoot)) lacks \(StarterPreview.gb(short)) for "
             + "\(StarterPreview.gb(preview.downloadBytes(fetching: fetch))) of downloads. Move it with gaea models root <folder>, "
             + "or add --no-weights.")
     }
-    for plugin in preview.plugins where plugin.addable {
+    for plugin in plugins where plugin.addable || (only != nil && !plugin.installed) {
         print("Installing \(plugin.title) \(plugin.version ?? "")…")
         let response = try client.send(OperatorRequest(command: .starterAdd, args: ["plugin": plugin.id]))
         print(response.text)
         if !response.ok { exit(1) }
     }
-    for plugin in preview.plugins where plugin.installed || plugin.addable {
+    for plugin in plugins where plugin.installed || plugin.addable {
         for model in plugin.models where fetch.contains(model.id) {
             print("Downloading \(model.title), about \(StarterPreview.gb(model.downloadBytes))…")
             var a = ["id": plugin.id, "model": model.id]

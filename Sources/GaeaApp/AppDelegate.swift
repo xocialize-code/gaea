@@ -15,6 +15,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var window: EngineConsoleWindowController?
     private var statusItem: EngineStatusItemController?
     private var settings: SettingsWindowController?
+    private var starter: StarterWindowController?
+    /// What a `gaea://` link asked for before the server was up (G-33).
+    private enum Link { case starter, console }
+    private var pendingLink: Link?
+    private var serves = false
+    /// The window a second Gaea shows when one is already serving here; it has no host.
+    private var alreadyRunning: NSWindow?
     private var host: GaeaHost?
     private var serving: Task<Void, Never>?
     /// The app menu's update item: "Check for Updates…", or "Update to Gaea 1.9.0…" once a newer release is known.
@@ -45,6 +52,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 }
             }
         }
+        // Another Gaea serves from this folder (started headless, say, and a `gaea://` link started this copy): open
+        // nothing of its, and say how it is run.
+        if launch.snapshot == nil, OperatorServer.isAnswering(GaeaPaths().socket) {
+            showAlreadyRunning()
+            return
+        }
         let host: GaeaHost
         do {
             host = try GaeaHost(options: options)
@@ -73,7 +86,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                         console.endpoint = host.endpoint
                         console.modeSummary = self.modeSummary
                         console.attach(backend, plugins: plugins)
-                        if snapshot == nil { self.watchForUpdates(host) }
+                        if snapshot == nil {
+                            self.watchForUpdates(host)
+                            self.serves = true
+                            Task { @MainActor in await self.afterServing(host) }
+                        }
                     }
                     if let snapshot {
                         Task { @MainActor in await self.renderSnapshots(to: snapshot) }
@@ -108,6 +125,63 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc func showSettings(_ sender: Any?) { showSettings(tab: nil) }
+
+    // MARK: - The starter set (G-33)
+
+    /// A Gaea with no plugins offers nothing, so it opens on Get Started. So does a `gaea://starter` link that started it.
+    private func afterServing(_ host: GaeaHost) async {
+        let link = pendingLink
+        pendingLink = nil
+        if let link { log(link) }
+        if link == .starter { showStarter(nil) } else if await host.manager.installed().isEmpty { showStarter(nil) }
+    }
+
+    @objc func showStarter(_ sender: Any?) {
+        guard let host else { return }
+        if starter == nil {
+            starter = StarterWindowController(host: host) { [weak self] in
+                guard let self else { return }
+                Task { await self.console.refreshPlugins(); await self.console.refreshModels() }
+            }
+        }
+        host.log("app: showing Get Started")
+        starter?.show()
+    }
+
+    /// `gaea://starter` brings up Get Started. Anything else after `gaea://` opens the console. A link carries nothing:
+    /// it names no plugin and installs nothing, so whatever opened it gets a window and no more.
+    func application(_ application: NSApplication, open urls: [URL]) {
+        for url in urls where url.scheme?.lowercased() == "gaea" {
+            let link: Link = StarterSet.isLink(url) ? .starter : .console
+            guard alreadyRunning == nil else { NSApp.activate(); alreadyRunning?.makeKeyAndOrderFront(nil); continue }
+            // A link that started Gaea is answered once it serves (`afterServing`).
+            guard serves else { pendingLink = pendingLink == .starter ? .starter : link; continue }
+            log(link)
+            if link == .starter { showStarter(nil) } else { window?.show(.plugins) }
+        }
+    }
+
+    /// The kind only: what follows `gaea://` is someone else's text.
+    private func log(_ link: Link) {
+        host?.log("app: opened by a gaea:// link (\(link == .starter ? "the starter set" : "the console"))")
+    }
+
+    private func showAlreadyRunning() {
+        let helper = Bundle.main.bundleURL.appending(path: "Contents/Helpers/gaea")
+        let cli = FileManager.default.isExecutableFile(atPath: helper.path) ? "'\(helper.path)'" : "gaea"
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 600, height: 320), styleMask: [.titled, .closable],
+                              backing: .buffered, defer: false)
+        window.title = "Gaea"
+        window.isReleasedWhenClosed = false
+        window.contentView = NSHostingView(rootView: AlreadyRunningView(cli: cli))
+        window.center()
+        alreadyRunning = window
+        NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: window, queue: .main) { _ in
+            Task { @MainActor in NSApp.terminate(nil) }
+        }
+        NSApp.activate()
+        window.makeKeyAndOrderFront(nil)
+    }
 
     /// The app menu's update item: Settings on its Updates tab, checking as it opens.
     @objc func showUpdates(_ sender: Any?) {
@@ -222,6 +296,28 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 }
             }
         }
+        // Get Started (G-33), as this server would show it.
+        if let host {
+            let model = StarterModel(host: host)
+            await model.refresh()
+            for appearance in [NSAppearance.Name.aqua, .darkAqua] {
+                let view = NSHostingView(rootView: StarterView(model: model).frame(width: 660, height: 820)
+                    .background(Color(nsColor: .windowBackgroundColor)))
+                view.appearance = NSAppearance(named: appearance)
+                view.frame = NSRect(x: 0, y: 0, width: 660, height: 820)
+                let window = NSWindow(contentRect: view.frame, styleMask: [.borderless], backing: .buffered, defer: false)
+                window.appearance = NSAppearance(named: appearance)
+                window.contentView = view
+                view.layoutSubtreeIfNeeded()
+                try? await Task.sleep(for: .milliseconds(1200))
+                view.layoutSubtreeIfNeeded()
+                guard let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { continue }
+                view.cacheDisplay(in: view.bounds, to: rep)
+                let file = directory.appendingPathComponent("starter-\(appearance == .aqua ? "light" : "dark").png")
+                try? rep.representation(using: .png, properties: [:])?.write(to: file)
+                print("wrote \(file.path)")
+            }
+        }
         // Not NSApp.terminate: called from this main-actor task, its terminateLater reply would wait on another main-actor
         // task that can't start until this one returns, so the snapshot never quit.
         serving?.cancel()
@@ -236,6 +332,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let appMenu = NSMenu()
         let update = appMenu.addItem(withTitle: "Check for Updates…", action: #selector(AppDelegate.showUpdates(_:)), keyEquivalent: "")
         appMenu.addItem(.separator())
+        appMenu.addItem(withTitle: "Get Started…", action: #selector(AppDelegate.showStarter(_:)), keyEquivalent: "")
         appMenu.addItem(withTitle: "Settings…", action: #selector(AppDelegate.showSettings(_:)), keyEquivalent: ",")
         appMenu.addItem(.separator())
         appMenu.addItem(withTitle: "Quit Gaea", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")

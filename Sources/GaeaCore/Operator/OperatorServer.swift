@@ -60,12 +60,17 @@ public final class OperatorServer: Sendable {
         }
     }
 
+    /// Whether a Gaea answers on `socket`: one is serving from that folder. Read before a second Gaea builds a host
+    /// there, so it opens nothing of the running server's (G-33: a link can start a second copy).
+    public static func isAnswering(_ socket: URL) -> Bool {
+        FileManager.default.fileExists(atPath: socket.path)
+            && (try? OperatorClient(socket: socket).send(OperatorRequest(command: .status))) != nil
+    }
+
     public func start() throws {
         let path = socket.path
         if FileManager.default.fileExists(atPath: path) {
-            if (try? OperatorClient(socket: socket).send(OperatorRequest(command: .status))) != nil {
-                throw ServerError.alreadyRunning(path)
-            }
+            if Self.isAnswering(socket) { throw ServerError.alreadyRunning(path) }
             unlink(path)
         }
         let fd = Darwin.socket(AF_UNIX, SOCK_STREAM, 0)
