@@ -19,7 +19,7 @@ plugins do the generating.
 
 G-1 to G-19 were agreed on 2026-10-27: G-1 to G-9 came from the proposal, and G-10 to G-19 are the answers to the
 open questions. G-20 was agreed on 2026-10-28 from mlx-apps' reply on AB-A-0208, and G-21 to G-23 answer the PRD's open
-questions. G-24 to G-26 are G4's decisions, taken on 2026-11-01, and G-27 to G-31 are G5's, taken on 2026-11-05. G-32 is the operator's, taken on 2026-11-25. Each is filed on the bridge under
+questions. G-24 to G-26 are G4's decisions, taken on 2026-11-01, and G-27 to G-31 are G5's, taken on 2026-11-05. G-32 is the operator's, taken on 2026-11-25, and G-33 on 2026-11-30. Each is filed on the bridge under
 the `gaea` area; the Record column gives its id.
 
 | ID | Decision | Why | Record |
@@ -56,6 +56,7 @@ the `gaea` area; the Record column gives its id.
 | G-30 | **AuK's Mandarin edits never run on the int4 encoder:** they move to int8 with a warning, or are refused. | Plan G5 D-4 | AB-D-0212 |
 | G-31 | **The MES change runs in parallel;** IndexTTS 2.5 and VoxCPM2 come first, and AuK follows MES 0.10. | Plan G5 D-5 | AB-D-0213 |
 | G-32 | **A plugin runs when it is signed with a Developer ID and notarized by Apple, whoever its team is.** The trust list (G-7) is only for builds that aren't notarized: our own team's, and the teams the operator approves. An update signed by another team than the plugin it updates still waits for the operator. Gaea, its updates and the CLI stay pinned to our team. | The operator, 2026-11-25; loosens G-7 and G-18 | AB-D-0295 |
+| G-33 | **A client may open Gaea's Get Started window with a link, `gaea://starter`, and only that.** The link carries nothing and installs nothing; the person clicks in Gaea. The starter set (FLUX.2 Klein and the Forge pack) is compiled into Gaea, and each entry is pinned to our team. | The operator, 2026-11-30, for PixelAgencyEditor's first run (AB-A-0352, AB-T-0731); an exception to G-3 and G-17, which otherwise stand. A list that could change without a signed release would decide what installs (G-32) | AB-D-0310 |
 
 ## 2. Architecture
 

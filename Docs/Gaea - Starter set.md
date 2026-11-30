@@ -1,6 +1,6 @@
 # Gaea: the starter set
 
-A design for AB-T-0731, proposed 2026-11-30. **Nothing is built, and six decisions wait for the operator** (below).
+The design for AB-T-0731. **The operator accepted all six picks on 2026-11-30** (G-33, AB-D-0310). Not built yet.
 PixelAgencyEditor's area requires this before the editor's built-in model can go on Macs of 32 GB and more
 (AB-A-0352, reply 3).
 
@@ -32,9 +32,9 @@ Each model's download has its own checkbox. The Forge pack's other models (upsca
 
 ## The decisions
 
-My pick is first in each. Decision 2 is less a choice than a consequence of G-32.
+All six picks were accepted. Decision 2 is less a choice than a consequence of G-32.
 
-| # | Decision | Pick | The other way | What the other way costs |
+| # | Decision | Decided | The other way | What the other way costs |
 |---|---|---|---|---|
 | 1 | What is in the set | **Klein and Forge.** On a budget under 20.5 GB, Forge alone, and the window says prompted Fill needs a 32 GB Mac | Add Z-Image on Macs that hold it (a 64 GB Mac), for Generate at the standard tier in seconds, not Klein Base's two minutes | 15 to 20 GB more to download, and a second rule about which Mac gets what |
 | 2 | Where the list lives | **Compiled into Gaea, each entry pinned to our team.** A set plugin signed by anyone else is refused | A file on the site, changed without a release | Under G-32 any notarized plugin installs unheld, so whoever can change that file decides what gets installed |
@@ -75,8 +75,8 @@ My pick is first in each. Decision 2 is less a choice than a consequence of G-32
 
 ## The exception this makes
 
-A link is the first thing a client does to Gaea outside MES. It needs saying as a decision of its own (G-33, if
-approved): **a client may open Gaea's own window, and only that.** It still can't install, configure or read
+A link is the first thing a client does to Gaea outside MES, so it is a decision of its own (G-33): **a client may
+open Gaea's own window, and only that.** It still can't install, configure or read
 anything, so G-3 and G-17 stand.
 
 ## What it doesn't do
@@ -86,7 +86,7 @@ anything, so G-3 and G-17 stand.
 - **It doesn't stop a prompted Fill from quietly running on LaMa** where Klein doesn't fit. On such a Mac the window
   says so, and AB-A-0359 is what lets a client see it.
 
-## Acceptance, once decided
+## Acceptance
 
 - **In a clean VM** (as `tools/acceptance-clean-install.sh`): the first launch shows the window; one click installs
   both plugins from GitHub and fetches the chosen weights; then an `image.fill` with a prompt and no model named runs
@@ -97,8 +97,3 @@ anything, so G-3 and G-17 stand.
 - **A set plugin signed by another team is refused,** shown with a stand-in release.
 - **Headless:** `gaea starter` lists the set with sizes and fit, and `gaea starter add` installs it.
 - The link's form is in the README and posted on AB-A-0352.
-
-## After the decisions
-
-Amend AB-T-0731 with them, file G-33 and add it to the plan's §1, then tell the editor's area the link's form. Code
-comes after that.
