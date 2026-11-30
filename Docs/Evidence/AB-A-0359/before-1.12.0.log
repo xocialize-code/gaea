@@ -1,0 +1,48 @@
+# An offer says whether it uses the prompt (AB-A-0359) 2026-11-30T02:10:53Z: Gaea 1.12.0, plugins from GitHub
+## A. The Forge pack only
+Installed Forge processing pack 0.2.2 (com.xocialize.gaea.forge), enabled.
+      image.fill: lama-inpaint prompt=absent
+      image.extend: lama-inpaint prompt=absent
+PASS  A: fill and extend offer lama-inpaint alone
+Traceback (most recent call last):
+  File "<string>", line 6, in <module>
+    for op, m in S.items(): assert m.get('lama-inpaint') is False, (op, m)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('image.fill', {'lama-inpaint': None})
+FAIL  A: lama-inpaint says it doesn't use a prompt
+Traceback (most recent call last):
+  File "<string>", line 6, in <module>
+    for op, m in S.items(): assert m and True not in m.values() and None not in m.values(), (op, m)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('image.fill', {'lama-inpaint': None})
+FAIL  A: so no offer says it uses one
+## B. FLUX.2 Klein added
+Installed FLUX.2 Klein 0.5.0 (com.xocialize.gaea.flux2-klein), enabled.
+      image.fill: lama-inpaint prompt=absent, klein-4b prompt=absent, klein-4b-base prompt=absent
+      image.extend: lama-inpaint prompt=absent, klein-4b prompt=absent, klein-4b-base prompt=absent
+PASS  B: fill and extend offer klein-4b and klein-4b-base beside lama-inpaint
+Traceback (most recent call last):
+  File "<string>", line 6, in <module>
+    for op, m in S.items(): assert m.get('klein-4b') is True and m.get('klein-4b-base') is True, (op, m)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('image.fill', {'lama-inpaint': None, 'klein-4b': None, 'klein-4b-base': None})
+FAIL  B: klein-4b and klein-4b-base say they use a prompt
+Traceback (most recent call last):
+  File "<string>", line 6, in <module>
+    for op, m in S.items(): assert m.get('lama-inpaint') is False, (op, m)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('image.fill', {'lama-inpaint': None, 'klein-4b': None, 'klein-4b-base': None})
+FAIL  B: lama-inpaint still says it doesn't
+## C. The same two plugins at an 18 GB budget
+      image.fill: lama-inpaint prompt=absent
+      image.extend: lama-inpaint prompt=absent
+PASS  C: both plugins are installed, and no Klein lane fits the budget
+PASS  C: fill and extend offer lama-inpaint alone
+Traceback (most recent call last):
+  File "<string>", line 6, in <module>
+    for op, m in S.items(): assert m.get('lama-inpaint') is False and True not in m.values(), (op, m)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('image.fill', {'lama-inpaint': None})
+FAIL  C: and no offer says it uses a prompt: lama-inpaint says it doesn't
+
+4 passed, 5 failed
