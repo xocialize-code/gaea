@@ -1,0 +1,26 @@
+# What ran, in a result (AB-T-0729, AB-A-0357, AB-A-0358) 2026-11-30T03:14:05Z: Gaea 1.13.0, plugins from GitHub
+host: Mac17,14 Apple M5 Max, 128 GB, macOS 27.3
+## A. The default budget
+Installed FLUX.2 Klein 0.5.0 (com.xocialize.gaea.flux2-klein), enabled.
+Installed Forge processing pack 0.2.2 (com.xocialize.gaea.forge), enabled.
+      the manifests' port licences: klein-4b MIT | lama-inpaint MIT
+12 offers
+PASS  A: every offer of fill, extend, edit and generate carries its plugin's port_license
+      a-fill: succeeded | model klein-4b quant=bf16 port=MIT | substituted_for None | helpers [] | seed 3 | warnings [] 
+PASS  A: a Fill with a prompt says klein-4b ran at bf16, with the port's licence
+      a-fill-noprompt: succeeded | model lama-inpaint quant=fp16 port=MIT | substituted_for None | helpers [] | seed None | warnings [] 
+PASS  A: a Fill with no prompt says lama-inpaint ran at fp16, with its port's licence
+      a-extend-right: succeeded | model lama-inpaint quant=fp16 port=MIT | substituted_for {'id': 'klein-4b', 'title': 'FLUX.2 Klein 4B'} | helpers [] | seed None | warnings ['model_fallback'] 
+a fallback: lama-inpaint produced it, substituted for {'id': 'klein-4b', 'title': 'FLUX.2 Klein 4B'}
+PASS  A: an Extend to the right with a prompt says who painted it, and who bridged the seam or took over
+      a-extend-all: succeeded | model klein-4b quant=bf16 port=MIT | substituted_for None | helpers ['lama-inpaint quant=fp16 port=MIT role=seam'] | seed 3 | warnings [] 
+painted by klein-4b; lama-inpaint is the seam helper: {'id': 'lama-inpaint', 'license': {'commercial_use': True, 'spdx': 'Apache-2.0', 'terms_url': 'https://huggingface.co/mlx-community/LaMa-fp32'}, 'port_license': 'MIT', 'quant': 'fp16', 'revision': '0.2.2', 'role': 'seam', 'title': 'LaMa inpaint'}
+PASS  A: an Extend on four sides with a prompt says the same
+PASS  A: no check above read an x-gaea key, and the worker's lane is still there for x-gaea.lane
+## B. A 24 GB budget
+Installed FLUX.2 Klein 0.5.0 (com.xocialize.gaea.flux2-klein), enabled.
+Installed Forge processing pack 0.2.2 (com.xocialize.gaea.forge), enabled.
+      b-fill: succeeded | model klein-4b quant=int8 port=MIT | substituted_for None | helpers [] | seed 3 | warnings ['lane_fallback'] 
+PASS  B: the same Fill says klein-4b ran at int8, the lane that fits
+
+7 passed, 0 failed

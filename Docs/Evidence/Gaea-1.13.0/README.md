@@ -18,6 +18,8 @@ jobs' JSON and pictures are on `/Volumes/DEV_VOL1/Evidence/gaea-1.13.0/`.
 | MES conformance 0.17.0 with the six G1 plugins (`tools/conformance-with.sh`) | the same | **47 passed, 0 failed, 75 skipped**; Base 0.1 and Image 0.1 conform | [local/conformance.md](local/conformance.md) |
 | The same suite with the demo plugin and Kokoro added | the same | **83 passed, 0 failed, 39 skipped**; Base, Image, Audio and Mesh 0.1 conform | [local/conformance-audio-mesh.md](local/conformance-audio-mesh.md) |
 | Unit tests | this checkout | 135 passed in 24 suites | |
+| The prompt key again | **1.13.0 as released**, from GitHub | **9 passed, 0 failed** | [released/prompt-key.log](released/prompt-key.log) |
+| What ran again | **1.13.0 as released** | **7 passed, 0 failed** | [released/what-ran.log](released/what-ran.log) |
 
 ## What the runs showed
 
