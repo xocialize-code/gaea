@@ -519,9 +519,10 @@ public actor Scheduler: WorkerControl {
         slots[job.pluginID]?.runTransientBytes = nil
         busy.remove(job.pluginID)
         slots[job.pluginID]?.lastUsed = Date()
+        // As before downloads existed, in the same order; each now waits while a download is open on the worker.
         if !occupied(job.pluginID), restartWhenIdle.remove(job.pluginID) != nil { await retire(plugin: job.pluginID) }
         await gpu.release()
-        await manager.pluginBecameIdle(job.pluginID)
+        if !occupied(job.pluginID) { await manager.pluginBecameIdle(job.pluginID) }
         return try outcome.get()
     }
 
@@ -735,19 +736,31 @@ public actor Scheduler: WorkerControl {
                 + "gaea plugins warm \(plugin.id) \(model.id)")
         }
         fetching[pluginID, default: 0] += 1
-        defer {
-            if let left = fetching[pluginID], left > 1 { fetching[pluginID] = left - 1 } else { fetching[pluginID] = nil }
-            slots[pluginID]?.lastUsed = Date()
-        }
-        if let slot = slots[pluginID], !busy.contains(pluginID), fetching[pluginID] == 1,
-           slot.plugin.version != plugin.version || !slot.worker.isRunning { await retire(plugin: pluginID) }
-        let worker = try await ensureWorker(plugin)
         let started = ContinuousClock.now
-        log("scheduler: fetching \(model.id) \(lane.id) on \(pluginID)")
-        let bytes = try await worker.materialize(model: model.id, lane: lane.id, progress: progress)
+        let outcome: Result<Int64, any Error>
+        do {
+            if let slot = slots[pluginID], !busy.contains(pluginID), fetching[pluginID] == 1,
+               slot.plugin.version != plugin.version || !slot.worker.isRunning { await retire(plugin: pluginID) }
+            let worker = try await ensureWorker(plugin)
+            log("scheduler: fetching \(model.id) \(lane.id) on \(pluginID)")
+            outcome = .success(try await worker.materialize(model: model.id, lane: lane.id, progress: progress))
+        } catch {
+            outcome = .failure(error)
+        }
+        if let left = fetching[pluginID], left > 1 { fetching[pluginID] = left - 1 } else { fetching[pluginID] = nil }
+        slots[pluginID]?.lastUsed = Date()
+        await becameIdle(pluginID)
         let d = ContinuousClock.now - started
         return Fetched(model: model.id, lane: lane.id, seconds: Double(d.components.seconds) + Double(d.components.attoseconds) / 1e18,
-                       downloadedBytes: bytes)
+                       downloadedBytes: try outcome.get())
+    }
+
+    /// What waits for a worker to have nothing open, once a job or a download ends and neither is left: a restart onto a
+    /// new models root, and a plugin's switch to the version it was updated to.
+    func becameIdle(_ id: String) async {
+        guard !occupied(id) else { return }
+        if restartWhenIdle.remove(id) != nil { await retire(plugin: id) }
+        await manager.pluginBecameIdle(id)
     }
 
     /// Picks the lane (G-23) against what stopping every idle worker would free, then admits it under the memory policy.
@@ -940,8 +953,9 @@ public actor Scheduler: WorkerControl {
             log("scheduler: \(id)'s worker exited (\(reason == .uncaughtSignal ? "signal" : "status") \(status))")
             onWorkersChanged?()
         }
-        // A death during a job is `run`'s to record, since it knows what became of the job.
-        if !busy.contains(id), fetching[id] == nil { await crashed(worker.exitInfo, plugin: id, version: worker.version, outcome: .idle) }
+        // A death during a job is `run`'s to record, since it knows what became of the job. One during a download is
+        // recorded here, as an idle worker's: the download fails with the worker's exit.
+        if !busy.contains(id) { await crashed(worker.exitInfo, plugin: id, version: worker.version, outcome: .idle) }
     }
 
     // MARK: - Crashes (SRV-8, G-26)
