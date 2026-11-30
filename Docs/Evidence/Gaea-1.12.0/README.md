@@ -17,6 +17,8 @@ GitHub (FLUX.2 Klein 0.5.0, Forge 0.2.2). The pictures and the jobs' JSON are on
 | The self-update, headless and as the app, and back (`tools/acceptance-update.sh`) | 1.11.0 → 1.12.0-rc.1, both from GitHub | **28 passed, 0 failed** | [rc1/update-from-1.11.0.log](rc1/update-from-1.11.0.log) |
 | The clean-VM starter run again | 1.12.0-rc.1 from GitHub, CI-built and notarized | **26 passed, 0 failed** | [rc1/starter-vm.log](rc1/starter-vm.log) |
 | A clean install (`tools/acceptance-clean-install.sh`) | 1.12.0-rc.1 from GitHub | **13 passed, 0 failed** | [rc1/clean-install.log](rc1/clean-install.log) |
+| On this Mac again (`tools/acceptance-starter.sh`) | **1.12.0 as released**, from GitHub | **21 passed, 0 failed** | [released/starter.log](released/starter.log) |
+| The installed server | `/Applications/Gaea.app`, 1.11.0 → 1.12.0 by `gaea update` | serves, its ten plugins kept, 1.11.0 kept for rollback, and it is the app that answers `gaea://` | |
 
 1.12.0 is 1.12.0-rc.1 with its version bumped. The candidate was cut so the self-update from 1.11.0 ran before any
 installed server could take the release: both launch paths now begin by asking the operator socket whether a Gaea is
@@ -55,14 +57,21 @@ already serving, and a relaunch after an update runs those lines first.
 - **A second team's release of a set plugin**, end to end. `TrustTests.aPinnedAddTakesOnlyItsTeam` shows the refusal
   on the demo's stand-in release.
 - **A volume without the room**, end to end. `StarterTests` shows the refusal on the preview.
+- **1.12.0 itself in a VM.** The window, the link and the clean install ran on the candidate, which differs from the
+  release by its version string only.
 - **A download cut short.** Gaea reads a model's weights as there when a folder for each source exists, so a half
   download looks done. The window lets such a model be ticked again, which checks and finishes it; that path was not
   staged.
+
+- **An empty folder reads as weights that are there.** On the installed server LaMa's folder under the models root is
+  empty, and `gaea starter` says "weights there". It is the same limit as the one above, in `GaeaHost.missingWeights`,
+  which `gaea models` uses too. Not changed in this release.
 
 ## Found on the way
 
 - **This checkout's build took the `gaea` scheme on this Mac** as soon as it was built with it: LaunchServices had
   `dist/Gaea.app` registered. It was unregistered (`lsregister -u`), and no app answered `gaea://` here before the
-  release. This is why the link is tested in a VM.
+  release. This is why the link is tested in a VM. Each run that unpacked a 1.12.0 app here was unregistered
+  afterwards, and `/Applications/Gaea.app` is now the one app that answers the scheme.
 - **Before 1.12.0 a second Gaea opened the running server's database before it failed.** Both the app and
   `--headless` now ask the operator socket first.
