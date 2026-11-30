@@ -332,6 +332,7 @@ struct AlreadyRunningView: View {
             Text("It was started without a window, so it is run from the command line. This copy of Gaea changes nothing, and "
                  + "quits when you close this.")
                 .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
             Text("To see what it is doing:")
             command("\(cli) status")
             Text("To see the starter set, and to add it:")

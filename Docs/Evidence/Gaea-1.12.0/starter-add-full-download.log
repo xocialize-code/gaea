@@ -1,0 +1,20 @@
+2026-11-30T00:43:21Z
+Downloading FLUX.2 Klein 4B, about 16.1 GB…
+klein-4b bf16: downloaded 16.1 GB in 249 s.
+Downloading FLUX.2 Klein 4B 1-step (RDM), about 16.1 GB…
+klein-4b-rdm bf16: downloaded 16.0 GB in 247 s.
+.build/debug/gaea starter add  0.00s user 0.00s system 0% cpu 8:16.48 total
+exit 0
+2026-11-30T00:51:38Z
+ 15G	/Volumes/DEV_VOL1/Evidence/gaea-starter/root-a/models--mlx-community--FLUX.2-klein-4B-1step-RDM-bf16
+ 15G	/Volumes/DEV_VOL1/Evidence/gaea-starter/root-a/models--mlx-community--FLUX.2-klein-4B-bf16
+113M	/Volumes/DEV_VOL1/Evidence/gaea-starter/root-a/models--mlx-community--FlowUpscaler-bf16
+195M	/Volumes/DEV_VOL1/Evidence/gaea-starter/root-a/models--mlx-community--LaMa-fp32
+ 14M	/Volumes/DEV_VOL1/Evidence/gaea-starter/root-a/models--mlx-community--MI-GAN-512-places2-fp16
+  https://github.com/xocialize-code/gaea-plugin-forge
+  - lama-inpaint  Remove, and Fill and Expand with no prompt: weights there; lane fp16, 4.5 GB
+
+Nothing to add: the set is installed and its weights are there.
+budget 103.08 GB, charged 0.08 GB, free 103.00 GB; host 0.04 GB; 0 queued
+  com.xocialize.gaea.flux2-klein 0.5.0 pid 79812: declared 0.00 GB, phys_footprint 0.04 GB (peak 0.09 GB), worker says ?, charged 0.04 GB lanes [:]
+  com.xocialize.gaea.forge 0.2.2 pid 79795: declared 0.00 GB, phys_footprint 0.04 GB (peak 0.04 GB), worker says ?, charged 0.04 GB lanes [:]

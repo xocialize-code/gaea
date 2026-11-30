@@ -1,0 +1,15 @@
+Weights go under /Volumes/DEV_VOL1/Evidence/gaea-starter/root-a (1155.8 GB free).
+Memory budget: 18.0 GB.
+
+FLUX.2 Klein  not offered here: it needs a budget of 20.5 GB
+  Fill, Expand and Edit with a prompt, and Generate.
+  https://github.com/xocialize-code/gaea-plugin-flux2-klein
+  - klein-4b  Fill, Expand and Edit with a prompt: weights there; no lane fits (the smallest needs 20.5 GB)
+  - klein-4b-rdm  Generate at the draft tier, in one step: weights there; no lane fits (the smallest needs 20.5 GB)
+
+Forge processing pack  to add: 0.2.2, 88 MB
+  Remove, and Fill and Expand with no prompt. Its other models download when first used.
+  https://github.com/xocialize-code/gaea-plugin-forge
+  - lama-inpaint  Remove, and Fill and Expand with no prompt: weights there; lane fp16, 4.5 GB
+
+gaea starter add  installs what is to add and downloads 88 MB.

@@ -173,7 +173,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                               backing: .buffered, defer: false)
         window.title = "Gaea"
         window.isReleasedWhenClosed = false
-        window.contentView = NSHostingView(rootView: AlreadyRunningView(cli: cli))
+        let content = NSHostingView(rootView: AlreadyRunningView(cli: cli))
+        window.contentView = content
+        window.setContentSize(content.fittingSize)
         window.center()
         alreadyRunning = window
         NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: window, queue: .main) { _ in

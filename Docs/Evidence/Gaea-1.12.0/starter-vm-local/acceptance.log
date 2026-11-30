@@ -1,0 +1,170 @@
+# The starter set in a clean Mac (AB-T-0731, G-33) 2026-11-30T00:59:25Z: dist/Gaea.app, this checkout's build in gaea-starter-20261129-165923, a clone of appprobe-golden
+guest: 26.6.2 VirtualMac2,1 17179869184 at 192.168.64.60
+PASS  the guest has never seen Gaea
+/Applications/Gaea.app
+PASS  this checkout's build goes into /Applications
+Gaea in the guest: {"gpp":[1],"manifest":[1],"version":"1.12.0"}
+Gaea 1.12.0
+MES:       http://127.0.0.1:17630/mes/v0 (open, this Mac only)
+Operations: 
+PASS  the app opens and serves
+PASS  a Gaea with no plugins opens on Get Started
+Weights go under /Users/admin/Library/Application Support/MLXEngine/Models (19.5 GB free).
+Memory budget: 12.9 GB.
+
+FLUX.2 Klein  not offered here: it needs a budget of 20.5 GB
+  Fill, Expand and Edit with a prompt, and Generate.
+  https://github.com/xocialize-code/gaea-plugin-flux2-klein
+  - klein-4b  Fill, Expand and Edit with a prompt: weights about 16.1 GB; no lane fits (the smallest needs 20.5 GB)
+  - klein-4b-rdm  Generate at the draft tier, in one step: weights about 16.1 GB; no lane fits (the smallest needs 20.5 GB)
+
+Forge processing pack  to add: 0.2.2, 88 MB
+  Remove, and Fill and Expand with no prompt. Its other models download when first used.
+  https://github.com/xocialize-code/gaea-plugin-forge
+  - lama-inpaint  Remove, and Fill and Expand with no prompt: weights about 210 MB; lane fp16, 4.5 GB
+
+gaea starter add  installs what is to add and downloads 298 MB (weights: lama-inpaint; --no-weights leaves them for a first job).
+PASS  gaea starter: on this guest's budget Klein isn't offered, and the Forge pack is to add
+found after 150 ms: statictext "Not offered on this Mac. It needs a memory budget of 20.5 GB, and this server’s is 12.9 GB. Without it, Fill and Expand …" [W:Get Started/0/0/3/2@e37e]
+statictext "Get started with Gaea" (660,183 173×21) [W:Get Started/0/0/0/0@c869]
+statictext "Gaea runs models as plugins, and a new server has none. This adds the two an image editor needs first. You can add other…" (660,210 600×32) [W:Get Started/0/0/0/1@b580]
+statictext "Models folder" (660,322 83×16) [W:Get Started/0/0/2/0@59fa]
+statictext "/Users/admin/Library/Application Support/MLXEngine/Models" (890,322 370×16) [W:Get Started/0/0/2/1@7729]
+statictext "Free there" (660,359 62×16) [W:Get Started/0/0/2/2@d628]
+statictext "19.5 GB" (1213,359 47×16) [W:Get Started/0/0/2/3@5aa1]
+statictext "Memory budget" (660,396 97×16) [W:Get Started/0/0/2/4@530f]
+statictext "12.9 GB" (1213,396 47×16) [W:Get Started/0/0/2/5@2d5c]
+statictext "Weights download here, and every plugin shares them." (790,437 310×15) [W:Get Started/0/0/2/7@285d]
+statictext "FLUX.2 Klein" (660,487 83×16) [W:Get Started/0/0/3/0@da7d]
+statictext "Fill, Expand and Edit with a prompt, and Generate." (660,506 303×16) [W:Get Started/0/0/3/1@59f6]
+statictext "Not offered on this Mac. It needs a memory budget of 20.5 GB, and this server’s is 12.9 GB. Without it, Fill and Expand …" (660,543 600×30) [W:Get Started/0/0/3/2@e37e]
+statictext "Forge processing pack" (660,603 147×16) [W:Get Started/0/0/4/0@4b35]
+statictext "Version 0.2.2 · 88 MB" (1139,604 121×15) [W:Get Started/0/0/4/1@1636]
+statictext "Remove, and Fill and Expand with no prompt. Its other models download when first used." (660,622 536×16) [W:Get Started/0/0/4/2@9ad0]
+statictext "LaMa inpaint" (660,659 78×16) [W:Get Started/0/0/4/3@ac0b]
+statictext "Remove, and Fill and Expand with no prompt. Downloads about 210 MB · uses 4.5 GB of memory (fp16)." (660,677 547×30) [W:Get Started/0/0/4/4@7b56]
+statictext "Downloads about 298 MB." (646,800 161×16) [W:Get Started/0/1@cb8f]
+statictext "Each plugin is checked as any plugin is, and taken only from Gaea’s own team." (646,818 442×15) [W:Get Started/0/2@cf8c]
+statictext "Get Started" (712,125 79×16) [W:Get Started/4@d4aa]
+PASS  the window says the same, read through accessibility
+PASS  macOS opens gaea://starter
+PASS    with Gaea, which takes it as the starter link
+PASS    and brings Get Started forward
+PASS  a link with a query, and any other gaea:// link, opens the console
+2 = 2?
+PASS    not Get Started
+No plugins. Add one: gaea plugins add https://github.com/owner/repo
+PASS    and none of them installed anything
+{
+  "data" : {
+    "action" : "press",
+    "delivery" : "delivered",
+    "element" : {
+      "frame" : {
+        "h" : 24,
+        "w" : 49,
+        "x" : 1225,
+        "y" : 805
+      },
+      "id" : "starter-add",
+      "name" : "Add",
+      "ref" : "W:Get Started/0/4@e500",
+      "role" : "button"
+    },
+    "note" : "Read the result before trusting it: snapshot, get, or the Edit menu's Undo item."
+  },
+  "ok" : true
+}
+PASS  Add is pressed in the window
+on  com.xocialize.gaea.forge 0.2.2  Forge processing pack  https://github.com/xocialize-code/gaea-plugin-forge
+PASS    the Forge pack is installed, and Klein is not
+  - lama-inpaint  Remove, and Fill and Expand with no prompt: weights there; lane fp16, 4.5 GB
+PASS    LaMa's weights are downloaded
+found after 44 ms: statictext "Installed (0.2.2)" [W:Get Started/0/0/6/1@cd8d]
+statictext "Get started with Gaea" (660,183 173×21) [W:Get Started/0/0/0/0@c869]
+statictext "Gaea runs models as plugins, and a new server has none. This adds the two an image editor needs first. You can add other…" (660,210 600×32) [W:Get Started/0/0/0/1@b580]
+statictext "Install Forge processing pack 0.2.2" (660,322 211×16) [W:Get Started/0/0/2/0@1319]
+statictext "Done" (1204,322 56×16) [W:Get Started/0/0/2/1@ea44]
+statictext "Download LaMa inpaint" (660,359 141×16) [W:Get Started/0/0/2/2@b864]
+statictext "Done" (1204,359 56×16) [W:Get Started/0/0/2/3@ea44]
+statictext "Models folder" (660,451 83×16) [W:Get Started/0/0/4/0@59fa]
+statictext "/Users/admin/Library/Application Support/MLXEngine/Models" (890,451 370×16) [W:Get Started/0/0/4/1@7729]
+statictext "Free there" (660,488 62×16) [W:Get Started/0/0/4/2@d628]
+statictext "18.9 GB" (1213,488 47×16) [W:Get Started/0/0/4/3@e2bb]
+statictext "Memory budget" (660,525 97×16) [W:Get Started/0/0/4/4@530f]
+statictext "12.9 GB" (1213,525 47×16) [W:Get Started/0/0/4/5@2d5c]
+statictext "Weights download here, and every plugin shares them." (790,566 310×15) [W:Get Started/0/0/4/7@285d]
+statictext "FLUX.2 Klein" (660,616 83×16) [W:Get Started/0/0/5/0@da7d]
+statictext "Fill, Expand and Edit with a prompt, and Generate." (660,635 303×16) [W:Get Started/0/0/5/1@59f6]
+statictext "Not offered on this Mac. It needs a memory budget of 20.5 GB, and this server’s is 12.9 GB. Without it, Fill and Expand …" (660,672 600×30) [W:Get Started/0/0/5/2@e37e]
+statictext "Forge processing pack" (660,732 147×16) [W:Get Started/0/0/6/0@4b35]
+statictext "Installed (0.2.2)" (1171,733 89×15) [W:Get Started/0/0/6/1@cd8d]
+statictext "Remove, and Fill and Expand with no prompt. Its other models download when first used." (660,751 536×16) [W:Get Started/0/0/6/2@9ad0]
+statictext "LaMa inpaint" (660,788 78×16) [W:Get Started/0/0/6/3@ac0b]
+statictext "Remove, and Fill and Expand with no prompt. Weights already here; tick to check them · uses 4.5 GB of memory (fp16)." (660,806 550×30) [W:Get Started/0/0/6/4@ded7]
+statictext "The starter set is installed, and its weights are here." (646,813 313×16) [W:Get Started/0/1@6572]
+statictext "Get Started" (712,125 79×16) [W:Get Started/4@d4aa]
+PASS    the window says so
+PASS    a Fill with a prompt runs on LaMa on the guest's GPU, and warns prompt_ignored
+PASS  Gaea has quit
+Gaea 1.12.0
+MES:       http://127.0.0.1:17630/mes/v0 (open, this Mac only)
+PASS  the link starts Gaea
+PASS    on Get Started, though it has a plugin now
+found after 54 ms: statictext "Forge processing pack" [W:Get Started/0/0/4/0@4b35]
+{
+  "data" : [
+    {
+      "focused" : true,
+      "frame" : {
+        "h" : 732,
+        "w" : 660,
+        "x" : 630,
+        "y" : 117
+      },
+      "index" : 0,
+      "key" : "Get Started",
+      "main" : true,
+      "subrole" : "AXStandardWindow",
+      "title" : "Get Started"
+    },
+    {
+      "focused" : false,
+      "frame" : {
+        "h" : 860,
+        "w" : 1320,
+        "x" : 300,
+        "y" : 85
+      },
+      "index" : 1,
+      "key" : "Gaea",
+      "main" : false,
+      "subrole" : "AXStandardWindow",
+      "title" : "Gaea"
+    }
+  ],
+  "ok" : true
+}
+PASS    the window is there
+PASS  headless Gaea serves, with the plugin
+1112 Gaea
+1133 Gaea
+PASS  the link starts a second copy of Gaea
+found after 39 ms: statictext "Gaea is already running on this Mac" [W:Gaea/0/0@b8a6]
+statictext "Gaea is already running on this Mac" (680,264 254×19) [W:Gaea/0/0@b8a6]
+statictext "It was started without a window, so it is run from the command line. This copy of Gaea changes nothing, and quits when y…" (680,295 556×16) [W:Gaea/0/1@d7ba]
+statictext "To see what it is doing:" (680,323 139×16) [W:Gaea/0/2@b2e9]
+statictext "'/Applications/Gaea.app/Contents/Helpers/gaea' status" (688,363 426×16) [W:Gaea/0/3@f26d]
+statictext "To see the starter set, and to add it:" (680,403 216×16) [W:Gaea/0/5@a8aa]
+statictext "'/Applications/Gaea.app/Contents/Helpers/gaea' starter" (688,443 434×16) [W:Gaea/0/6@20b6]
+statictext "'/Applications/Gaea.app/Contents/Helpers/gaea' starter add" (688,495 467×16) [W:Gaea/0/8@a1af]
+statictext "Gaea" (742,220 37×16) [W:Gaea/4@2a9d]
+PASS    which shows the commands to run, and no Get Started
+3 = 3?
+PASS    and started no server in the running one's folder
+PASS    the headless server still answers, with its plugin
+after-add.png
+already-running.png
+get-started.png
+
+26 passed, 0 failed

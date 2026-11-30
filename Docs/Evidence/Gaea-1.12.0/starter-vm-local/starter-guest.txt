@@ -1,0 +1,15 @@
+Weights go under /Users/admin/Library/Application Support/MLXEngine/Models (19.5 GB free).
+Memory budget: 12.9 GB.
+
+FLUX.2 Klein  not offered here: it needs a budget of 20.5 GB
+  Fill, Expand and Edit with a prompt, and Generate.
+  https://github.com/xocialize-code/gaea-plugin-flux2-klein
+  - klein-4b  Fill, Expand and Edit with a prompt: weights about 16.1 GB; no lane fits (the smallest needs 20.5 GB)
+  - klein-4b-rdm  Generate at the draft tier, in one step: weights about 16.1 GB; no lane fits (the smallest needs 20.5 GB)
+
+Forge processing pack  to add: 0.2.2, 88 MB
+  Remove, and Fill and Expand with no prompt. Its other models download when first used.
+  https://github.com/xocialize-code/gaea-plugin-forge
+  - lama-inpaint  Remove, and Fill and Expand with no prompt: weights about 210 MB; lane fp16, 4.5 GB
+
+gaea starter add  installs what is to add and downloads 298 MB (weights: lama-inpaint; --no-weights leaves them for a first job).
