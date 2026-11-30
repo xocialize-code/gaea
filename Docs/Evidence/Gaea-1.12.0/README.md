@@ -59,6 +59,11 @@ already serving, and a relaunch after an update runs those lines first.
 - **A volume without the room**, end to end. `StarterTests` shows the refusal on the preview.
 - **1.12.0 itself in a VM.** The window, the link and the clean install ran on the candidate, which differs from the
   release by its version string only.
+- **How a download ends when something waits on its worker.** Three paths in `Scheduler.fetch` have no test: a
+  restart pending onto a new models root, a plugin update pending, and the worker dying mid-download (recorded as an
+  idle worker's crash, with the download failing).
+- **A second copy while the first is the app.** macOS hands the link to the running app, so this needs two copies of
+  Gaea on one Mac. The second copy's window says the first "was started without a window", which would be wrong then.
 - **A download cut short.** Gaea reads a model's weights as there when a folder for each source exists, so a half
   download looks done. The window lets such a model be ticked again, which checks and finishes it; that path was not
   staged.
