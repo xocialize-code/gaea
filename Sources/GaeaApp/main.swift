@@ -65,6 +65,11 @@ struct Launch {
 let launch = Launch(Array(CommandLine.arguments.dropFirst()))
 
 if launch.headless {
+    // Another Gaea serves from this folder: say so before opening anything of its (the app does the same, G-33).
+    if OperatorServer.isAnswering(GaeaPaths().socket) {
+        FileHandle.standardError.write(Data("Gaea: Another Gaea is answering on \(GaeaPaths().socket.path).\n".utf8))
+        exit(1)
+    }
     let host: GaeaHost
     do { host = try GaeaHost(options: launch.options) } catch {
         FileHandle.standardError.write(Data("Gaea: \(error)\n".utf8))
