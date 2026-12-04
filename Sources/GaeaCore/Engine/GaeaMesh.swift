@@ -576,11 +576,12 @@ enum MeshRender {
                         case .toon(let shade, let shadeTextured):
                             // MToon: the shade colour (its texture times its factor) in shadow, the base colour where
                             // lit, a soft step between, as a VRM viewer draws it.
+                            // VRMC_materials_mtoon 1.0: shadeColorTerm = shadeColorFactor × shadeMultiplyTexture, the
+                            // texture white when absent. The factor's default is [1, 1, 1] in the schema ([0, 0, 0] in its
+                            // README's table); the schema's is used.
                             var shadeColor = shade
                             if shadeTextured, part.uvs != nil, let t = part.shadeTexture {
                                 let s = t.sampleLinear(uv.x, uv.y); shadeColor *= SIMD3(s.x, s.y, s.z)
-                            } else {
-                                shadeColor *= albedo
                             }
                             let step = min(1, max(0, (max(key, fill * 0.6) - 0.05) / 0.35))
                             lit = shadeColor + (albedo - shadeColor) * (step * step * (3 - 2 * step))

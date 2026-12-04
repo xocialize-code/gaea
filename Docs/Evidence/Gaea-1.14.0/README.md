@@ -6,7 +6,7 @@ Four other sessions were using the GPU, so no time here is a measurement.
 
 | Run | Build | Result | Evidence |
 |---|---|---|---|
-| Unit tests (`GAEA_TEST_SKIP_TRAP=1 swift test`) | this checkout | 141 passed in 26 suites | |
+| Unit tests (`GAEA_TEST_SKIP_TRAP=1 swift test`) | this checkout | 140 passed in 25 suites | |
 | MES conformance 0.17.0 with the G1 plugins, the demo and Kokoro (`tools/conformance-with.sh`) | this checkout's signed Release build | **83 passed, 0 failed, 39 skipped**; Base, Image, Audio and Mesh 0.1 conform | [local/conformance.md](local/conformance.md) |
 | A Klein job on the fleet's GPU lock | the same | `bridge gpu status` lists it as tenant `gaea`, keyed to the worker, with the job, model and plugin; the claim is gone after the job | [local/gpu-status-during.txt](local/gpu-status-during.txt), [local/claim.json](local/claim.json) |
 | A Klein job whose worker was killed (SIGKILL) two seconds into its run | the same | `succeeded`, warning `worker_restarted`; `gaea crashes` has the crash as `requeued` | [local/job-restarted.txt](local/job-restarted.txt) |
@@ -18,6 +18,10 @@ Four other sessions were using the GPU, so no time here is a measurement.
   - the preview's mean opaque colour is now 155, 126, 88, the atlas's hue at 88 % of its brightness;
   - the test fails on 1.13.0's renderer, which made it dark olive.
   - Not run: a HairDeck job through Gaea, and pictures other than this one (vrmx-studio's light-blue hair).
+  - A material that isn't MToon is lit as before, only brighter: TRELLIS.2's fox (`fox.glb` from its 0.2.0 acceptance)
+    keeps its colours, drawn by both renderers side by side.
+  - An MToon material without a shade texture now takes its shade colour from `shadeColorFactor` alone, as
+    VRMC_materials_mtoon 1.0 defines it. No fixture has one.
 - **`worker_restarted` (AB-A-0376).** A unit test on `GaeaEngine.attach`, and the killed-worker job above.
 - **The GPU lock (AB-T-0700).** `GpuAnnounceTests`: the claim's fields, nothing written and nothing created without
   `announce/`, a demo job's claim present while it runs and gone after, and a killed worker's claim gone with the
@@ -25,6 +29,13 @@ Four other sessions were using the GPU, so no time here is a measurement.
 - **Download progress (AB-T-0728).** `TrustTests.aDownloadReportsItsBytes` (bytes reported, file in place, a missing
   asset an HTTP error with nothing left behind), the trust and update tests through the new downloader, and a real
   tokenless `gaea plugins add` of the Forge pack.
+
+## Not shown
+
+- A HairDeck job through Gaea with the new preview, and any picture but the fixture's.
+- A self-update performed by 1.14.0 itself. Gaea's updater downloads through the same new downloader as a plugin
+  install; its unit tests pass through it, and no real update has run on it.
+- A slow download's log lines from a real slow download: every real download here was fast.
 
 ## AB-T-0728: what the stall was
 
