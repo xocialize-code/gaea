@@ -77,6 +77,9 @@ Every model is a plugin's. A plugin is a signed bundle from a GitHub repo, and e
   [CLAUDE.md](CLAUDE.md#where-things-are) are ours. `GAEA_GITHUB_TOKEN=$(gh auth token)` in Gaea's environment reads a
   private repo, and lifts GitHub's limit of 60 API calls an hour without a token, which a server with many plugins
   reaches when it checks them all. Gaea never stores the token.
+  - GitHub's release storage is sometimes slow: an 88 MB bundle has taken two to three minutes by either route.
+    `gaea plugins add` answers when the install is done; meanwhile `gaea logs` says how far the download has got
+    every ten seconds, and the console's Add a Plugin sheet shows it.
 - **Before anyone waits on one:** a model's first job downloads any weights that aren't under the models root, then
   loads them. A large model can take minutes; Z-Image's 19 GB took about nine on a fast connection.
   - `gaea plugins add` names the weights it didn't find there.
@@ -129,6 +132,10 @@ Every model is a plugin's. A plugin is a signed bundle from a GitHub repo, and e
     a request that names it is refused. The default moves to the next lane, and a model with every lane off isn't
     offered. `… on <lane>` switches it back.
   - **The budget:** `gaea budget <GB>` (below).
+- **Meshes:** Gaea checks, stamps and previews what a mesh model makes. The `preview` is Gaea's own drawing of the
+  result: lit in linear light, and a VRM (MToon) material shaded as a VRM viewer would, so its colours are the model's.
+  - **HairDeck needs no matte first:** it removes the picture's background itself, with the same model `image.matte`
+    uses, so a hair made from an `image.matte` cut-out is byte for byte the hair made from the opaque picture.
 - **Adapters (LoRAs):** `gaea adapters` lists those the plugins ship and those you added. `gaea adapters add <hf-url>
   --model <id>` adds one from Hugging Face, pinned to its commit and sha256. One that needs accepting starts off, and
   `gaea adapters enable <id>` accepts its terms.
@@ -195,12 +202,20 @@ signature, not the repo's URL, at install and again at every launch.
 - **Plugin versions:** an update that would drop a protocol version an installed plugin uses is refused, naming the
   plugin.
 
+### The fleet's GPU lock
+
+On a development Mac with the fleet's GPU lock (`/Users/Shared/fleet-gpu/announce` exists), Gaea writes one announce
+claim for each worker job while it loads and runs, named after Gaea's pid and the worker's, and removes it when the job
+ends. `bridge gpu status` then lists the job. Gaea never creates the folder, never reads or waits on the exclusive
+lock, and a failure to write is ignored. `FLEET_GPU_DIR` moves the folder, for tests.
+
 ### Crashes
 
 A worker that exits when Gaea didn't ask it to has crashed. Gaea records each crash.
 
-- **The job:** a job whose worker crashed is run once more on a new worker. If that one crashes too, the job fails and
-  its error names both crashes. A streamed job isn't run again.
+- **The job:** a job whose worker crashed is run once more on a new worker, and if that run succeeds the job carries a
+  `worker_restarted` warning. If the second worker crashes too, the job fails and its error names both crashes. A
+  streamed job isn't run again.
 - **The record:** `gaea crashes [<plugin>]` lists them, newest first, and `gaea crashes show <id>` gives one in full:
   - the plugin, version, model, lane and job;
   - the signal or exit code;
