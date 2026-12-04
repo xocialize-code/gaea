@@ -1,0 +1,8 @@
+exclusive: free
+tenants (5):
+  gaea:birefnet-bump (pid 48414) for 25m34s
+  gaea:ming-image-take (pid 50082) for 20m30s
+  gaea:prompt-enhance-repin (pid 61400) for 7m44s
+  gaea:ming-tts-plugin (pid 63678) for 5m02s
+  gaea (pid 64743) for 0s — job=job_51rhrerbj7f7e7m7kpse-1 model=klein-4b-base plugin=com.xocialize.gaea.flux2-klein
+gpu_quiet: no  (yes = no announced tenant; sandboxed apps do not announce)
