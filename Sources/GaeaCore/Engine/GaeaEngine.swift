@@ -485,6 +485,10 @@ public struct GaeaEngine: MediaEngine {
 
     /// The worker's side of the result: its `effective`, outputs and timing under `model_params["x-gaea.worker"]`, its
     /// warnings, a `lane_fallback` warning when a smaller lane ran (G-23), and the plugin version as the revision.
+    /// The warning on a job whose worker died and that ran again (AB-A-0376). Not in a profile's registry; Base §10.1
+    /// allows a code no registry defines, and clients show its message.
+    static let workerRestartedCode = "worker_restarted"
+
     static func attach(_ ran: WorkerJobResult, plugin: InstalledPlugin, model: String, operation: String, to output: inout RunOutput) {
         var worker: [String: MESValue] = [
             "plugin": .string(plugin.id), "version": .string(plugin.version), "lane": .string(ran.lane),
@@ -506,6 +510,12 @@ public struct GaeaEngine: MediaEngine {
         }
         if let message = ran.fallbackMessage {
             output.warnings.append(Warning(code: "lane_fallback", message: message, param: Self.laneExtension))
+        }
+        // The worker died during this job and Gaea ran it again on a new one (SRV-8). The job succeeded, but a client
+        // should know (AB-A-0376): `gaea crashes` has the crash.
+        if ran.requeued {
+            output.warnings.append(Warning(code: Self.workerRestartedCode,
+                                           message: "\(plugin.title)'s worker stopped during this job, and Gaea ran it again on a new one."))
         }
         output.revisions[model] = plugin.version
         // What ran (MES Base §10.1, RFC 0012; AB-A-0357): the stored precision of the lane's weights, which is the lane's

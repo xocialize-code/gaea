@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import Synchronization
 import GaeaProtocol
 import MLXToolKit
 
@@ -303,7 +304,26 @@ public actor PluginManager {
         guard let zipAsset = release.zip, let checksumAsset = release.checksum else { throw ManagerError.manifest("assets missing") }
         let zip = staging.appending(path: zipAsset.name)
         progress(0.1)
-        try await source.download(zipAsset, to: zip)
+        // The bytes move the bar from 0.1 to 0.6, and the log says how far a slow download has got (AB-T-0728).
+        let started = Date()
+        let lastLog = Mutex<Date>(started)
+        let name = zipAsset.name, log = self.log
+        try await source.download(zipAsset, to: zip) { done, total in
+            guard total > 0 else { return }
+            progress(0.1 + 0.5 * min(1, Double(done) / Double(total)))
+            let now = Date()
+            let due = lastLog.withLock { last -> Bool in
+                guard now.timeIntervalSince(last) >= 10 else { return false }
+                last = now
+                return true
+            }
+            if due {
+                let rate = Double(done) / max(1, now.timeIntervalSince(started))
+                log("plugins: downloading \(name): \(done / 1_000_000) of \(total / 1_000_000) MB, \(String(format: "%.1f", rate / 1e6)) MB/s")
+            }
+        }
+        let seconds = Date().timeIntervalSince(started)
+        if seconds >= 10 { log("plugins: downloaded \(name) in \(Int(seconds)) s") }
         progress(0.6)
         let expectedDigest = String(decoding: try await source.data(checksumAsset), as: UTF8.self)
             .split(whereSeparator: \.isWhitespace).first.map { $0.lowercased() } ?? ""

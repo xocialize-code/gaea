@@ -165,6 +165,19 @@ import Testing
         #expect(bonsai.portLicenses["klein-4b-bonsai"] != nil)
     }
 
+    /// A job whose worker died and that ran again on a new one says so (AB-A-0376), once, even across a normalizer's calls.
+    @Test func aRequeuedJobWarnsWorkerRestarted() throws {
+        let klein = try Self.plugin("flux2-klein-0.5.0")
+        var again = Self.ran(lane: "bf16"); again.requeued = true
+        var output = RunOutput(outputs: [], effective: [:])
+        GaeaEngine.attach(again, plugin: klein, model: "klein-4b", operation: "image.edit", to: &output)
+        #expect(output.warnings.map(\.code) == ["worker_restarted"])
+        #expect(output.effective["model_params"]?.objectValue?["x-gaea.worker"]?.objectValue?["requeued"] == true)
+        var clean = RunOutput(outputs: [], effective: [:])
+        GaeaEngine.attach(Self.ran(lane: "bf16"), plugin: klein, model: "klein-4b", operation: "image.edit", to: &clean)
+        #expect(clean.warnings.isEmpty)
+    }
+
     /// The offer a client reads carries the port's licence too, outside the licence object.
     @Test func anOfferCarriesThePortsLicence() throws {
         let forge = try Self.plugin("forge-0.2.2")

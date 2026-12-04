@@ -76,6 +76,29 @@ import MLXToolKit
         #expect(pixels[3] == 0, "on transparent")
     }
 
+    /// The preview shows the hair's own colour, as a VRM viewer would (AB-A-0378): an MToon material lit in linear light
+    /// gives the base colour where lit and the shade colour (here 0.6 of it) in shadow. Before, sRGB values scaled by a
+    /// dim light turned this blonde atlas (mean sRGB 175, 144, 103) dark olive.
+    @Test func theItemPreviewsInItsOwnColour() throws {
+        let glb = try GLB(data: Data(contentsOf: Self.item))
+        let size = 256
+        let image = try MeshRender.preview(glb, size: size)
+        var pixels = [UInt8](repeating: 0, count: size * size * 4)
+        let ctx = CGContext(data: &pixels, width: size, height: size, bitsPerComponent: 8, bytesPerRow: size * 4,
+                            space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        ctx.draw(image, in: CGRect(x: 0, y: 0, width: size, height: size))
+        var sum = SIMD3<Double>.zero, n = 0.0
+        for i in stride(from: 0, to: pixels.count, by: 4) where pixels[i + 3] == 255 {
+            sum += SIMD3(Double(pixels[i]), Double(pixels[i + 1]), Double(pixels[i + 2])); n += 1
+        }
+        let mean = sum / max(n, 1)
+        let atlas = SIMD3<Double>(175, 144, 103)
+        #expect(n > Double(size * size) / 10)
+        // As bright as the atlas give or take its shade, and the same hue (blonde, not olive: red stays above green).
+        #expect((mean / atlas).min() > 0.75 && (mean / atlas).max() < 1.05, "\(mean)")
+        #expect(abs(mean.x / mean.y - atlas.x / atlas.y) < 0.08 && abs(mean.y / mean.z - atlas.y / atlas.z) < 0.12, "\(mean)")
+    }
+
     /// The box is a share of the upright image, so a turned image reaches the worker upright; an upright PNG or JPEG
     /// goes as sent.
     @Test func aTurnedImageReachesTheWorkerUpright() throws {

@@ -391,6 +391,15 @@ enum MeshRender {
             let i = (y * width + x) * 4
             return SIMD4(Float(pixels[i]), Float(pixels[i + 1]), Float(pixels[i + 2]), Float(pixels[i + 3])) / 255
         }
+
+        /// The texel in linear light, alpha as stored.
+        func sampleLinear(_ u: Float, _ v: Float) -> SIMD4<Float> {
+            let fu = u - u.rounded(.down), fv = v - v.rounded(.down)
+            let x = min(width - 1, max(0, Int(fu * Float(width)))), y = min(height - 1, max(0, Int(fv * Float(height))))
+            let i = (y * width + x) * 4
+            return SIMD4(MeshRender.toLinear[Int(pixels[i])], MeshRender.toLinear[Int(pixels[i + 1])],
+                         MeshRender.toLinear[Int(pixels[i + 2])], Float(pixels[i + 3]) / 255)
+        }
     }
 
     static func decode(_ data: Data) -> Texture? {
@@ -402,8 +411,33 @@ enum MeshRender {
                                   space: CGColorSpace(name: CGColorSpace.sRGB)!,
                                   bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
         ctx.draw(image, in: CGRect(x: 0, y: 0, width: w, height: h))
+        // CoreGraphics draws premultiplied; the sampler wants straight colour, or a semi-transparent texel reads dark.
+        var i = 0
+        while i < pixels.count {
+            let a = Int(pixels[i + 3])
+            if a > 0, a < 255 {
+                for c in 0..<3 { pixels[i + c] = UInt8(min(255, (Int(pixels[i + c]) * 255 + a / 2) / a)) }
+            }
+            i += 4
+        }
         return Texture(width: w, height: h, pixels: pixels)
     }
+
+    /// sRGB to linear light, and back: lighting is done in linear light, as a viewer does, so a shadow darkens a colour
+    /// without turning its hue (pale blonde went olive when sRGB values were scaled).
+    static let toLinear: [Float] = (0..<256).map { i in
+        let c = Float(i) / 255
+        return c <= 0.04045 ? c / 12.92 : powf((c + 0.055) / 1.055, 2.4)
+    }
+
+    static func toSRGB(_ c: Float) -> Float {
+        let x = min(1, max(0, c))
+        return x <= 0.0031308 ? x * 12.92 : 1.055 * powf(x, 1 / 2.4) - 0.055
+    }
+
+    /// How a material is shaded: lit like a plain surface, as a toon (MToon: the base colour where lit, the shade
+    /// colour in shadow, nothing darker), or unlit.
+    enum Shading { case lit, toon(shade: SIMD3<Float>, shadeTexture: Bool), unlit }
 
     static func preview(_ glb: GLB, size: Int) throws -> CGImage {
         let n = size * 2
@@ -414,7 +448,8 @@ enum MeshRender {
         let key = simd_normalize(toCamera + SIMD3(-0.4, 0.8, 0.2)), fill = simd_normalize(SIMD3(0.6, 0.2, -0.3))
 
         struct Part { var screen: [SIMD3<Float>]; var normals: [SIMD3<Float>]?; var uvs: [SIMD2<Float>]?; var colors: [SIMD4<Float>]?
-                      var triangles: [UInt32]; var texture: Texture?; var factor: SIMD4<Float> }
+                      var triangles: [UInt32]; var texture: Texture?; var factor: SIMD4<Float>
+                      var shading: Shading; var shadeTexture: Texture?; var cutoff: Float }
         var parts: [Part] = []
         var textures: [Int: Texture] = [:]
         var lo = SIMD2<Double>(.infinity, .infinity), hi = SIMD2<Double>(-.infinity, -.infinity)
@@ -448,21 +483,38 @@ enum MeshRender {
             if let a = p.attributes["COLOR_0"], let cs = try? glb.floats(accessor: a), cs.count == world.count {
                 colors = cs.map { SIMD4($0[0], $0[1], $0[2], $0.count > 3 ? $0[3] : 1) }
             }
-            var factor = SIMD4<Float>(0.8, 0.8, 0.82, 1)
-            var texture: Texture?
-            if let m = p.material, let material = glb.object("materials", m), let pbr = material["pbrMetallicRoughness"]?.objectValue {
-                if let f = pbr["baseColorFactor"]?.arrayValue?.compactMap(\.numberValue), f.count == 4 {
+            // A material's colour factors are linear already (glTF 2.0 §3.9.2); its colour textures are sRGB.
+            var factor = SIMD4<Float>(0.6, 0.6, 0.64, 1)
+            var texture: Texture?, shadeTexture: Texture?
+            var shading = Shading.lit
+            var cutoff: Float = 0.02
+            func loadTexture(_ index: Int?) -> Texture? {
+                guard let index, let image = glb.object("textures", index)?["source"]?.intValue else { return nil }
+                if textures[image] == nil, let (data, _) = try? glb.image(image), let decoded = decode(data) { textures[image] = decoded }
+                return textures[image]
+            }
+            if let m = p.material, let material = glb.object("materials", m) {
+                let pbr = material["pbrMetallicRoughness"]?.objectValue
+                if let f = pbr?["baseColorFactor"]?.arrayValue?.compactMap(\.numberValue), f.count == 4 {
                     factor = SIMD4(f.map(Float.init))
                 } else {
                     factor = SIMD4(1, 1, 1, 1)
                 }
-                if let t = pbr["baseColorTexture"]?["index"]?.intValue, let image = glb.object("textures", t)?["source"]?.intValue {
-                    if textures[image] == nil, let (data, _) = try? glb.image(image), let decoded = decode(data) { textures[image] = decoded }
-                    texture = textures[image]
+                texture = loadTexture(pbr?["baseColorTexture"]?["index"]?.intValue)
+                if material["alphaMode"]?.stringValue == "MASK" { cutoff = Float(material["alphaCutoff"]?.numberValue ?? 0.5) }
+                let extensions = material["extensions"]?.objectValue
+                if let mtoon = extensions?["VRMC_materials_mtoon"]?.objectValue {
+                    let f = mtoon["shadeColorFactor"]?.arrayValue?.compactMap(\.numberValue) ?? []
+                    let shade = f.count >= 3 ? SIMD3<Float>(Float(f[0]), Float(f[1]), Float(f[2])) : SIMD3<Float>(repeating: 1)
+                    shadeTexture = loadTexture(mtoon["shadeMultiplyTexture"]?["index"]?.intValue)
+                    shading = .toon(shade: shade, shadeTexture: shadeTexture != nil)
+                } else if extensions?["KHR_materials_unlit"] != nil {
+                    shading = .unlit
                 }
             }
-            parts.append(Part(screen: screen, normals: normals, uvs: texture == nil ? nil : uvs, colors: colors,
-                              triangles: try glb.triangles(p), texture: texture, factor: factor))
+            parts.append(Part(screen: screen, normals: normals, uvs: texture == nil && shadeTexture == nil ? nil : uvs, colors: colors,
+                              triangles: try glb.triangles(p), texture: texture, factor: factor, shading: shading,
+                              shadeTexture: shadeTexture, cutoff: cutoff))
         }
         let span = max(hi.x - lo.x, hi.y - lo.y, 1e-9)
         let scale = Float(0.88 * Double(n) / span)
@@ -501,13 +553,13 @@ enum MeshRender {
                         let z = w0 * a.z + w1 * b.z + w2 * c.z
                         let i = y * n + x
                         guard z > depth[i] else { continue }
+                        // Everything below is in linear light.
                         var base = part.factor
-                        if let uvs = part.uvs, let texture = part.texture {
-                            let uv = w0 * uvs[ia] + w1 * uvs[ib] + w2 * uvs[ic]
-                            base *= texture.sample(uv.x, uv.y)
-                        }
+                        var uv = SIMD2<Float>.zero
+                        if let uvs = part.uvs { uv = w0 * uvs[ia] + w1 * uvs[ib] + w2 * uvs[ic] }
+                        if part.uvs != nil, let texture = part.texture { base *= texture.sampleLinear(uv.x, uv.y) }
                         if let colors = part.colors { base *= w0 * colors[ia] + w1 * colors[ib] + w2 * colors[ic] }
-                        guard base.w > 0.02 else { continue }
+                        guard base.w >= part.cutoff else { continue }
                         var normal = faceNormal
                         if let ns = part.normals {
                             let s = w0 * ns[ia] + w1 * ns[ib] + w2 * ns[ic]
@@ -515,9 +567,28 @@ enum MeshRender {
                             if len > 0 { normal = s / len }
                         }
                         if normal.z < 0 { normal = -normal }
-                        let light = 0.38 + 0.55 * max(0, simd_dot(normal, keyF)) + 0.22 * max(0, simd_dot(normal, fillF))
+                        let albedo = SIMD3(base.x, base.y, base.z)
+                        let key = max(0, simd_dot(normal, keyF)), fill = max(0, simd_dot(normal, fillF))
+                        let lit: SIMD3<Float>
+                        switch part.shading {
+                        case .unlit:
+                            lit = albedo
+                        case .toon(let shade, let shadeTextured):
+                            // MToon: the shade colour (its texture times its factor) in shadow, the base colour where
+                            // lit, a soft step between, as a VRM viewer draws it.
+                            var shadeColor = shade
+                            if shadeTextured, part.uvs != nil, let t = part.shadeTexture {
+                                let s = t.sampleLinear(uv.x, uv.y); shadeColor *= SIMD3(s.x, s.y, s.z)
+                            } else {
+                                shadeColor *= albedo
+                            }
+                            let step = min(1, max(0, (max(key, fill * 0.6) - 0.05) / 0.35))
+                            lit = shadeColor + (albedo - shadeColor) * (step * step * (3 - 2 * step))
+                        case .lit:
+                            lit = albedo * (0.30 + 0.70 * key + 0.25 * fill)
+                        }
                         depth[i] = z
-                        color[i] = SIMD4(simd_min(SIMD3(repeating: 1), SIMD3(base.x, base.y, base.z) * light), 1)
+                        color[i] = SIMD4(toSRGB(lit.x), toSRGB(lit.y), toSRGB(lit.z), 1)
                     }
                 }
             }

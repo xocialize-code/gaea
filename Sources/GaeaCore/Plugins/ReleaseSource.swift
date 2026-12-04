@@ -1,4 +1,5 @@
 import Foundation
+import Synchronization
 
 /// A plugin repo on GitHub, from the URL the operator added (G-18): `https://github.com/owner/repo`, with or without
 /// `.git`, or `owner/repo`.
@@ -145,16 +146,79 @@ public struct GitHubReleaseSource: Sendable {
     }
 
     /// Downloads an asset to a file. With a token it goes through the API (private repos); without, the public link.
-    public func download(_ asset: PluginRelease.Asset, to file: URL) async throws {
+    ///
+    /// `progress` hears the bytes written and the total (the asset's size when the server sends none). GitHub's asset
+    /// storage is sometimes slow, 88 MB in two or three minutes by either route (AB-T-0728), so a download says how far
+    /// it has got rather than looking stuck.
+    public func download(_ asset: PluginRelease.Asset, to file: URL,
+                         progress: @escaping @Sendable (Int64, Int64) -> Void = { _, _ in }) async throws {
         let url = Self.token != nil ? asset.apiURL : asset.downloadURL
-        let (temporary, response) = try await session.download(for: request(url, accept: "application/octet-stream"), delegate: Self.redirects)
-        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        let delegate = DownloadDelegate(destination: file, expected: Int64(asset.size), progress: progress)
+        let session = URLSession(configuration: self.session.configuration, delegate: delegate, delegateQueue: nil)
+        defer { session.finishTasksAndInvalidate() }
+        let status = try await delegate.run(session.downloadTask(with: request(url, accept: "application/octet-stream")))
         guard status == 200 else {
-            try? FileManager.default.removeItem(at: temporary)
+            try? FileManager.default.removeItem(at: file)
             throw SourceError.http(status, url.absoluteString)
         }
-        try? FileManager.default.removeItem(at: file)
-        try FileManager.default.moveItem(at: temporary, to: file)
+    }
+
+    /// One download with its bytes reported, the token kept within the API as `KeepsTokenWithinAPI` does, and the file
+    /// moved into place before the task ends (URLSession deletes it once the delegate call returns).
+    final class DownloadDelegate: NSObject, URLSessionDownloadDelegate, @unchecked Sendable {
+        let destination: URL
+        let expected: Int64
+        let progress: @Sendable (Int64, Int64) -> Void
+        private let state = Mutex<(continuation: CheckedContinuation<Int, any Error>?, moveError: (any Error)?)>((nil, nil))
+
+        init(destination: URL, expected: Int64, progress: @escaping @Sendable (Int64, Int64) -> Void) {
+            self.destination = destination; self.expected = expected; self.progress = progress
+        }
+
+        func run(_ task: URLSessionDownloadTask) async throws -> Int {
+            try await withTaskCancellationHandler {
+                try await withCheckedThrowingContinuation { continuation in
+                    state.withLock { $0.continuation = continuation }
+                    task.resume()
+                }
+            } onCancel: {
+                task.cancel()
+            }
+        }
+
+        func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64,
+                        totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
+            progress(totalBytesWritten, totalBytesExpectedToWrite > 0 ? totalBytesExpectedToWrite : expected)
+        }
+
+        func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
+            let status = (downloadTask.response as? HTTPURLResponse)?.statusCode ?? 0
+            guard status == 200 else { return }
+            do {
+                try? FileManager.default.removeItem(at: destination)
+                try FileManager.default.moveItem(at: location, to: destination)
+            } catch {
+                state.withLock { $0.moveError = error }
+            }
+        }
+
+        func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
+            let status = (task.response as? HTTPURLResponse)?.statusCode ?? 0
+            let (continuation, moveError) = state.withLock { s in
+                defer { s.continuation = nil }
+                return (s.continuation, s.moveError)
+            }
+            if let error = error ?? moveError { continuation?.resume(throwing: error) } else { continuation?.resume(returning: status) }
+        }
+
+        func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
+                        newRequest request: URLRequest) async -> URLRequest? {
+            guard let original = task.originalRequest, original.url?.host == request.url?.host,
+                  let token = original.value(forHTTPHeaderField: "Authorization") else { return request }
+            var request = request
+            request.setValue(token, forHTTPHeaderField: "Authorization")
+            return request
+        }
     }
 
     /// The repo's current owner and name. GitHub keeps answering a transferred or renamed repo under its old name, and

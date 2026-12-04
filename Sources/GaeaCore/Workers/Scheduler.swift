@@ -296,6 +296,8 @@ public actor Scheduler: WorkerControl {
     /// What the engine measured of each model's weights volume when it refused a lane (`plugin/model` → bytes per second).
     var volumeReads: [String: UInt64] = [:]
     var busy: Set<String> = []
+    /// The fleet GPU lock's announce claims, one per worker job (AB-T-0700). Best-effort and never waited on.
+    let announcer: GpuAnnouncer
     /// The plugins whose worker is downloading weights for `fetch`, and how many downloads each has open. Such a worker
     /// isn't running a job, but it mustn't be stopped as idle either.
     var fetching: [String: Int] = [:]
@@ -323,8 +325,9 @@ public actor Scheduler: WorkerControl {
 
     public init(manager: PluginManager, database: GaeaDatabase, paths: GaeaPaths, log: HostLog,
                 budgetBytes: UInt64? = nil, modelsRoot: URL? = nil, idleTimeout: Duration? = nil,
-                crashReports: CrashReports = CrashReports()) {
+                crashReports: CrashReports = CrashReports(), announcer: GpuAnnouncer = GpuAnnouncer()) {
         self.manager = manager
+        self.announcer = announcer
         self.crashReports = crashReports
         self.database = database
         self.paths = paths
@@ -588,6 +591,10 @@ public actor Scheduler: WorkerControl {
 
         running[plugin.id]?.lane = lane.id
         let worker = try await ensureWorker(plugin)
+        // The fleet's GPU lock hears of the job while it loads and runs, and no longer once it ends or the worker dies.
+        let workerPID = worker.pid
+        announcer.announce(worker: workerPID, plugin: plugin.id, model: model.id, job: job.job)
+        defer { announcer.withdraw(worker: workerPID) }
         var prepareSeconds: Double?
         if slots[plugin.id]?.prepared[model.id]?.id != lane.id {
             // The client hears the load (MES progress stage `preparing`), and a download on the way with its bytes.
@@ -689,6 +696,9 @@ public actor Scheduler: WorkerControl {
             let started = ContinuousClock.now
             let downloaded = Mutex<Int64?>(nil)
             log("scheduler: warming \(model.id) \(lane.id) on \(pluginID)")
+            let workerPID = worker.pid
+            announcer.announce(worker: workerPID, plugin: pluginID, model: model.id, job: "warm")
+            defer { announcer.withdraw(worker: workerPID) }
             try await worker.prepare(model: model.id, lane: lane.id) { _, _, total in
                 if let total { downloaded.withLock { $0 = total } }
             }

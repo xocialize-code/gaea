@@ -1,5 +1,6 @@
 import Foundation
 import GaeaProtocol
+import Synchronization
 import Testing
 @testable import GaeaCore
 
@@ -112,6 +113,33 @@ import Testing
                              source: GitHubReleaseSource(apiRoot: URL(string: "https://api.stub.test")!,
                                                          session: URLSession(configuration: configuration)),
                              log: HostLog(file: paths.hostLog, echo: false), ownTeamTrusted: ownTeamTrusted)
+    }
+
+    /// A download reports its bytes (AB-T-0728: a slow one looked stuck), lands at its path, and a missing asset is an
+    /// HTTP error with nothing left behind.
+    @Test(.enabled(if: FileManager.default.fileExists(atPath: demoZip.path)))
+    func aDownloadReportsItsBytes() async throws {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [Releases.self]
+        let source = GitHubReleaseSource(apiRoot: URL(string: "https://api.stub.test")!, session: URLSession(configuration: configuration))
+        let name = Releases.names[0]
+        let bytes = try Data(contentsOf: Self.dist.appending(path: name))
+        let asset = PluginRelease.Asset(id: 1, name: name, size: bytes.count, apiURL: URL(string: Releases.base + name)!,
+                                        downloadURL: URL(string: Releases.base + name)!)
+        let file = try scratch().appending(path: name)
+        let seen = Mutex<[Int64]>([])
+        try await source.download(asset, to: file) { done, total in
+            seen.withLock { $0.append(done) }
+            #expect(total == Int64(bytes.count))
+        }
+        #expect(try Data(contentsOf: file) == bytes)
+        #expect(seen.withLock { $0.last } == Int64(bytes.count))
+
+        var missing = asset
+        missing.downloadURL = URL(string: Releases.base + "nothing.zip")!; missing.apiURL = missing.downloadURL
+        let none = try scratch().appending(path: "nothing.zip")
+        await #expect(throws: GitHubReleaseSource.SourceError.self) { try await source.download(missing, to: none) }
+        #expect(!FileManager.default.fileExists(atPath: none.path))
     }
 
     /// G-33: a starter plugin is pinned to its team. A release signed by another team is refused, and one that would
