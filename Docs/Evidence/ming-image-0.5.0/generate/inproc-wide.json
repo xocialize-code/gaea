@@ -1,0 +1,3 @@
+Warning: Tokenizer model class Bailingmm_Moe_V2_LiteTokenizer is not registered, falling back to a standard BPE implementation.
+Warning: Tokenizer model class Bailingmm_Moe_V2_LiteTokenizer is not registered, falling back to a standard BPE implementation.
+{"background":"opaque","cold_s":17.410572790999996,"guidance":1,"height":512,"lane":"int8","max_rss_gb":10.468540416,"model":"ming-image","out_height":832,"out_width":1248,"prepare_s":0.23039008399999999,"run1_s":17.154340707999999,"run2_s":17.198959667,"seed":7,"steps":12,"transparent":false,"width":768}

@@ -1,0 +1,1 @@
+{"error":{"code":"invalid_request","message":"image.decompose's outputs must include layers; composite is an addition to them.","param":"outputs","request_id":"req_829chm5dgt6g"}}

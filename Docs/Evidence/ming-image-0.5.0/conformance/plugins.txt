@@ -1,0 +1,14 @@
+Installed Z-Image 0.2.2 (com.xocialize.gaea.z-image), enabled.
+These weights aren't under the models root (/Users/dustinnielson/Library/Application Support/MLXEngine/Models), so the first job on them downloads them first:
+  z-image-nitrofusion2 int4: ChenDY/NitroFusion2
+Run gaea plugins warm com.xocialize.gaea.z-image to download and load them now, or point gaea models root at the folder that has them.
+Installed FLUX.2 Klein 0.5.0 (com.xocialize.gaea.flux2-klein), enabled.
+These weights aren't under the models root (/Users/dustinnielson/Library/Application Support/MLXEngine/Models), so the first job on them downloads them first:
+  klein-4b-rdm bf16: mlx-community/FLUX.2-klein-4B-1step-RDM-bf16
+  klein-4b-bonsai ternary: prism-ml/bonsai-image-ternary-4B-mlx-2bit
+Run gaea plugins warm com.xocialize.gaea.flux2-klein to download and load them now, or point gaea models root at the folder that has them.
+Installed Qwen-Image 0.2.2 (com.xocialize.gaea.qwen-image), enabled.
+Installed Forge processing pack 0.2.3 (com.xocialize.gaea.forge), enabled.
+Installed Prompt enhancer 0.2.1 (com.xocialize.gaea.prompt-enhance), enabled.
+Installed Mage-VL 0.1.2 (com.xocialize.gaea.mage-vl), enabled.
+Installed Ming-Image 0.5.0 (com.xocialize.gaea.ming-image), enabled.

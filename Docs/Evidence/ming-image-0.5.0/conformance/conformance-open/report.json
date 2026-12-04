@@ -1,0 +1,956 @@
+{
+  "engine" : {
+    "auth" : "open",
+    "features" : [
+      "uploads",
+      "sse",
+      "grants",
+      "previews",
+      "websocket",
+      "mcp",
+      "assets"
+    ],
+    "id" : "eng_gaea_dustin_s_mac_studio_mxtaiz",
+    "implementation" : "gaea 1.13.0",
+    "name" : "Gaea",
+    "profiles" : [
+      "image 0.1"
+    ],
+    "url" : "http://127.0.0.1:17694/mes/v0"
+  },
+  "results" : [
+    {
+      "id" : "BASE-001",
+      "milliseconds" : 1,
+      "spec" : "§4",
+      "status" : "pass",
+      "title" : "Engine information validates; uploads and SSE are claimed; Base 0.1 is offered"
+    },
+    {
+      "id" : "BASE-002",
+      "milliseconds" : 0,
+      "spec" : "§2, §3.2",
+      "status" : "pass",
+      "title" : "Responses echo MES-Version and carry MES-Request-Id, on success and on error"
+    },
+    {
+      "id" : "BASE-003",
+      "milliseconds" : 0,
+      "spec" : "§2",
+      "status" : "pass",
+      "title" : "An unsupported MES-Version is refused with 400 unsupported_version"
+    },
+    {
+      "id" : "BASE-004",
+      "milliseconds" : 0,
+      "spec" : "§3.2",
+      "status" : "pass",
+      "title" : "A request from a browser origin outside the allowlist is refused with 403 origin_not_allowed"
+    },
+    {
+      "detail" : "open mode",
+      "id" : "BASE-005",
+      "milliseconds" : 0,
+      "spec" : "§3.3",
+      "status" : "skip",
+      "title" : "Paired mode: the handshake needs no token; everything else answers 401 without one"
+    },
+    {
+      "detail" : "open mode",
+      "id" : "BASE-006",
+      "milliseconds" : 0,
+      "spec" : "§3.3, §5",
+      "status" : "skip",
+      "title" : "Paired mode: the certificate served is the one tls.fingerprint_sha256 names"
+    },
+    {
+      "id" : "BASE-010",
+      "milliseconds" : 28,
+      "spec" : "§6, §10.2",
+      "status" : "pass",
+      "title" : "Descriptors validate, name their profile, and offer at least one licensed model"
+    },
+    {
+      "id" : "BASE-013",
+      "milliseconds" : 0,
+      "spec" : "§6.3",
+      "status" : "pass",
+      "title" : "Adapter offers are consistent: an id names one adapter everywhere, defaults lie in their ranges"
+    },
+    {
+      "id" : "BASE-011",
+      "milliseconds" : 1,
+      "spec" : "§6",
+      "status" : "pass",
+      "title" : "The operations list has an ETag, and If-None-Match answers 304"
+    },
+    {
+      "id" : "BASE-012",
+      "milliseconds" : 1,
+      "spec" : "§6",
+      "status" : "pass",
+      "title" : "One descriptor by name matches the list; an unknown one is 404 unknown_operation"
+    },
+    {
+      "id" : "BASE-020",
+      "milliseconds" : 17495,
+      "spec" : "§7, §10",
+      "status" : "pass",
+      "title" : "A job: 201 with Location, then held with a valid result, plan and provenance"
+    },
+    {
+      "id" : "BASE-021",
+      "milliseconds" : 5,
+      "spec" : "§7.1, §12",
+      "status" : "pass",
+      "title" : "Request errors: 400 invalid_request (a malformed body, a member Base doesn't define, a missing input), 404 unknown_operation, 422 unsupported_parameter, with valid error bodies"
+    },
+    {
+      "id" : "BASE-022",
+      "milliseconds" : 11018,
+      "spec" : "§7.1",
+      "status" : "pass",
+      "title" : "An Idempotency-Key repeated returns the original job"
+    },
+    {
+      "id" : "BASE-023",
+      "milliseconds" : 11027,
+      "spec" : "§7.3",
+      "status" : "pass",
+      "title" : "A long poll on a held job answers at once with a valid snapshot"
+    },
+    {
+      "id" : "BASE-024",
+      "milliseconds" : 11035,
+      "spec" : "§7.3",
+      "status" : "pass",
+      "title" : "GET jobs lists the caller's jobs and filters by state"
+    },
+    {
+      "id" : "BASE-025",
+      "milliseconds" : 11036,
+      "spec" : "§7.3",
+      "status" : "pass",
+      "title" : "An output: its media type, its bytes and an ETag of its SHA-256"
+    },
+    {
+      "id" : "BASE-026",
+      "milliseconds" : 11035,
+      "spec" : "§7.3",
+      "status" : "pass",
+      "title" : "Outputs serve byte ranges: 206 with Content-Range, suffixes, and 416 beyond the end"
+    },
+    {
+      "id" : "BASE-027",
+      "milliseconds" : 11045,
+      "spec" : "§7.3, §13",
+      "status" : "pass",
+      "title" : "Confirm purges: the job is purged and succeeded, its outputs answer 410 gone"
+    },
+    {
+      "id" : "BASE-028",
+      "milliseconds" : 6,
+      "spec" : "§7.3, §13",
+      "status" : "pass",
+      "title" : "Release is idempotent; a released job's outputs answer 410"
+    },
+    {
+      "id" : "BASE-029",
+      "milliseconds" : 12221,
+      "spec" : "§6.3, §10",
+      "status" : "pass",
+      "title" : "Adapters: a run lists them in provenance with licence and strength; unknown, out-of-range and policy-failing ones are refused"
+    },
+    {
+      "id" : "BASE-030",
+      "milliseconds" : 7146,
+      "spec" : "§8",
+      "status" : "pass",
+      "title" : "Uploads: 201 with the right size and SHA-256, at most an hour's expiry, and single use"
+    },
+    {
+      "id" : "BASE-031",
+      "milliseconds" : 4,
+      "spec" : "§8",
+      "status" : "pass",
+      "title" : "An upload whose Content-Digest doesn't match is refused"
+    },
+    {
+      "id" : "BASE-040",
+      "milliseconds" : 6266,
+      "spec" : "§9",
+      "status" : "pass",
+      "title" : "Grants: the engine pulls with the bearer token, and fails the job on a wrong SHA-256"
+    },
+    {
+      "id" : "BASE-050",
+      "milliseconds" : 11468,
+      "spec" : "§11",
+      "status" : "pass",
+      "title" : "SSE: framed events that validate, rising seq, output_ready, then job.ended after confirm"
+    },
+    {
+      "id" : "BASE-051",
+      "milliseconds" : 11146,
+      "spec" : "§11",
+      "status" : "pass",
+      "title" : "SSE resumes after Last-Event-ID"
+    },
+    {
+      "id" : "BASE-052",
+      "milliseconds" : 11189,
+      "spec" : "§11",
+      "status" : "pass",
+      "title" : "WebSocket: pong, engine.health on \"*\", the client's job events, error messages"
+    },
+    {
+      "id" : "BASE-060",
+      "milliseconds" : 4,
+      "spec" : "§14",
+      "status" : "pass",
+      "title" : "Health validates"
+    },
+    {
+      "id" : "BASE-070",
+      "milliseconds" : 11323,
+      "spec" : "§13",
+      "status" : "pass",
+      "title" : "Retention deadlines respect the engine's TTLs"
+    },
+    {
+      "detail" : "outputs_ttl_s is 3600 s (observed only up to 30 s)",
+      "id" : "BASE-071",
+      "milliseconds" : 1,
+      "spec" : "§13 rule 2",
+      "status" : "skip",
+      "title" : "Outputs expire: after outputs_ttl_s the job is expired and its outputs answer 410"
+    },
+    {
+      "id" : "BASE-080",
+      "milliseconds" : 41,
+      "spec" : "§15",
+      "status" : "pass",
+      "title" : "MCP: a session lists one tool per operation (dots → underscores) and the four helpers"
+    },
+    {
+      "id" : "BASE-014",
+      "milliseconds" : 0,
+      "spec" : "§6.4",
+      "status" : "pass",
+      "title" : "Offers' declarations are consistent: Base supports keys typed, offer limits within the operation's"
+    },
+    {
+      "detail" : "no operation has both a streaming offer and a gate to test it by",
+      "id" : "BASE-015",
+      "milliseconds" : 0,
+      "spec" : "§6.4 rules 2–3",
+      "status" : "skip",
+      "title" : "A gate the named model lacks is 422 unsupported_parameter; with no model named, the plan names an offer that has it"
+    },
+    {
+      "detail" : "no offer has preset voices",
+      "id" : "BASE-016",
+      "milliseconds" : 0,
+      "spec" : "§6.5, §10.1",
+      "status" : "skip",
+      "title" : "A voice implies its model: the plan lists it and provenance names it; an unlisted voice, or one the named model lacks, is 422"
+    },
+    {
+      "detail" : "no offer the suite can drive declares supports.seed false",
+      "id" : "BASE-017",
+      "milliseconds" : 0,
+      "spec" : "§6.4",
+      "status" : "skip",
+      "title" : "supports.seed false: a request with a seed runs, and warns seed_ignored"
+    },
+    {
+      "detail" : "no offer has preset voices",
+      "id" : "BASE-018",
+      "milliseconds" : 0,
+      "spec" : "§6.5",
+      "status" : "skip",
+      "title" : "Voice lists: as many voices as supports.voices, with an ETag and 304; unique ids; a model without voices, or not offered, is 404"
+    },
+    {
+      "detail" : "no offer the suite can drive needs its users' acceptance",
+      "id" : "BASE-019",
+      "milliseconds" : 1,
+      "spec" : "§10.2, §10.3",
+      "status" : "skip",
+      "title" : "Users' acceptance: an offer whose licence has user_accept_required is 422 policy_unmet (terms_not_accepted) without policy.accepted, and runs with it"
+    },
+    {
+      "id" : "BASE-032",
+      "milliseconds" : 12714,
+      "spec" : "§8.1, §13 rule 6",
+      "status" : "pass",
+      "title" : "Assets: 201 with the right size and SHA-256 and an expiry within max_asset_ttl_s; listed; two jobs use it; DELETE, then 422 and 404"
+    },
+    {
+      "id" : "BASE-033",
+      "milliseconds" : 1,
+      "spec" : "§8.1",
+      "status" : "pass",
+      "title" : "An asset whose Content-Digest doesn't match is refused, and one without ttl_s is 400"
+    },
+    {
+      "detail" : "asset expiry takes 60 s; run with --max-ttl-wait 75 or more",
+      "id" : "BASE-034",
+      "milliseconds" : 0,
+      "spec" : "§8.1, §13 rule 6",
+      "status" : "skip",
+      "title" : "An asset expires: one created with ttl_s=60 is gone after its expires_at"
+    },
+    {
+      "detail" : "open mode",
+      "id" : "BASE-035",
+      "milliseconds" : 0,
+      "spec" : "§8.1",
+      "status" : "skip",
+      "title" : "Paired mode, a second pairing: another client's asset isn't listed, can't be read, and is 422 in a job"
+    },
+    {
+      "id" : "BASE-053",
+      "milliseconds" : 0,
+      "spec" : "§6, §6.4",
+      "status" : "pass",
+      "title" : "Stream declarations: only on audio outputs with max 1; streaming is claimed exactly when some offer streams"
+    },
+    {
+      "detail" : "the engine doesn't claim `streaming`",
+      "id" : "BASE-054",
+      "milliseconds" : 0,
+      "spec" : "§7.2, §10.1, §11",
+      "status" : "skip",
+      "title" : "A streamed job: plan.streams gives the format; chunks from 0 with no gaps, whole frames, one final, before output_ready; the output is the chunks"
+    },
+    {
+      "detail" : "the engine doesn't claim `streaming`",
+      "id" : "BASE-055",
+      "milliseconds" : 0,
+      "spec" : "§7.3, §11 rule 5",
+      "status" : "skip",
+      "title" : "Release mid-stream: the outcome is cancelled, no final chunk is sent, and none follows the cancelled state"
+    },
+    {
+      "detail" : "the engine doesn't claim `streaming`",
+      "id" : "BASE-056",
+      "milliseconds" : 0,
+      "spec" : "§7.1",
+      "status" : "skip",
+      "title" : "stream on an output that can't stream, or to a named model that doesn't stream, is 422 unsupported_parameter"
+    },
+    {
+      "detail" : "the engine doesn't claim `streaming`",
+      "id" : "BASE-057",
+      "milliseconds" : 0,
+      "spec" : "§11 rule 4, §13 rule 2",
+      "status" : "skip",
+      "title" : "After confirm, a replayed chunk carries no data"
+    },
+    {
+      "id" : "IMAGE-001",
+      "milliseconds" : 3637,
+      "spec" : "Image §1.7",
+      "status" : "pass",
+      "title" : "fill and erase keep black-mask pixels byte-identical"
+    },
+    {
+      "id" : "IMAGE-002",
+      "milliseconds" : 975,
+      "spec" : "Image §3",
+      "status" : "pass",
+      "title" : "upscale returns exactly input size × scale, for each scale offered"
+    },
+    {
+      "id" : "IMAGE-003",
+      "milliseconds" : 86021,
+      "spec" : "Image §1.8, §3",
+      "status" : "pass",
+      "title" : "Image operations keep the input size (except upscale and extend)"
+    },
+    {
+      "id" : "IMAGE-004",
+      "milliseconds" : 411,
+      "spec" : "Image §1.5, §1.6",
+      "status" : "pass",
+      "title" : "matte masks are 8-bit grey; extract carries alpha"
+    },
+    {
+      "id" : "IMAGE-005",
+      "milliseconds" : 6397,
+      "spec" : "Image §1.4",
+      "status" : "pass",
+      "title" : "EXIF orientation is applied; outputs are upright with no rotation flag"
+    },
+    {
+      "id" : "IMAGE-006",
+      "milliseconds" : 6301,
+      "spec" : "Image §1.3, §4",
+      "status" : "pass",
+      "title" : "A non-sRGB input is converted: a color_converted warning and an output tagged sRGB"
+    },
+    {
+      "id" : "IMAGE-007",
+      "milliseconds" : 22359,
+      "spec" : "Image §2",
+      "status" : "pass",
+      "title" : "The seed is reported, and the same seed reproduces the result"
+    },
+    {
+      "id" : "IMAGE-008",
+      "milliseconds" : 4,
+      "spec" : "Image §2",
+      "status" : "pass",
+      "title" : "size and aspect together are refused with 400"
+    },
+    {
+      "id" : "IMAGE-009",
+      "milliseconds" : 0,
+      "spec" : "Image §3, §5",
+      "status" : "pass",
+      "title" : "Descriptors match the profile table: required inputs and outputs, of the right kinds"
+    },
+    {
+      "id" : "IMAGE-010",
+      "milliseconds" : 0,
+      "spec" : "Image §1.2",
+      "status" : "pass",
+      "title" : "An output the operation doesn't offer is refused with 422 unsupported_parameter"
+    },
+    {
+      "id" : "IMAGE-011",
+      "milliseconds" : 7622,
+      "spec" : "Image §3.1",
+      "status" : "pass",
+      "title" : "enhance_prompt returns enhanced data with prompt and applied, for a target model the target operation offers"
+    },
+    {
+      "id" : "IMAGE-012",
+      "milliseconds" : 25044,
+      "spec" : "Image §1.9",
+      "status" : "pass",
+      "title" : "With prompt_enhance off the text goes as typed: no prompt_rewritten unless prompt_enhance_ignored says why"
+    },
+    {
+      "id" : "IMAGE-013",
+      "milliseconds" : 5757,
+      "spec" : "Image §1.10",
+      "status" : "pass",
+      "title" : "An ic adapter's required slots are counted: too few references or images is 400"
+    },
+    {
+      "id" : "IMAGE-014",
+      "milliseconds" : 116859,
+      "spec" : "Image §3.2",
+      "status" : "pass",
+      "title" : "decompose returns exactly layer_count layers, each an RGBA PNG the input's size; effective.layer_count is the count"
+    },
+    {
+      "detail" : "composite is offered, so its refusal doesn't apply.",
+      "id" : "IMAGE-015",
+      "milliseconds" : 1,
+      "spec" : "Image §3.2, Base §6 rule 4",
+      "status" : "pass",
+      "title" : "decompose refuses a layer_count above its maximum (422), outputs without layers (400) and an un-offered composite (422)"
+    },
+    {
+      "detail" : "4 layers recompose to the input with a mean absolute error of 2.44/255 per channel; the composite's is 2.33/255.",
+      "id" : "IMAGE-016",
+      "milliseconds" : 73241,
+      "spec" : "Image §3.2",
+      "status" : "pass",
+      "title" : "decompose's layers, composited back to front, approximate the input: the error is reported, never failed"
+    },
+    {
+      "detail" : "the engine offers none of image.locate",
+      "id" : "IMAGE-017",
+      "milliseconds" : 0,
+      "spec" : "Image §3.4",
+      "status" : "skip",
+      "title" : "locate returns boxes inside the image, at most count, best first; nothing found is an empty list, a success that warns nothing_found"
+    },
+    {
+      "detail" : "the engine offers none of image.locate",
+      "id" : "IMAGE-018",
+      "milliseconds" : 0,
+      "spec" : "Image §3.4",
+      "status" : "skip",
+      "title" : "locate finds the one obvious thing: the best box for a red ball on white overlaps the ball's by at least half"
+    },
+    {
+      "detail" : "the engine offers none of image.locate",
+      "id" : "IMAGE-019",
+      "milliseconds" : 0,
+      "spec" : "Image §3.4, Base §6.4",
+      "status" : "skip",
+      "title" : "locate refuses a request without a prompt (400), and a count above the descriptor's maximum or a named offer's max_count (422 out_of_limits)"
+    },
+    {
+      "detail" : "ran: birefnet-matte box, birefnet-matte points.",
+      "id" : "IMAGE-020",
+      "milliseconds" : 2652,
+      "spec" : "Image §3.3",
+      "status" : "pass",
+      "title" : "matte with a subject covers that subject alone: a box or points on one of two balls leaves the other out of the mask and the extract; effective.subject says what ran"
+    },
+    {
+      "detail" : "every matte offer takes both forms, so the gate's refusal wasn't sent.",
+      "id" : "IMAGE-021",
+      "milliseconds" : 4,
+      "spec" : "Image §3.3, Base §6.4",
+      "status" : "pass",
+      "title" : "matte's subject is checked: both forms, an empty one, a box outside the image or without area, and points without an include are 400; a form the offer doesn't list is 422"
+    },
+    {
+      "detail" : "ran: image.fill lama-inpaint, image.extend lama-inpaint.",
+      "id" : "IMAGE-022",
+      "milliseconds" : 83,
+      "spec" : "Image §2.1, §4",
+      "status" : "pass",
+      "title" : "fill and extend: every offer says whether it uses the prompt (supports.prompt); one that doesn't still runs a prompted job, and warns prompt_ignored"
+    },
+    {
+      "detail" : "the engine offers no Audio operations",
+      "id" : "AUDIO-001",
+      "milliseconds" : 0,
+      "spec" : "Audio §3, §6",
+      "status" : "skip",
+      "title" : "Descriptors match the profile table: required inputs and outputs of the right kinds, only vocabulary parameters"
+    },
+    {
+      "detail" : "the engine offers no Audio operations",
+      "id" : "AUDIO-002",
+      "milliseconds" : 0,
+      "spec" : "Audio §4",
+      "status" : "skip",
+      "title" : "Offers' supports keys have the profile's types, offer limits are the profile's fields, and streaming offers state their format"
+    },
+    {
+      "detail" : "the engine offers no Audio operations",
+      "id" : "AUDIO-003",
+      "milliseconds" : 0,
+      "spec" : "Audio §1.1, Base §10.1",
+      "status" : "skip",
+      "title" : "Audio outputs report sample_rate, channels and duration_s, and the file agrees"
+    },
+    {
+      "detail" : "the engine doesn't offer the Audio profile",
+      "id" : "AUDIO-004",
+      "milliseconds" : 0,
+      "spec" : "Audio §1.1",
+      "status" : "skip",
+      "title" : "Every MUST input format is accepted: WAV at 16 and 24 bits and in float, and FLAC"
+    },
+    {
+      "detail" : "the engine doesn't offer the Audio profile",
+      "id" : "AUDIO-005",
+      "milliseconds" : 0,
+      "spec" : "Audio §3.2, Base §6.4, §6.5",
+      "status" : "skip",
+      "title" : "speak: a voice, a voice_ref and neither each route to an offer that supports them; voice with voice_ref is 400"
+    },
+    {
+      "detail" : "the engine doesn't offer the Audio profile",
+      "id" : "AUDIO-006",
+      "milliseconds" : 0,
+      "spec" : "Audio §2.1, Base §6.4 rule 3",
+      "status" : "skip",
+      "title" : "Labels: an emotion the named model doesn't list is 422; an alias is resolved by the engine"
+    },
+    {
+      "detail" : "the engine doesn't offer the Audio profile",
+      "id" : "AUDIO-007",
+      "milliseconds" : 0,
+      "spec" : "Audio §2.2",
+      "status" : "skip",
+      "title" : "Cues: one the model can't perform is removed with cue_unsupported; [pause 1s] is about a second of silence"
+    },
+    {
+      "detail" : "the engine doesn't offer the Audio profile",
+      "id" : "AUDIO-008",
+      "milliseconds" : 0,
+      "spec" : "Audio §3.1",
+      "status" : "skip",
+      "title" : "design_voice returns count samples with a seed and the sample text; the same seed reproduces; a sample clones"
+    },
+    {
+      "detail" : "the engine doesn't offer the Audio profile",
+      "id" : "AUDIO-009",
+      "milliseconds" : 0,
+      "spec" : "Audio §3.3",
+      "status" : "skip",
+      "title" : "edit_speech: an edit an offer lists runs; one it doesn't is 422; one missing its fields is 400; keeps_length keeps it"
+    },
+    {
+      "detail" : "the engine doesn't offer the Audio profile",
+      "id" : "AUDIO-010",
+      "milliseconds" : 0,
+      "spec" : "Audio §3.4",
+      "status" : "skip",
+      "title" : "generate: count sounds, each duration_s long to the frame, each seeded; the same seed reproduces; an unseeded request reports one"
+    },
+    {
+      "detail" : "the engine doesn't offer the Audio profile",
+      "id" : "AUDIO-011",
+      "milliseconds" : 0,
+      "spec" : "Audio §3.5",
+      "status" : "skip",
+      "title" : "compose: one song with its facts, duration and seed; the same seed reproduces; malformed edits and scores are 400; no named_only offer by default"
+    },
+    {
+      "detail" : "no compose offer lists extend",
+      "id" : "AUDIO-012",
+      "milliseconds" : 0,
+      "spec" : "Audio §3.5",
+      "status" : "skip",
+      "title" : "compose extend: the song is before_s + the source + after_s long, to the frame"
+    },
+    {
+      "detail" : "the engine doesn't offer the Audio profile",
+      "id" : "AUDIO-013",
+      "milliseconds" : 0,
+      "spec" : "Audio §3.5, §4.1",
+      "status" : "skip",
+      "title" : "compose: a score, reference or edit sent to an offer without the key is 422 unsupported_parameter"
+    },
+    {
+      "detail" : "the engine offers no Audio operations",
+      "id" : "AUDIO-014",
+      "milliseconds" : 0,
+      "spec" : "Audio §1.2, §1.8",
+      "status" : "skip",
+      "title" : "Output format: output.sample_rate is honoured; an un-offered media type is 422; a seed above 2³²−1 is 422"
+    },
+    {
+      "detail" : "the engine doesn't offer the Audio profile",
+      "id" : "AUDIO-015",
+      "milliseconds" : 0,
+      "spec" : "Audio §3.6",
+      "status" : "skip",
+      "title" : "separate: each offer's stems run, one output per stem named by it, with its facts and the mixture's length"
+    },
+    {
+      "detail" : "the engine doesn't offer the Audio profile",
+      "id" : "AUDIO-016",
+      "milliseconds" : 0,
+      "spec" : "Audio §3.6, Base §6.4 rule 3",
+      "status" : "skip",
+      "title" : "separate: an unlisted stem and an unlisted pick kind are 422; the speaker stem without a pick, or a pick without it, is 400"
+    },
+    {
+      "detail" : "the engine doesn't offer the Audio profile",
+      "id" : "AUDIO-017",
+      "milliseconds" : 0,
+      "spec" : "Audio §1.7, §3.6, §4.2",
+      "status" : "skip",
+      "title" : "separate: a mixture longer than the offer's max_duration_s is 422 out_of_limits"
+    },
+    {
+      "detail" : "the engine doesn't offer the Audio profile",
+      "id" : "AUDIO-018",
+      "milliseconds" : 0,
+      "spec" : "Audio §3.3, §4.1",
+      "status" : "skip",
+      "title" : "edit_speech: a cue placement, removing every cue and target_duration_s each need their key; a fitted take is that long"
+    },
+    {
+      "detail" : "the engine doesn't offer the Audio profile",
+      "id" : "AUDIO-019",
+      "milliseconds" : 0,
+      "spec" : "Audio §3.6",
+      "status" : "skip",
+      "title" : "separate by description: a described sound returns the target and the residual, each the mixture's length; effective.describe says what ran"
+    },
+    {
+      "detail" : "the engine doesn't offer the Audio profile",
+      "id" : "AUDIO-020",
+      "milliseconds" : 0,
+      "spec" : "Audio §3.6, Base §6.4 rule 3",
+      "status" : "skip",
+      "title" : "separate: describe needs described_target (422); target without describe, and describe beside a labelled stem, are 400; a described-only offer without describe is refused"
+    },
+    {
+      "detail" : "the engine doesn't offer the Audio profile",
+      "id" : "AUDIO-021",
+      "milliseconds" : 0,
+      "spec" : "Audio §3.6, §4.1",
+      "status" : "skip",
+      "title" : "separate spans: they run and effective.spans echoes them; they need supports.spans (422) and describe (400); a backwards or overlapping span is 400; one past the mixture is out_of_limits"
+    },
+    {
+      "detail" : "the engine doesn't offer the Video profile",
+      "id" : "VIDEO-001",
+      "milliseconds" : 0,
+      "spec" : "Video §3, §6",
+      "status" : "skip",
+      "title" : "Descriptors match the profile table: required inputs and outputs of the right kinds, only vocabulary parameters"
+    },
+    {
+      "detail" : "the engine doesn't offer the Video profile",
+      "id" : "VIDEO-002",
+      "milliseconds" : 0,
+      "spec" : "Video §4",
+      "status" : "skip",
+      "title" : "Offers' supports keys have the profile's types, offer limits are the profile's fields, and offers with sound state its format"
+    },
+    {
+      "detail" : "the engine doesn't offer the Video profile",
+      "id" : "VIDEO-003",
+      "milliseconds" : 0,
+      "spec" : "Video §1.3, §1.7, Base §10.1",
+      "status" : "skip",
+      "title" : "Video outputs report width, height, fps, frames and duration_s, the file agrees, and audio facts appear exactly with a track"
+    },
+    {
+      "detail" : "the engine doesn't offer the Video profile",
+      "id" : "VIDEO-004",
+      "milliseconds" : 0,
+      "spec" : "Video §1.1",
+      "status" : "skip",
+      "title" : "Every MUST input format is accepted: MP4 with H.264 and with HEVC, each with AAC"
+    },
+    {
+      "detail" : "the engine doesn't offer the Video profile",
+      "id" : "VIDEO-005",
+      "milliseconds" : 0,
+      "spec" : "Video §1.3, §1.4, §2",
+      "status" : "skip",
+      "title" : "generate: frames on the offer's grid, effective duration_s, fps, size and frames as made; size with aspect is 400; an off-grid size snaps"
+    },
+    {
+      "detail" : "the engine doesn't offer the Video profile",
+      "id" : "VIDEO-006",
+      "milliseconds" : 0,
+      "spec" : "Video §3.1, §4.1",
+      "status" : "skip",
+      "title" : "generate: fixed frames route to offers that support them; a named offer that doesn't is 422; keyframes without a time each is 400"
+    },
+    {
+      "detail" : "the engine doesn't offer the Video profile",
+      "id" : "VIDEO-007",
+      "milliseconds" : 0,
+      "spec" : "Video §1.7, §4.1",
+      "status" : "skip",
+      "title" : "audio: false gives a silent clip; audio: true to an offer without sound is 422"
+    },
+    {
+      "detail" : "the engine doesn't offer the Video profile",
+      "id" : "VIDEO-008",
+      "milliseconds" : 0,
+      "spec" : "Video §3.1",
+      "status" : "skip",
+      "title" : "soundtrack: the output's track lasts as long as the clip; a named offer without soundtrack is 422"
+    },
+    {
+      "detail" : "the engine doesn't offer the Video profile",
+      "id" : "VIDEO-009",
+      "milliseconds" : 0,
+      "spec" : "Video §1.8, §3.2",
+      "status" : "skip",
+      "title" : "extend: the source plus the added frames on the grid, the source's frames kept; before_s to an offer without extend_before is 422"
+    },
+    {
+      "detail" : "the engine doesn't offer the Video profile",
+      "id" : "VIDEO-010",
+      "milliseconds" : 0,
+      "spec" : "Video §1.8, §3.3",
+      "status" : "skip",
+      "title" : "retake: the source's frame count, frames outside the span kept; end_s before start_s is 400; an unlisted retake is 422"
+    },
+    {
+      "detail" : "the engine doesn't offer the Video profile",
+      "id" : "VIDEO-011",
+      "milliseconds" : 0,
+      "spec" : "Video §1.7, §3.4",
+      "status" : "skip",
+      "title" : "upscale: exactly size × scale, the same frames and fps, audio kept; no content is 400; an unlisted content is 422"
+    },
+    {
+      "detail" : "the engine doesn't offer the Video profile",
+      "id" : "VIDEO-012",
+      "milliseconds" : 0,
+      "spec" : "Video §1.7, §3.5",
+      "status" : "skip",
+      "title" : "interpolate: (N − 1) × factor + 1 frames at fps × factor, source frames kept, audio kept; factor with fps is 400"
+    },
+    {
+      "detail" : "the engine doesn't offer the Video profile",
+      "id" : "VIDEO-013",
+      "milliseconds" : 0,
+      "spec" : "Video §1.9, Base §10.2",
+      "status" : "skip",
+      "title" : "Disclosure: a generated clip says AI-generated in its comment item; upscale and interpolate keep an input's marking"
+    },
+    {
+      "detail" : "the engine doesn't offer the Video profile",
+      "id" : "VIDEO-014",
+      "milliseconds" : 0,
+      "spec" : "Video §1.14, Base §11",
+      "status" : "skip",
+      "title" : "Previews from an offer with supports.previews are images with at_s inside the clip"
+    },
+    {
+      "detail" : "the engine doesn't offer the Video profile",
+      "id" : "VIDEO-015",
+      "milliseconds" : 0,
+      "spec" : "Video §1.2, §1.13",
+      "status" : "skip",
+      "title" : "seed is reported; the same seed reproduces where the offer is deterministic; an output media type not offered is 422"
+    },
+    {
+      "detail" : "the engine doesn't offer the Mesh profile",
+      "id" : "MESH-001",
+      "milliseconds" : 0,
+      "spec" : "Mesh §3, §6",
+      "status" : "skip",
+      "title" : "Descriptors match the profile table: required inputs and outputs of the right kinds, only vocabulary parameters"
+    },
+    {
+      "detail" : "the engine doesn't offer the Mesh profile",
+      "id" : "MESH-002",
+      "milliseconds" : 0,
+      "spec" : "Mesh §4",
+      "status" : "skip",
+      "title" : "Offers' supports keys have the profile's types and their limits are the profile's fields; a part offer lists parts"
+    },
+    {
+      "detail" : "the engine doesn't offer the Mesh profile",
+      "id" : "MESH-003",
+      "milliseconds" : 0,
+      "spec" : "Mesh §1.1, §1.2, §1.6, §1.8, Base §10.1",
+      "status" : "skip",
+      "title" : "Mesh outputs are GLB by the conventions, report vertices, faces and bounds, the file agrees, and flat results are warned"
+    },
+    {
+      "detail" : "the engine doesn't offer the Mesh profile",
+      "id" : "MESH-004",
+      "milliseconds" : 0,
+      "spec" : "Mesh §1.4",
+      "status" : "skip",
+      "title" : "Placement: centered at the origin, grounded at Y = 0, the longest extent size_m"
+    },
+    {
+      "detail" : "the engine doesn't offer the Mesh profile",
+      "id" : "MESH-005",
+      "milliseconds" : 0,
+      "spec" : "Mesh §1.7",
+      "status" : "skip",
+      "title" : "Every mesh output comes with a preview: a square PNG of at least 512 px with transparent pixels"
+    },
+    {
+      "detail" : "the engine doesn't offer the Mesh profile",
+      "id" : "MESH-006",
+      "milliseconds" : 0,
+      "spec" : "Mesh §2, §3.1, §4",
+      "status" : "skip",
+      "title" : "generate: faces within max_faces; the offer's gates and limits refuse; texture_size with vertex colours is 400; effective reports"
+    },
+    {
+      "detail" : "the engine doesn't offer the Mesh profile",
+      "id" : "MESH-007",
+      "milliseconds" : 0,
+      "spec" : "Mesh §1.10, §3.1",
+      "status" : "skip",
+      "title" : "generate: background removal is gated; a cut-out image is used as it is and reported as alpha"
+    },
+    {
+      "detail" : "the engine doesn't offer the Mesh profile",
+      "id" : "MESH-008",
+      "milliseconds" : 0,
+      "spec" : "Mesh §1.8",
+      "status" : "skip",
+      "title" : "on_flat takes warn and fail; a result refused for flatness fails input_invalid with reason degenerate_result"
+    },
+    {
+      "detail" : "the engine doesn't offer the Mesh profile",
+      "id" : "MESH-009",
+      "milliseconds" : 0,
+      "spec" : "Mesh §1.11, §1.12, Base §10.2",
+      "status" : "skip",
+      "title" : "Disclosure and licences: a generated mesh or part says ai_generated; an offer's attribution is in asset.copyright"
+    },
+    {
+      "detail" : "the engine doesn't offer the Mesh profile",
+      "id" : "MESH-010",
+      "milliseconds" : 0,
+      "spec" : "Mesh §1.14",
+      "status" : "skip",
+      "title" : "seed is reported; the same seed reproduces the same mesh where the offer is deterministic"
+    },
+    {
+      "detail" : "the engine doesn't offer the Mesh profile",
+      "id" : "MESH-011",
+      "milliseconds" : 0,
+      "spec" : "Mesh §3.2, §4.1",
+      "status" : "skip",
+      "title" : "rig: geometry kept; one skin with joints and weights on every primitive; weights sum to 1; templates named; gates refuse"
+    },
+    {
+      "detail" : "the engine doesn't offer the Mesh profile",
+      "id" : "MESH-012",
+      "milliseconds" : 0,
+      "spec" : "Mesh §1.1, §3.2",
+      "status" : "skip",
+      "title" : "rig input: a GLB with an embedded texture is accepted; bytes that aren't a GLB are input_invalid"
+    },
+    {
+      "detail" : "the engine doesn't offer the Mesh profile",
+      "id" : "MESH-013",
+      "milliseconds" : 0,
+      "spec" : "Mesh §3.3, §1.4, §1.8",
+      "status" : "skip",
+      "title" : "generate_part leaves the result on the body: inside the body's bounds grown by half its height, reaching above its head bone, never warned as flat"
+    },
+    {
+      "detail" : "the engine doesn't offer the Mesh profile",
+      "id" : "MESH-014",
+      "milliseconds" : 0,
+      "spec" : "Mesh §3.3",
+      "status" : "skip",
+      "title" : "generate_part: one skin, joints reported; the root joint is the body's head bone, by name and place; weights on every primitive"
+    },
+    {
+      "detail" : "the engine doesn't offer the Mesh profile",
+      "id" : "MESH-015",
+      "milliseconds" : 0,
+      "spec" : "Mesh §3.3, §4.1",
+      "status" : "skip",
+      "title" : "generate_part physics: VRMC_springBone with physics true, none with false; physics true to an offer without it is 422"
+    },
+    {
+      "detail" : "the engine doesn't offer the Mesh profile",
+      "id" : "MESH-016",
+      "milliseconds" : 0,
+      "spec" : "Mesh §1.5, §3.3, §4.1",
+      "status" : "skip",
+      "title" : "generate_part textures: none gives no texture, no COLOR_0 and no texture_size; an unlisted texture is 422; effective reports part, physics, texture, background"
+    },
+    {
+      "detail" : "the engine doesn't offer the Mesh profile",
+      "id" : "MESH-017",
+      "milliseconds" : 0,
+      "spec" : "Mesh §2, §3.3, §4.1",
+      "status" : "skip",
+      "title" : "subject_box: outside the image or without area is 400; to an offer that takes none, or missing where one is required, 422; effective echoes it"
+    },
+    {
+      "detail" : "the engine doesn't offer the Mesh profile",
+      "id" : "MESH-018",
+      "milliseconds" : 0,
+      "spec" : "Mesh §1.10, §3.3, §4.1",
+      "status" : "skip",
+      "title" : "generate_part inputs: no body is 400; a body that isn't a GLB is input_invalid; an unlisted part is 422; an opaque picture runs or is refused by background_removal"
+    },
+    {
+      "detail" : "open mode",
+      "id" : "BASE-090",
+      "milliseconds" : 0,
+      "spec" : "§5",
+      "status" : "skip",
+      "title" : "Pairing: the token is handed out once, and unpairing revokes it"
+    }
+  ],
+  "startedAt" : "2026-12-04T20:11:46Z",
+  "suite" : "MES conformance 0.1"
+}
