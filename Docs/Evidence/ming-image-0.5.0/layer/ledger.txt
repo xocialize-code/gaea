@@ -1,0 +1,2 @@
+budget 103.08 GB, charged 7.90 GB, free 95.18 GB; host 0.10 GB; 0 queued
+  com.xocialize.gaea.ming-image 0.5.0 pid 50248: declared 33.00 GB, phys_footprint 7.56 GB (peak 28.43 GB), worker says 11.27 GB, charged 7.90 GB lanes ["ming-image-layer": "int8"]

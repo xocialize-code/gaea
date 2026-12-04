@@ -1,0 +1,63 @@
+# Ming-Image plugin acceptance (AB-T-0388) 2026-12-04T20:00:21Z — Gaea 1.13.0, ming-image 0.5.0, z-image 0.2.2, source github
+host: Mac17,14 Apple M5 Max, 128 GB, macOS 27.3
+PASS  add by repo URL installs ming-image 0.5.0
+PASS  add by repo URL installs z-image 0.2.2
+PASS  image.generate offers Ming-Image Design, not a default
+PASS  image.generate naming no model still reaches Z-Image Turbo
+      cold: 47.59 s from submit to settled (launch, prepare int8, 12 steps)
+      warm: 31.61 s from submit to settled; worker run 31.513 s
+PASS  Ming-Image int8 1024² seed 42: one 1024² PNG, 12 steps, lane int8
+PASS  a warm run gives the same bytes again
+      768×512 was drawn at 1248 832
+PASS  768×512 is drawn in the 1024² bucket at 3:2, and Gaea returns the 768×512 asked
+PASS  count 2 gives two different images, seeds 7 and 8
+PASS  the negative prompt is reported ignored
+      int4: 31.63 s from submit to settled; worker run 30.945 s
+PASS  x-gaea.lane int4 runs lane int4
+      bf16: 34.47 s from submit to settled; worker run 31.893 s
+PASS  x-gaea.lane bf16 runs lane bf16
+      terse poster, seed 3: {"width":1024,"height":1024,"alpha_channel":false,"opaque":true,"min_alpha":255,"soft":0.0000,"clear":0.0000,"white":0.4581}
+PASS  a terse poster (seed 3) succeeds, with no background warning
+/Volumes/DEV_VOL1/Evidence/ming-image-0.5.0/generate/gaea-terse-0.png {"width":1024,"height":1024,"alpha_channel":false,"opaque":true,"min_alpha":255,"soft":0.0000,"clear":0.0000,"white":0.4581}
+PASS  the terse poster is opaque, α = 255 everywhere
+/Volumes/DEV_VOL1/Evidence/ming-image-0.5.0/generate/gaea-terse-0.png {"width":1024,"height":1024,"alpha_channel":false,"opaque":true,"min_alpha":255,"soft":0.0000,"clear":0.0000,"white":0.4581}
+PASS  the canvas the model left clear is white: over 20% of the frame pure (255, 255, 255)
+/Volumes/DEV_VOL1/Evidence/ming-image-0.5.0/generate/gaea-ming-0.png {"width":1024,"height":1024,"alpha_channel":false,"opaque":true,"min_alpha":255,"soft":0.0000,"clear":0.0000,"white":0.0139}
+/Volumes/DEV_VOL1/Evidence/ming-image-0.5.0/generate/gaea-wide-0.png {"width":768,"height":512,"alpha_channel":false,"opaque":true,"min_alpha":255,"soft":0.0000,"clear":0.0000,"white":0.0001}
+/Volumes/DEV_VOL1/Evidence/ming-image-0.5.0/generate/gaea-wide-1.png {"width":768,"height":512,"alpha_channel":false,"opaque":true,"min_alpha":255,"soft":0.0000,"clear":0.0000,"white":0.0012}
+/Volumes/DEV_VOL1/Evidence/ming-image-0.5.0/generate/gaea-terse-0.png {"width":1024,"height":1024,"alpha_channel":false,"opaque":true,"min_alpha":255,"soft":0.0000,"clear":0.0000,"white":0.4581}
+/Volumes/DEV_VOL1/Evidence/ming-image-0.5.0/generate/gaea-int4-0.png {"width":1024,"height":1024,"alpha_channel":false,"opaque":true,"min_alpha":255,"soft":0.0000,"clear":0.0000,"white":0.0106}
+/Volumes/DEV_VOL1/Evidence/ming-image-0.5.0/generate/gaea-bf16-0.png {"width":1024,"height":1024,"alpha_channel":false,"opaque":true,"min_alpha":255,"soft":0.0000,"clear":0.0000,"white":0.0107}
+PASS  every image of an opaque request is opaque, α = 255 everywhere (6 images)
+PASS  x-ming.background transparent: one 1024² PNG, the option in effective
+1024x1024 alphaInfo 3: 0.714 of pixels have α ≤ 12
+PASS  the PNG Gaea returns has native alpha
+768x512 alphaInfo 3: 0.742 of pixels have α ≤ 12
+PASS  a transparent 768×512, drawn larger and resized by Gaea, keeps its alpha
+PASS  an unknown background is refused
+b0530321573080c9776940dbf9f39deae64515a7a344d0fb485646f0a43780b3 50dc3e4832cceb4acd48eb188dc55f18ef175e5cdfae07fe55436a624409a562
+1024x1024: 0 of 4194304 samples differ, max 0
+PASS  int8 through Gaea is the in-process image, pixel for pixel
+PASS  ming-inproc draws 768×512 at the size the worker reported
+977e61e020ee1c65128508c115f44c9181a638fabfe304964883a378e5ef97a8 dbe2d54364dbf31407f0568eb7e76c17ac49a026b42320728a4eaf14fe947ac1
+1024x1024: 0 of 4194304 samples differ, max 0
+PASS  int4 through Gaea is the in-process image, pixel for pixel
+69bcfd399dcc9f530cea0283b7759fad63ccc199483218cbba7cc3b2a8854d01 601eadfa3e18e5e07afbc70ef042e2a80fa17cb984b9df16514b95ff4395eb3a
+1024x1024: 0 of 4194304 samples differ, max 0
+PASS  bf16 through Gaea is the in-process image, pixel for pixel
+b78669297fe55021ac237147cdc3f8c7167018de92781cd2a38c939599fcf05c a56b955ab0b0e3a4c2b19aa67b11dcc8514dca40ec7e9d6f0bbdade76d02f3dd
+1024x1024: 0 of 4194304 samples differ, max 0
+PASS  the terse poster through Gaea is the in-process image, pixel for pixel
+90d563c45a053664cc4dee8410f062a713e4612c09c5bfdc3ae331cd63215dd3 3fb14fe6bf4004fc907557adb71ab6cf22eded901a478c36f789552dc4662a17
+1024x1024: 0 of 4194304 samples differ, max 0
+PASS  transparent through Gaea is the in-process image, pixel for pixel (premultiplied)
+      scene: in-process alpha False, Gaea's warnings ['background_opaque']
+PASS  the full-bleed scene warns background_opaque exactly when the in-process image has no alpha
+c021fa00214996e0bcc21fc1bf0b94b250d4c116cc612543472427f8426f1ec4 d31df96b627ae199e2b0eca4147f0ad9e2215a190a5963f5001d902951aa04bc
+1024x1024: 0 of 4194304 samples differ, max 0
+PASS  the scene through Gaea is the in-process image, pixel for pixel
+OK
+PASS  transcript com.xocialize.gaea.ming-image-0.5.0-2026-12-04T200100Z-bdeafdd4.gpp passes validate.py
+OK
+PASS  transcript com.xocialize.gaea.z-image-0.2.2-2026-12-04T200026Z-f53dea67.gpp passes validate.py
+== 29 passed, 0 failed

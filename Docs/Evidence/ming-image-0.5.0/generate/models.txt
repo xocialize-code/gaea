@@ -1,0 +1,5 @@
+on  ming-image  Ming-Image Design  [com.xocialize.gaea.ming-image 0.5.0] lanes: int8* 32.30 GB, bf16 57.60 GB, int4 22.50 GB
+on  ming-image-layer  Ming-Image Design-Layer  [com.xocialize.gaea.ming-image 0.5.0] lanes: int8* 33.00 GB, bf16 58.20 GB, int4 23.50 GB
+on  z-image-turbo  Z-Image Turbo  [com.xocialize.gaea.z-image 0.2.2] lanes: int4* 39.90 GB, int8 43.00 GB, bf16 48.50 GB
+on  z-image  Z-Image  [com.xocialize.gaea.z-image 0.2.2] lanes: int4* 39.90 GB, int8 43.00 GB, bf16 48.50 GB
+on  z-image-nitrofusion2  NitroFusion2 (Z-Image Turbo in 1–4 steps)  [com.xocialize.gaea.z-image 0.2.2] lanes: int4* 40.30 GB, int8 43.40 GB, bf16 48.90 GB

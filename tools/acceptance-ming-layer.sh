@@ -1,6 +1,7 @@
 #!/bin/zsh
 # AB-T-0390's acceptance: MES image.decompose (Image §3.2, RFC 0004) through Gaea, served by gaea-plugin-ming-image's
-# ming-image-layer (Ming-Image 0.1 Design-Layer) installed by repo URL, on pixel-agency-normalizer's decompose route.
+# ming-image-layer installed by repo URL, on pixel-agency-normalizer's decompose route. Since the plugin's 0.5.0
+# (AB-A-0375) ming-image-layer reads Ming-Image 0.2 Design-Layer (0.1 before) and warns back_layer_translucent.
 #
 #   1. image.decompose is offered with ming-image-layer: layer_count up to 12, and composite among the outputs;
 #   2. the 1024² poster into 4 layers with the composite: 4 straight-alpha PNGs at the input's size, front-most first,
@@ -11,24 +12,34 @@
 #      runs the 512 bucket and still returns the input's size;
 #   4. refusals: layer_count 13 (422 out_of_limits), a plan contradicting layer_count (400), outputs without layers (400);
 #   5. an input with transparency: no layer is more opaque than the input anywhere;
-#   6. every recorded GPP session passes the validator.
+#   6. back_layer_translucent (0.5.0): on every decompose job here, and on the 3-layer plan at 1024 at each of
+#      PLAN_SEEDS (default "1 2 3"; seed 7 is the plan job above, the seed mlx-image saw it on), the job's warnings carry
+#      it exactly when the back-most layer Gaea returned has more than 10% of its pixels below α 0.95 (α ≤ 241), the
+#      plugin's own measure. Where the warning lands (the job's warnings, the worker's) is logged;
+#   7. every recorded GPP session passes the validator.
 #
 #   tools/acceptance-ming-layer.sh <short-work-dir> <evidence-dir>
 #
-# Needs: dist/Gaea.app (scripts/build-app.sh); PLUGIN_DIST (default ../gaea-plugin-ming-image/dist); MING_INPROC
-# (default ../gaea-plugin-ming-image/.build/release/ming-inproc).
-# REPO_FROM=github installs the published release instead of serving the dist folder through tools/release-standin.py.
+# Needs: dist/Gaea.app (scripts/build-app.sh); PLUGIN_REPO (default ../gaea-plugin-ming-image: its scripts and fixtures);
+# PLUGIN_DIST (default $PLUGIN_REPO/dist); MING_INPROC (default $PLUGIN_REPO/.build/release/ming-inproc). Relative
+# defaults are from the repo's root, so from a worktree pass them absolute. REPO_FROM=github installs the published
+# release instead of serving the dist folder through tools/release-standin.py. MODELS names a models root for Gaea and
+# ming-inproc both. GAEA_GITHUB_TOKEN, when set, is kept.
 set -uo pipefail
 cd "${0:A:h}/.."
 WORK=${1:?work dir}; OUT=${2:?evidence dir}
 APP=${APP:-dist/Gaea.app}
 GAEA="$APP/Contents/MacOS/Gaea"; CLI="$APP/Contents/Helpers/gaea"
-PLUGIN_DIST=${PLUGIN_DIST:-../gaea-plugin-ming-image/dist}
-INPROC=${MING_INPROC:-../gaea-plugin-ming-image/.build/release/ming-inproc}
-FIX=../gaea-plugin-ming-image/fixtures
+PLUGIN_REPO=${PLUGIN_REPO:-../gaea-plugin-ming-image}
+PLUGIN_DIST=${PLUGIN_DIST:-$PLUGIN_REPO/dist}
+INPROC=${MING_INPROC:-$PLUGIN_REPO/.build/release/ming-inproc}
+FIX=$PLUGIN_REPO/fixtures
+ROOT=(${MODELS:+--models-root} ${MODELS:-})
+PLAN_SEEDS=(${=PLAN_SEEDS-1 2 3})
 PLAN='Decompose this image into 3 layers. Layer 1: the words \"BLUE NOTE NIGHTS\". Layer 2: the gold saxophone. Layer 3: the deep blue background.'
 mkdir -p "$OUT"; rm -rf "$WORK"; mkdir -p "$WORK"
-PIXDIFF=$WORK/pixdiff; swiftc -O -o $PIXDIFF ../gaea-plugin-ming-image/scripts/pixdiff.swift
+PIXDIFF=$WORK/pixdiff; swiftc -O -o $PIXDIFF $PLUGIN_REPO/scripts/pixdiff.swift
+STATS=$WORK/png-alpha-stats; swiftc -O -o $STATS tools/png-alpha-stats.swift
 LOG="$OUT/acceptance.log"; : > "$LOG"
 pass=0; fail=0
 say() { print -r -- "$*" | tee -a "$LOG" }
@@ -70,12 +81,26 @@ py() { python3 -c "$1" }
 worker() { py "import json; print(json.load(open('$1'))['plan']['effective']['model_params']['x-gaea.worker']['seconds'])" }
 elapsed() { py "import time; print(round(time.time()-$1,2))" }
 now() { py 'import time; print(time.time())' }
+translucent() { # job file, its fetched dir → passes when back_layer_translucent is in the job's warnings exactly when its
+  # back-most layer has more than 10% of its pixels at α ≤ 241; logs the layer's stats and where the warning was found
+  local n back st; n=$(ls "$2"/layers-*.png | wc -l); back="$2/layers-$(( n - 1 )).png"; st=$($STATS "$back")
+  python3 - "$1" "$st" "$back" <<'PY'
+import json, sys
+j = json.load(open(sys.argv[1])); s = json.loads(sys.argv[2])
+job = [w['code'] for w in j.get('warnings', [])]
+worker = [w['code'] for w in j['plan']['effective']['model_params'].get('x-gaea.worker', {}).get('warnings', [])]
+soft = s['soft'] > 0.10
+print(f"{sys.argv[1]}: back layer {sys.argv[3]} soft {s['soft']} (translucent {soft}); job warnings {job}; worker warnings {worker}")
+sys.exit(0 if (('back_layer_translucent' in job) == soft) else 1)
+PY
+}
+fired() { py "import json; print('back_layer_translucent' in [w['code'] for w in json.load(open('$1')).get('warnings', [])])" }
 outs() { py "import json; print([(o['name'], o['width'], o['height']) for o in json.load(open('$1'))['result']['outputs']])" }
 
 VERSION=$(py "import json; print(json.load(open('$PLUGIN_DIST/manifest.json'))['version'])")
 say "# Ming-Image Design-Layer acceptance (AB-T-0390) $(date -u +%FT%TZ) — Gaea $(defaults read "${APP:A}/Contents/Info" CFBundleShortVersionString 2>/dev/null), ming-image $VERSION, source ${REPO_FROM:-stand-in}"
 say "host: $(sysctl -n hw.model) $(sysctl -n machdep.cpu.brand_string), $(( $(sysctl -n hw.memsize) / 1073741824 )) GB, macOS $(sw_vers -productVersion)"
-unset GAEA_GITHUB_TOKEN GH_TOKEN GITHUB_TOKEN
+unset GH_TOKEN GITHUB_TOKEN
 if [[ ${REPO_FROM:-} != github ]]; then
   REL=$WORK/standin/xocialize-code/gaea-plugin-ming-image/v$VERSION; mkdir -p "$REL"
   cp "$PLUGIN_DIST/ming-image-$VERSION.gaeaplugin.zip" "$PLUGIN_DIST/ming-image-$VERSION.gaeaplugin.zip.sha256" "$PLUGIN_DIST/manifest.json" "$REL/"
@@ -85,7 +110,7 @@ if [[ ${REPO_FROM:-} != github ]]; then
 fi
 
 H=$WORK/main; P=17686
-start $H $P
+start $H $P $ROOT
 export GAEA_HOME=$H
 check "add by repo URL installs ming-image $VERSION" zsh -c "$CLI plugins add https://github.com/xocialize-code/gaea-plugin-ming-image | grep -q 'Installed .* $VERSION'"
 mes "http://127.0.0.1:$P/mes/v0/operations" > "$OUT/operations.json"
@@ -110,6 +135,7 @@ assert r['effective']['layer_count'] == 4, r['effective']; assert r['provenance'
 # 3. Other sizes, a plan, draft.
 U=$(upload $P "$FIX/poster-1280x720.png")
 job $P '{"operation":"image.decompose","model":"ming-image-layer","inputs":{"image":{"upload":"'$U'"}},"params":{"layer_count":4,"seed":7}}' > "$OUT/job-wide.json"
+fetch $P "$OUT/job-wide.json" "$OUT/gaea-wide"
 say "      1280×720: worker drew $(py "import json; print(json.load(open('$OUT/job-wide.json'))['plan']['effective']['model_params']['x-gaea.worker']['effective'].get('size'))"); outputs $(outs $OUT/job-wide.json)"
 check "the 1280×720 poster gives 4 layers at 1280×720, and no composite unless asked" py "
 import json; j = json.load(open('$OUT/job-wide.json')); assert j['outcome'] == 'succeeded', j
@@ -122,6 +148,7 @@ import json; j = json.load(open('$OUT/job-plan.json')); assert j['outcome'] == '
 assert len(j['result']['outputs']) == 3 and j['result']['effective']['layer_count'] == 3, j['result']"
 U=$(upload $P "$FIX/poster-1024.png")
 job $P '{"operation":"image.decompose","model":"ming-image-layer","inputs":{"image":{"upload":"'$U'"}},"params":{"layer_count":4,"quality":"draft","seed":7}}' > "$OUT/job-draft.json"
+fetch $P "$OUT/job-draft.json" "$OUT/gaea-draft"
 say "      draft: worker run $(worker $OUT/job-draft.json) s, drew $(py "import json; print(json.load(open('$OUT/job-draft.json'))['plan']['effective']['model_params']['x-gaea.worker']['effective'].get('size'))")"
 check "quality draft runs the 512 bucket and returns the input's size" py "
 import json; j = json.load(open('$OUT/job-draft.json')); assert j['outcome'] == 'succeeded', j
@@ -145,13 +172,30 @@ U=$(upload $P "$FIX/sticker-alpha-1024.png")
 job $P '{"operation":"image.decompose","model":"ming-image-layer","inputs":{"image":{"upload":"'$U'"}},"params":{"layer_count":2,"quality":"draft","seed":7}}' > "$OUT/job-alpha.json"
 fetch $P "$OUT/job-alpha.json" "$OUT/gaea-alpha"
 say "      transparent input: warnings $(py "import json; print([w['code'] for w in json.load(open('$OUT/job-alpha.json')).get('warnings', [])])")"
-check "a transparent input's clear pixels stay clear in every layer" swift ../gaea-plugin-ming-image/scripts/alphacap.swift "$FIX/sticker-alpha-1024.png" $OUT/gaea-alpha/layers-*.png
+check "a transparent input's clear pixels stay clear in every layer" swift $PLUGIN_REPO/scripts/alphacap.swift "$FIX/sticker-alpha-1024.png" $OUT/gaea-alpha/layers-*.png
+
+# 6. back_layer_translucent (0.5.0): exactly when the back-most layer Gaea returns is partly transparent.
+for s in $PLAN_SEEDS; do
+  U=$(upload $P "$FIX/poster-1024.png")
+  t0=$(now)
+  job $P '{"operation":"image.decompose","model":"ming-image-layer","inputs":{"image":{"upload":"'$U'"},"prompt":"'$PLAN'"},"params":{"seed":'$s'}}' > "$OUT/job-plan-$s.json"
+  fetch $P "$OUT/job-plan-$s.json" "$OUT/gaea-plan-$s"
+  say "      plan seed $s: $(elapsed $t0) s; back_layer_translucent $(fired $OUT/job-plan-$s.json)"
+done
+n=0; f=0
+for j in job-4 job-wide job-plan job-draft job-alpha $PLAN_SEEDS; do
+  [[ $j == job-* ]] || j=job-plan-$j
+  d=$OUT/gaea-${j#job-}
+  check "back_layer_translucent on $j exactly when its back-most layer is partly transparent" translucent "$OUT/$j.json" "$d"
+  n=$((n+1)); [[ $(fired $OUT/$j.json) == True ]] && f=$((f+1))
+done
+say "      back_layer_translucent reached the job's warnings on $f of $n decompositions"
 
 $CLI ledger > "$OUT/ledger.txt"
 stop $P
 
 # The in-process side, after Gaea has stopped: the same request on the same lane.
-"$INPROC" --decompose "$FIX/poster-gaea-1024.png" --lane int8 --layers 4 --seed 7 --once --out-dir "$OUT/inproc-4" 2>> "$LOG" | tail -1 > "$OUT/inproc-4.json"
+"$INPROC" $ROOT --decompose "$FIX/poster-gaea-1024.png" --lane int8 --layers 4 --seed 7 --once --out-dir "$OUT/inproc-4" 2>> "$LOG" | tail -1 > "$OUT/inproc-4.json"
 for f in layers-0 layers-1 layers-2 layers-3 composite-0; do
   check "$f through Gaea is the in-process one, pixel for pixel" $PIXDIFF "$OUT/gaea-4/$f.png" "$OUT/inproc-4/$f.png"
 done
