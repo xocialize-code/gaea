@@ -23,6 +23,7 @@ server on 17630.
 |---|---|---|---|
 | Generate | [tools/acceptance-ming-image.sh](../../../tools/acceptance-ming-image.sh) | **29 passed, 0 failed** | [generate/acceptance.log](generate/acceptance.log) |
 | Decompose | [tools/acceptance-ming-layer.sh](../../../tools/acceptance-ming-layer.sh) | **22 passed, 1 failed** (the failure was the script's, below; the check by hand passes) | [layer/acceptance.log](layer/acceptance.log) |
+| Decompose, the committed script | the same, `PLAN_SEEDS=` | **20 passed, 0 failed** | [layer-rerun/acceptance.log](layer-rerun/acceptance.log) |
 | Conformance | [tools/conformance-with.sh](../../../tools/conformance-with.sh) with the G1 plugins and `gaea-plugin-ming-image` | **50 passed, 0 failed, 72 skipped**; Base 0.1 and Image 0.1 conform | [conformance/conformance-open.txt](conformance/conformance-open.txt) |
 
 Job bodies, settled jobs (`job-*.json`), ledgers and GPP transcripts (`sessions/`) are beside each log. Pictures and
@@ -34,7 +35,7 @@ The plugin and Z-Image 0.2.2 were installed from GitHub. `ming-image` is offered
 and a request naming no model still reaches Z-Image Turbo.
 
 **Pixel parity.** Every image below matched `ming-inproc` pixel for pixel, on the same weights.
-- The int8, int4 and bf16 lanes, poster at 1024², seed 42. bf16 is the first bf16 run of 0.2 anywhere: mlx-image's
+- The int8, int4 and bf16 lanes, poster at 1024², seed 42. bf16 is the first bf16 run of 0.2 that we know of: mlx-image's
   golden didn't run it.
 - The terse poster.
 - The transparent sticker.
@@ -65,7 +66,14 @@ Other facts:
 
 Times (shared GPU): cold 47.6 s from submit to settled, warm 31.6 s, int4 31.6 s, bf16 34.5 s.
 
-## Decompose (Ming-Image 0.2 Design-Layer), 22/1
+## Decompose (Ming-Image 0.2 Design-Layer), 22/1, then 20/0
+
+**Two runs.**
+- **The first** (22 passed, 1 failed) ran plan seeds 1–3 as well.
+- **The second** (20 passed, 0 failed) is the script as committed, with the alphacap path fixed and the transparent
+  input logged rather than checked. It reran everything except the extra seeds, from GitHub, 2026-12-04 20:24Z. It
+  repeated every result of the first, including `back_layer_translucent` on the seed-7 plan (1 of 4 decompositions).
+
 
 **Offer and parity.**
 - `image.decompose` offers `ming-image-layer` with `layer_count` up to 12 and `composite`.
@@ -99,18 +107,21 @@ layer Gaea returned has more than 10% of its pixels at α ≤ 241. That is the p
 | **3-layer plan, poster-1024, seed 7** | 1024 | **100%** (min α 3) | **yes** |
 | 4 layers, draft, seed 7 | 512 | 0% | no |
 | 3-layer plan, seed 1 / 2 / 3 | 1024 | 0% / 0% / 0% | no / no / no |
-| 2 layers, transparent sticker input, draft | 512 | 67.7% | yes (checked by hand, [layer/alpha-backlayer-by-hand.txt](layer/alpha-backlayer-by-hand.txt)) |
+| 2 layers, transparent sticker input, draft | 512 | 67.7% after the normalizer's cap | yes, from the worker ([layer/alpha-backlayer-by-hand.txt](layer/alpha-backlayer-by-hand.txt)) |
 
 - **Seed 7 matches mlx-image.** The plan at seed 7 is the case mlx-image saw it on over GPP (`dist/warn-check/plan.gpp`),
   and it fires through Gaea too, although the normalizer re-encodes the input.
 - **Where it lands.** In the job's top-level `warnings`, which is what a client reads, and nothing is under
   `x-gaea.worker.warnings`. No host change was needed.
 - **Seeds 1–3.** None of them fired.
-- **The transparent-input job wasn't in the script's loop** in this run; the committed script includes it.
-- **A note for mlx-image, not a Gaea defect.** On a cut-out input the warning fires because the input itself is mostly
-  clear. The plugin caps every layer's alpha at the input's (`alpha_reapplied`), so the back layer can't be opaque
-  there. The warning's advice ("another seed or draft quality") can't help: this job was already at draft, and mlx-image
-  had said the warning never fires at 512. Asked on AB-A-0375.
+- **The transparent-input job is logged, not checked.** pixel-agency-normalizer caps a decomposition's layers at the
+  input's alpha after the worker returns (`alpha_reapplied`, `Decompose.swift`). So the layer Gaea returns isn't the one
+  the worker judged, and the exact-when check doesn't apply to it.
+- **A note for mlx-image, not a Gaea defect.** On a cut-out input the worker's own back layer came back translucent
+  (the GPP transcript has the warning), presumably following the input's transparency. The normalizer then caps it at
+  the input's alpha anyway. Either way that back layer can't be opaque where the input is clear, so the warning's advice
+  ("another seed or draft quality") can't help: this job was already at draft, and mlx-image had said the warning never
+  fires at 512. Asked on AB-A-0375.
 
 ## Conformance
 

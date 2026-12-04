@@ -1,0 +1,1 @@
+{"error":{"code":"invalid_request","message":"layer_count 4 contradicts the prompt, which plans 3 layers.","param":"layer_count","request_id":"req_zx45snc92m8z"}}

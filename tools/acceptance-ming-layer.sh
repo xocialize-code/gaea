@@ -183,7 +183,10 @@ for s in $PLAN_SEEDS; do
   say "      plan seed $s: $(elapsed $t0) s; back_layer_translucent $(fired $OUT/job-plan-$s.json)"
 done
 n=0; f=0
-for j in job-4 job-wide job-plan job-draft job-alpha $PLAN_SEEDS; do
+# job-alpha isn't in the loop: the normalizer caps its layers at the input's alpha after the worker returns
+# (alpha_reapplied), and the worker judged its back layer before the cap. It is logged only.
+say "      transparent input (logged, not checked): $($STATS $OUT/gaea-alpha/layers-1.png); warned $(fired $OUT/job-alpha.json)"
+for j in job-4 job-wide job-plan job-draft $PLAN_SEEDS; do
   [[ $j == job-* ]] || j=job-plan-$j
   d=$OUT/gaea-${j#job-}
   check "back_layer_translucent on $j exactly when its back-most layer is partly transparent" translucent "$OUT/$j.json" "$d"
