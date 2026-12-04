@@ -23,7 +23,7 @@ server on 17630.
 |---|---|---|---|
 | Generate | [tools/acceptance-ming-image.sh](../../../tools/acceptance-ming-image.sh) | **29 passed, 0 failed** | [generate/acceptance.log](generate/acceptance.log) |
 | Decompose | [tools/acceptance-ming-layer.sh](../../../tools/acceptance-ming-layer.sh) | **22 passed, 1 failed** (the failure was the script's, below; the check by hand passes) | [layer/acceptance.log](layer/acceptance.log) |
-| Conformance | [tools/conformance-with.sh](../../../tools/conformance-with.sh) with the G1 plugins and `gaea-plugin-ming-image` | CONFORMANCE_RESULT | [conformance/conformance-open.txt](conformance/conformance-open.txt) |
+| Conformance | [tools/conformance-with.sh](../../../tools/conformance-with.sh) with the G1 plugins and `gaea-plugin-ming-image` | **50 passed, 0 failed, 72 skipped**; Base 0.1 and Image 0.1 conform | [conformance/conformance-open.txt](conformance/conformance-open.txt) |
 
 Job bodies, settled jobs (`job-*.json`), ledgers and GPP transcripts (`sessions/`) are beside each log. Pictures and
 in-process outputs are on `/Volumes/DEV_VOL1/Evidence/ming-image-0.5.0/`.
@@ -114,7 +114,20 @@ layer Gaea returned has more than 10% of its pixels at α ≤ 241. That is the p
 
 ## Conformance
 
-CONFORMANCE_DETAIL
+`tools/conformance-with.sh` (port 17694, because another session's Gaea held the default 17690) against a fresh Gaea
+1.13.0 on the default models store. Installed from GitHub: Z-Image 0.2.2, FLUX.2 Klein, Qwen-Image 0.2.2, Forge 0.2.3,
+the prompt enhancer 0.2.1, Mage-VL 0.1.2 and Ming-Image 0.5.0
+([conformance/plugins.txt](conformance/plugins.txt), [conformance/models.txt](conformance/models.txt)).
+
+**Result.** 50 passed, 0 failed, 72 skipped, and Base 0.1 and Image 0.1 conform. The skips are profiles and features
+none of these plugins offer: Audio, Video, Mesh, `image.locate`, streaming, and pairing in open mode.
+
+**Ming-Image's part.**
+- **Decompose ran on Ming.** `ming-image-layer` is the only `image.decompose` offer, so IMAGE-014, 015 and 016 ran on
+  0.2 Design-Layer (int8). All three pass, and 4 layers recompose to the input with a mean absolute error of 2.44/255
+  per channel (the composite's is 2.33/255).
+- **Generate didn't.** `ming-image` is named-only, so no generate test ran on it.
+- **Reruns.** None was needed: nothing failed, so no failure had to be traced to the plugin.
 
 ## Weights
 
