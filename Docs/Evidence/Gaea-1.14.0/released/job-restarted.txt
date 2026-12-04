@@ -1,0 +1,2 @@
+outcome: succeeded
+warnings: [{"code": "worker_restarted", "message": "FLUX.2 Klein's worker stopped during this job, and Gaea ran it again on a new one."}]

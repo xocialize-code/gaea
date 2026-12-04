@@ -1,0 +1,6 @@
+exclusive: free
+tenants (3):
+  gaea:ming-image-take (pid 50082) for 1h05m
+  gaea:ming-tts-plugin (pid 80816) for 1m06s
+  gaea (pid 81751) for 0s — job=job_s7z9a724cz4c3s209as7-1 model=klein-4b-base plugin=com.xocialize.gaea.flux2-klein
+gpu_quiet: no  (yes = no announced tenant; sandboxed apps do not announce)

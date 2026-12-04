@@ -11,6 +11,9 @@ Four other sessions were using the GPU, so no time here is a measurement.
 | A Klein job on the fleet's GPU lock | the same | `bridge gpu status` lists it as tenant `gaea`, keyed to the worker, with the job, model and plugin; the claim is gone after the job | [local/gpu-status-during.txt](local/gpu-status-during.txt), [local/claim.json](local/claim.json) |
 | A Klein job whose worker was killed (SIGKILL) two seconds into its run | the same | `succeeded`, warning `worker_restarted`; `gaea crashes` has the crash as `requeued` | [local/job-restarted.txt](local/job-restarted.txt) |
 
+| The GPU lock again (`tools/check-gpu-lock.sh`) | **1.14.0 as released**, from GitHub | listed as tenant `gaea` with its job, model and plugin; gone after | [released/gpu-status-during.txt](released/gpu-status-during.txt) |
+| A Klein job whose worker was killed, again | **1.14.0 as released** | `succeeded`, warning `worker_restarted` | [released/job-restarted.txt](released/job-restarted.txt) |
+
 ## What each change was checked by
 
 - **The mesh preview (AB-A-0378).** `MeshPartTests.theItemPreviewsInItsOwnColour` draws a real HairDeck item (the
