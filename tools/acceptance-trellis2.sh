@@ -26,6 +26,18 @@
 #        view gives another mesh and one out of range is refused;
 #      - with a 70 GB budget the bf16 lane doesn't fit, and Pixal3D runs on bf16-lowmem with lane_fallback.
 #   8. Every recorded GPP session passes the validator.
+#   9. Plugin 0.3.0 (mlx-trellis2-swift 0.18.0, AB-A-0382), the card-collapse gate. FLAT names a picture TRELLIS.2
+#      flattens into a card (mlx-3d's collapsing-input.png, sha256 3a397e63…, of unknown origin: passed by path, never
+#      committed), run kept whole at FLAT_SEED (42):
+#      - the job succeeds with the warning structure_reseeded, and effective carries x-trellis2.seed_used and
+#        x-trellis2.structure_retries, with seed_used = seed + retries·1,000,003, while effective.seed and
+#        provenance.seed stay the request's;
+#      - Gaea's GLB keeps the package's asset.extras.trellis2 beside its own asset.extras.mes;
+#      - the same request again gives the same GLB; a plain run at seed_used passes first time, reports nothing, and
+#        draws the same buffers; the buffers are trellis2-inproc's;
+#      - an ordinary picture (the fox) reports neither the warning nor the values.
+#      The fox cut-out at seed 42, a flat card up to 0.2.2, is reseeded too, and is no longer flat; that part needs no
+#      FLAT. Without FLAT the rest of the section is skipped, and says so. ONLY=gate runs sections 1 and 9 alone.
 #
 #   tools/acceptance-trellis2.sh <short-work-dir> <evidence-dir>
 #
@@ -119,6 +131,16 @@ assert [o['name'] for o in d['outputs']] == ['mesh', 'preview'] and d['outputs']
 mes "http://127.0.0.1:$P/mes/v0/health" > "$OUT/health-before.json"
 check "GET /health states the idle policy (900 s)" py "import json; h=json.load(open('$OUT/health-before.json')); print(h); assert h['memory']['idle_unload_s'] == 900"
 
+bufs() { # two GLBs: passes when their BIN chunks are the same bytes (Gaea rewrites only the JSON)
+  python3 - "$1" "$2" <<'PYEOF'
+import struct, sys
+def bin(f):
+    d = open(f, 'rb').read(); n = struct.unpack('<I', d[12:16])[0]; return d[20 + n + 8:].rstrip(b'\0')
+a, b = bin(sys.argv[1]), bin(sys.argv[2]); print(len(a), len(b)); assert a == b
+PYEOF
+}
+
+if [[ ${ONLY:-} != gate ]]; then
 # 2. The default request.
 mesh fox $FOX '{"seed":42,"max_faces":20000,"texture_size":512}'
 check "a request with no quality runs trellis2-512 and succeeds" py "
@@ -219,14 +241,6 @@ assert r['provenance']['model']['id'] == 'trellis2-1536' and o['texture_size'] =
 fi
 
 # 7. Plugin 0.2.0: the detail maps, unit normals, Pixal3D.
-bufs() { # two GLBs: passes when their BIN chunks are the same bytes (Gaea rewrites only the JSON)
-  python3 - "$1" "$2" <<'PYEOF'
-import struct, sys
-def bin(f):
-    d = open(f, 'rb').read(); n = struct.unpack('<I', d[12:16])[0]; return d[20 + n + 8:].rstrip(b'\0')
-a, b = bin(sys.argv[1]), bin(sys.argv[2]); print(len(a), len(b)); assert a == b
-PYEOF
-}
 check "a default mesh carries no normal or occlusion texture" glbpy $OUT/fox.glb "
 assert not any('normalTexture' in m or 'occlusionTexture' in m for m in g['materials'])"
 mesh maps $FOX '{"seed":42,"max_faces":20000,"texture_size":512}' "" '{"x-trellis2.normal_map":true,"x-trellis2.ao_map":true}'
@@ -274,8 +288,68 @@ submit '{"operation":"mesh.generate","model":"pixal3d-1024","inputs":{"image":{"
 check "a 150° field of view is refused when it arrives (4xx)" zsh -c "grep -q '^4' $OUT/refuse-fov.json.status"
 check "an unnamed request never runs Pixal3D (the default run above was trellis2-512)" py "
 import json; assert json.load(open('$OUT/job-fox.json'))['result']['provenance']['model']['id'] == 'trellis2-512'"
+fi # ONLY
+
+# 9. Plugin 0.3.0: the card-collapse gate (AB-A-0382).
+# The fox already cut out, at seed 42, was a flat card up to 0.2.2 (min/max extent 0.011); the gate redraws it. It is a
+# committed fixture, so this part runs without FLAT.
+[[ -f $OUT/job-cut.json ]] || mesh cut $CUT '{"seed":42,"max_faces":20000,"texture_size":512}'
+check "the fox cut-out at seed 42 is reseeded and says so; effective.seed stays 42" py "
+import json; j=json.load(open('$OUT/job-cut.json')); e=j['result']['effective']; gate=[x for x in j['warnings'] if x['code'] == 'structure_reseeded']
+print(gate, e.get('x-trellis2.seed_used'), e.get('x-trellis2.structure_retries'))
+n = e['x-trellis2.structure_retries']; assert len(gate) == 1 and n > 0 and e['x-trellis2.seed_used'] == 42 + n * 1000003 and e['seed'] == 42"
+check "and its mesh is no longer a card (smallest extent over largest ≥ 0.1)" glbpy $OUT/cut.glb "
+lo, hi = [1e9] * 3, [-1e9] * 3
+for m in g['meshes']:
+    for p in m['primitives']:
+        a = g['accessors'][p['attributes']['POSITION']]; lo = [min(x, y) for x, y in zip(lo, a['min'])]; hi = [max(x, y) for x, y in zip(hi, a['max'])]
+ext = [h - l for l, h in zip(lo, hi)]; print(ext); assert min(ext) / max(ext) >= 0.1"
+FLAT=${FLAT:-/Volumes/DEV_ARCHIVE/DevelopmentArchive/mlxengine-3d/DEV/TrellisDev/card-collapse/app-repro/collapsing-input.png}
+FLAT_SEED=${FLAT_SEED:-42}
+if [[ -f $FLAT ]]; then
+  FP='{"seed":'$FLAT_SEED',"max_faces":20000,"texture_size":512,"background":"keep"}'
+  mesh flat $FLAT "$FP"
+  check "a flat picture is reseeded and says so: structure_reseeded, x-trellis2.seed_used = seed + retries·1,000,003, x-trellis2.structure_retries; effective.seed and provenance.seed stay $FLAT_SEED" py "
+import json; j=json.load(open('$OUT/job-flat.json')); r=j['result']; e=r['effective']; w=e['model_params']['x-gaea.worker']['effective']
+gate=[x for x in j['warnings'] if x['code'] == 'structure_reseeded']; print(j['outcome'], gate, {k: e.get(k) for k in ('seed', 'x-trellis2.seed_used', 'x-trellis2.structure_retries')})
+assert j['outcome'] == 'succeeded' and r['provenance']['model']['id'] == 'trellis2-512' and len(gate) == 1
+n = e['x-trellis2.structure_retries']; assert n > 0 and e['x-trellis2.seed_used'] == $FLAT_SEED + n * 1000003
+assert w['x-trellis2.seed_used'] == e['x-trellis2.seed_used'] and w['x-trellis2.structure_retries'] == n
+assert e['seed'] == $FLAT_SEED and r['provenance']['seed'] == $FLAT_SEED
+assert str(e['x-trellis2.seed_used']) in gate[0]['message'] and gate[0].get('param') == 'seed'"
+  USED=$(py "import json; print(json.load(open('$OUT/job-flat.json'))['result']['effective'].get('x-trellis2.seed_used', 0))")
+  check "Gaea's GLB keeps the package's asset.extras.trellis2 beside its own asset.extras.mes" glbpy $OUT/flat.glb "
+x = g['asset']['extras']; print(x.get('trellis2'))
+assert x['trellis2']['seed_used'] == $USED and x['trellis2']['structure_gate'] == 'reseeded' and x['mes']['ai_generated'] is True"
+  mesh flat-again $FLAT "$FP"
+  check "the same request again gives the same GLB" cmp $OUT/flat.glb $OUT/flat-again.glb
+  check "and the same warning and values" py "
+import json; a, b = (json.load(open(f)) for f in ('$OUT/job-flat.json', '$OUT/job-flat-again.json'))
+k = lambda j: ([x for x in j['warnings'] if x['code'] == 'structure_reseeded'], {n: v for n, v in j['result']['effective'].items() if n.startswith('x-trellis2.')})
+print(k(a)); assert k(a) == k(b), (k(a), k(b))"
+  mesh flat-at-used $FLAT '{"seed":'$USED',"max_faces":20000,"texture_size":512,"background":"keep"}'
+  check "a plain run at seed $USED passes first time: no warning, no values" py "
+import json; j=json.load(open('$OUT/job-flat-at-used.json')); e=j['result']['effective']; print(j['outcome'], [x['code'] for x in j['warnings']])
+assert j['outcome'] == 'succeeded' and not any(x['code'] == 'structure_reseeded' for x in j['warnings'])
+assert not any(k.startswith('x-trellis2.s') for k in e) and e['seed'] == $USED"
+  check "and draws the reseeded run's buffers, byte for byte" bufs $OUT/flat.glb $OUT/flat-at-used.glb
+  if [[ -x $INPROC ]]; then
+    $INPROC --image $FLAT --tier 512 --seed $FLAT_SEED --faces 20000 --texture-size 512 --background keep --models-root "$MODELS" --out $OUT/inproc-flat.glb > $OUT/inproc-flat.json 2>> $LOG
+    check "trellis2-inproc reads the same seed_used from its GLB" py "import json; assert json.load(open('$OUT/inproc-flat.json'))['seed_used'] == $USED"
+    check "and the reseeded buffers are trellis2-inproc's, byte for byte" bufs $OUT/flat.glb $OUT/inproc-flat.glb
+  fi
+  [[ -f $OUT/job-fox.json ]] || mesh fox $FOX '{"seed":42,"max_faces":20000,"texture_size":512}'
+  check "an ordinary picture (the fox) reports neither the warning nor the values" py "
+import json; j=json.load(open('$OUT/job-fox.json')); e=j['result']['effective']; w=e['model_params']['x-gaea.worker']['effective']
+assert j['outcome'] == 'succeeded' and not any(x['code'] == 'structure_reseeded' for x in j['warnings'])
+assert not any(k.startswith('x-trellis2.s') for k in list(e) + list(w)), e"
+  check "and its GLB has no asset.extras.trellis2" glbpy $OUT/fox.glb "assert 'trellis2' not in g['asset'].get('extras', {})"
+else
+  say "SKIP  9. the card-collapse gate: no flat picture at $FLAT (set FLAT)"
+fi
 stop $P
 mkdir -p "$OUT/sessions"; cp $H/Logs/sessions/*.gpp "$OUT/sessions/" 2>/dev/null
+if [[ ${ONLY:-} != gate ]]; then
 # A 70 GB budget: Pixal3D's bf16 lane (71.3 GB) doesn't fit, its bf16-lowmem lane (60.3 GB) does.
 H3=$WORK/mid; P3=17679
 start $H3 $P3 --budget-bytes 70000000000
@@ -288,6 +362,7 @@ assert j['outcome'] == 'succeeded' and w['lane'] == 'bf16-lowmem' and any(x['cod
 check "and gives the bf16 lane's buffers" bufs $OUT/pixal.glb $OUT/pixal-70.glb
 stop $P3
 cp $H3/Logs/sessions/*.gpp "$OUT/sessions/" 2>/dev/null
+fi # ONLY
 for s in $OUT/sessions/*.gpp; do check "transcript $(basename $s) passes validate.py" python3 tools/validate.py --transcript "$s"; done
 [[ -n ${STANDIN:-} ]] && kill $STANDIN 2>/dev/null
 say "== $pass passed, $fail failed"

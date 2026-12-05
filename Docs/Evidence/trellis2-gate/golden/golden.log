@@ -1,0 +1,83 @@
+# TRELLIS.2 golden check 2026-12-05T04:24:17Z: com.xocialize.gaea.trellis2 0.3.0
+[Prewarm] trellis2-512: paged 8 file(s) / 11.0 GB into cache in 0.4s
+      remove: over GPP ran in 59.15 s; in-process {"background":"remove","faces":20000,"faces_made":19888,"lane":"bf16","max_rss_gb":11.583389695999999,"model":"trellis2-512","prepare_s":1.006719417,"run_s":31.958033540999999,"seed":42,"texture_size":512,"vertices":26267}
+PASS  remove: the same GLB, sha256 395856e46a48186f…, v2 chunks=JSON,BIN texture=512 faces=19888
+PASS  remove: no structure_reseeded, no x-trellis2.seed_used
+PASS  remove: byte for byte the earlier release's (/Volumes/DEV_VOL1/Evidence/plugin-birefnet-0.4.3/trellis2/golden)
+[Prewarm] trellis2-512: paged 8 file(s) / 11.0 GB into cache in 0.4s
+      cutout: over GPP ran in 60.56 s; in-process {"background":"alpha","faces":20000,"faces_made":18238,"lane":"bf16","max_rss_gb":11.554308096,"model":"trellis2-512","prepare_s":1.012810459,"run_s":60.341858791,"seed":42,"seed_used":2000048,"structure_gate":"reseeded","structure_retries":2,"texture_size":512,"vertices":10192}
+PASS  cutout: the same GLB, sha256 80d4cc2523877409…, v2 chunks=JSON,BIN texture=512 faces=18238
+  message: The first structure TRELLIS.2 512 drew at seed 42 came out flat (a zero-thickness card), so the mesh was drawn at the derived seed 2000048, after 2 retries. The same request gives the same mesh; seed 42 stays its reproduction key.
+PASS  cutout: reseeded and reported (structure_reseeded seed=42 seed_used=2000048 retries=2), in-process the same
+PASS  cutout: no longer flat: min/max extent 0.8248, where the earlier release's was 0.0110
+[Prewarm] trellis2-512: paged 8 file(s) / 11.0 GB into cache in 0.4s
+      keep: over GPP ran in 38.74 s; in-process {"background":"keep","faces":20000,"faces_made":19800,"lane":"bf16","max_rss_gb":11.555061759999999,"model":"trellis2-512","prepare_s":1.12010575,"run_s":39.835177375000001,"seed":42,"texture_size":512,"vertices":45478}
+PASS  keep: the same GLB, sha256 ba2b262d35735be1…, v2 chunks=JSON,BIN texture=512 faces=19800
+PASS  keep: no structure_reseeded, no x-trellis2.seed_used
+PASS  keep: byte for byte the earlier release's (/Volumes/DEV_VOL1/Evidence/plugin-birefnet-0.4.3/trellis2/golden)
+[Prewarm] trellis2-512: paged 8 file(s) / 11.0 GB into cache in 0.5s
+      seed7: over GPP ran in 37.97 s; in-process {"background":"remove","faces":60000,"faces_made":59174,"lane":"bf16","max_rss_gb":11.571494912,"model":"trellis2-512","prepare_s":1.119222417,"run_s":38.003493833,"seed":7,"texture_size":1024,"vertices":65407}
+PASS  seed7: the same GLB, sha256 9400d94dfd0b26b6…, v2 chunks=JSON,BIN texture=1024 faces=59174
+PASS  seed7: no structure_reseeded, no x-trellis2.seed_used
+PASS  seed7: byte for byte the earlier release's (/Volumes/DEV_VOL1/Evidence/plugin-birefnet-0.4.3/trellis2/golden)
+[Prewarm] trellis2-512: paged 8 file(s) / 11.0 GB into cache in 0.4s
+      maps: over GPP ran in 35.60 s; in-process {"background":"remove","faces":20000,"faces_made":19888,"lane":"bf16","max_rss_gb":11.568283648,"model":"trellis2-512","prepare_s":1.1127715410000001,"run_s":33.999429333999998,"seed":42,"texture_size":512,"vertices":26267}
+PASS  maps: the same GLB, sha256 a3bf8beb6a37456d…, v2 chunks=JSON,BIN texture=512 faces=19888
+PASS  maps: no structure_reseeded, no x-trellis2.seed_used
+PASS  maps: byte for byte the earlier release's (/Volumes/DEV_VOL1/Evidence/plugin-birefnet-0.4.3/trellis2/golden)
+PASS  maps: the materials carry a normal and an occlusion texture, and the mesh TANGENT
+PASS  remove: without the options, neither map is written
+[Prewarm] pixal3d-1024: paged 10 file(s) / 14.3 GB into cache in 3.5s
+      pixal3d-bf16: over GPP ran in 152.44 s; in-process {"background":"remove","faces":60000,"faces_made":56108,"lane":"bf16","max_rss_gb":14.88453632,"model":"pixal3d-1024","prepare_s":4.0735132920000003,"run_s":151.255458291,"seed":42,"texture_size":1024,"vertices":49087}
+PASS  pixal3d-bf16: the same GLB, sha256 fa6e4c4e4b1ec8db…, v2 chunks=JSON,BIN texture=1024 faces=56108
+PASS  pixal3d-bf16: no structure_reseeded, no x-trellis2.seed_used
+PASS  pixal3d-bf16: byte for byte the earlier release's (/Volumes/DEV_VOL1/Evidence/plugin-birefnet-0.4.3/trellis2/golden)
+[Prewarm] pixal3d-1024: paged 10 file(s) / 14.3 GB into cache in 0.7s
+      pixal3d-lowmem: over GPP ran in 174.39 s; in-process {"background":"remove","faces":60000,"faces_made":56108,"lane":"bf16-lowmem","max_rss_gb":17.656954880000001,"model":"pixal3d-1024","prepare_s":1.64261875,"run_s":169.022192375,"seed":42,"texture_size":1024,"vertices":49087}
+PASS  pixal3d-lowmem: the same GLB, sha256 fa6e4c4e4b1ec8db…, v2 chunks=JSON,BIN texture=1024 faces=56108
+PASS  pixal3d-lowmem: no structure_reseeded, no x-trellis2.seed_used
+PASS  pixal3d-lowmem: byte for byte the earlier release's (/Volumes/DEV_VOL1/Evidence/plugin-birefnet-0.4.3/trellis2/golden)
+PASS  pixal3d: the bf16-lowmem lane's GLB is the bf16 lane's, byte for byte
+[Prewarm] pixal3d-1024: paged 10 file(s) / 14.3 GB into cache in 0.6s
+      pixal3d-fov49: over GPP ran in 206.11 s; in-process {"background":"remove","faces":60000,"faces_made":55940,"lane":"bf16","max_rss_gb":14.885388288,"model":"pixal3d-1024","prepare_s":1.4533398749999999,"run_s":132.505248583,"seed":42,"texture_size":1024,"vertices":47515}
+PASS  pixal3d-fov49: the same GLB, sha256 686173612e7f8159…, v2 chunks=JSON,BIN texture=1024 faces=55940
+PASS  pixal3d-fov49: no structure_reseeded, no x-trellis2.seed_used
+PASS  pixal3d-fov49: byte for byte the earlier release's (/Volumes/DEV_VOL1/Evidence/plugin-birefnet-0.4.3/trellis2/golden)
+PASS  pixal3d: a 49° field of view gives another mesh than 20°
+[Prewarm] trellis2-512: paged 8 file(s) / 11.0 GB into cache in 0.4s
+      flat: over GPP ran in 51.99 s; in-process {"background":"keep","faces":20000,"faces_made":19650,"lane":"bf16","max_rss_gb":11.557814272,"model":"trellis2-512","prepare_s":1.0854444160000001,"run_s":51.945830125000001,"seed":42,"seed_used":1000045,"structure_gate":"reseeded","structure_retries":1,"texture_size":512,"vertices":30682}
+PASS  flat: the same GLB, sha256 04693393eafcbc11…, v2 chunks=JSON,BIN texture=512 faces=19650
+  message: The first structure TRELLIS.2 512 drew at seed 42 came out flat (a zero-thickness card), so the mesh was drawn at the derived seed 1000045, after 1 retry. The same request gives the same mesh; seed 42 stays its reproduction key.
+      flat: structure_reseeded seed=42 seed_used=1000045 retries=1
+PASS  flat: reseeded and reported: the warning, seed_used 1000045 = 42 + 1·1,000,003, effective.seed 42
+PASS  flat: the mesh is volumetric: min/max extent 0.3587
+PASS  flat: in-process reads the same seed_used and retries from its GLB
+PASS  flat: the GLB records the reseed in asset.extras.trellis2
+PASS  flat: the same request again gives the same GLB and the same report
+[Prewarm] trellis2-512: paged 8 file(s) / 11.0 GB into cache in 0.4s
+      flat-at-used: over GPP ran in 34.34 s; in-process {"background":"keep","faces":20000,"faces_made":19650,"lane":"bf16","max_rss_gb":11.557945344,"model":"trellis2-512","prepare_s":0.97517366599999999,"run_s":32.598177749999998,"seed":1000045,"texture_size":512,"vertices":30682}
+PASS  flat-at-used: the same GLB, sha256 cdbddf6dbcfc09ec…, v2 chunks=JSON,BIN texture=512 faces=19650
+PASS  flat: a plain run at seed 1000045 passes first time and gives the reseeded run's BIN chunk
+OK
+PASS  cutout.gpp passes validate.py
+OK
+PASS  flat-again.gpp passes validate.py
+OK
+PASS  flat-at-used.gpp passes validate.py
+OK
+PASS  flat.gpp passes validate.py
+OK
+PASS  keep.gpp passes validate.py
+OK
+PASS  maps.gpp passes validate.py
+OK
+PASS  pixal3d-bf16.gpp passes validate.py
+OK
+PASS  pixal3d-fov49.gpp passes validate.py
+OK
+PASS  pixal3d-lowmem.gpp passes validate.py
+OK
+PASS  remove.gpp passes validate.py
+OK
+PASS  seed7.gpp passes validate.py
+== 47 passed, 0 failed
