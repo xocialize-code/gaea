@@ -1,0 +1,17 @@
+~ .engine.contract: "1.66.0" -> "1.67.0"
+~ .engine.version: "0.82.1" -> "0.83.0"
+~ .models[sensenova-u1].lanes[int8].resolved.contractVersion.minor: 66 -> 67
+~ .models[sensenova-u1].lanes[bf16].resolved.contractVersion.minor: 66 -> 67
+~ .models[sensenova-u1].package.contractVersion.minor: 66 -> 67
+~ .models[sensenova-u1-fast].lanes[int8].resolved.contractVersion.minor: 66 -> 67
+~ .models[sensenova-u1-fast].lanes[int4].resolved.contractVersion.minor: 66 -> 67
+~ .models[sensenova-u1-fast].package.contractVersion.minor: 66 -> 67
+~ .models[sensenova-u1-fast-v1].lanes[int8].resolved.contractVersion.minor: 66 -> 67
+~ .models[sensenova-u1-fast-v1].lanes[int4].resolved.contractVersion.minor: 66 -> 67
+~ .models[sensenova-u1-fast-v1].package.contractVersion.minor: 66 -> 67
+~ .models[sensenova-u1-tailsteer].lanes[int8].resolved.contractVersion.minor: 66 -> 67
+~ .models[sensenova-u1-tailsteer].package.contractVersion.minor: 66 -> 67
++ .models[sensenova-u1.6-turbo] (new, 4616 bytes)
++ .offers('sensenova-u1.6-turbo', 'image.generate') (new)
++ .offers('sensenova-u1.6-turbo', 'image.edit') (new)
+~ .version: "0.2.1" -> "0.3.0"

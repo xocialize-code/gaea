@@ -1,0 +1,9 @@
+on  klein-4b  FLUX.2 Klein 4B  [com.xocialize.gaea.flux2-klein 0.5.0] lanes: bf16* 25.90 GB, int8 22.70 GB, int4 20.50 GB
+on  klein-4b-base  FLUX.2 Klein 4B Base  [com.xocialize.gaea.flux2-klein 0.5.0] lanes: bf16* 27.10 GB, int8 23.90 GB, int4 21.70 GB
+on  klein-4b-rdm  FLUX.2 Klein 4B 1-step (RDM)  [com.xocialize.gaea.flux2-klein 0.5.0] lanes: bf16* 25.90 GB, int8 22.70 GB, int4 20.50 GB
+on  klein-4b-bonsai  Bonsai Image Ternary 4B (Klein 4B)  [com.xocialize.gaea.flux2-klein 0.5.0] lanes: ternary* 8.00 GB
+on  sensenova-u1  SenseNova-U1.5  [com.xocialize.gaea.sensenova 0.3.0] lanes: int8* 24.70 GB, bf16 39.50 GB
+on  sensenova-u1-fast  SenseNova-U1.5 8-step  [com.xocialize.gaea.sensenova 0.3.0] lanes: int8* 24.70 GB, int4 16.70 GB
+on  sensenova-u1-fast-v1  SenseNova-U1.5 8-step (V1 adapter)  [com.xocialize.gaea.sensenova 0.3.0] lanes: int8* 24.70 GB, int4 16.70 GB  (weights not under the models root: mlx-community/SenseNova-U1.5-8B-MoT-8step-8bit; the first job downloads them, or gaea plugins warm com.xocialize.gaea.sensenova)
+on  sensenova-u1-tailsteer  SenseNova-U1.5 TailSteer 8-step  [com.xocialize.gaea.sensenova 0.3.0] lanes: int8* 24.70 GB
+on  sensenova-u1.6-turbo  SenseNova-U1.6 4-step  [com.xocialize.gaea.sensenova 0.3.0] lanes: int8* 24.70 GB, int4 16.70 GB

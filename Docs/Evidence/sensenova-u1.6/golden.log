@@ -1,0 +1,46 @@
+# SenseNova golden check 2026-12-05T03:44:48Z: com.xocialize.gaea.sensenova 0.3.0
+      fast: over GPP ran in 8.45 s; in-process {"cold_s":12.871801417,"guidance":1,"height":512,"lane":"int8","model":"sensenova-u1-fast","prepare_s":1.434356583,"references":0,"run1_s":11.415818124999999,"seed":42,"size_snapped":false,"steps":8,"think":false,"width":512}
+PASS  fast: the same PNG, sha256 95ff940e7ca0b178…, 512x512
+      tail: over GPP ran in 5.32 s; in-process {"cold_s":6.7375172499999998,"guidance":1,"height":768,"lane":"int8","model":"sensenova-u1-tailsteer","prepare_s":1.3712680420000001,"references":0,"run1_s":5.3444226659999998,"seed":42,"size_snapped":false,"steps":8,"think":false,"width":768}
+PASS  tail: the same PNG, sha256 21497be09757ad51…, 768x768
+      tail-edit1: over GPP ran in 6.07 s; in-process {"cold_s":7.344023,"guidance":1,"height":768,"lane":"int8","model":"sensenova-u1-tailsteer","prepare_s":1.134164875,"references":1,"run1_s":6.1883011249999997,"seed":42,"size_snapped":false,"steps":8,"think":false,"width":768}
+PASS  tail-edit1: the same PNG, sha256 ae62105f29b13f9d…, 768x768
+      tail-edit2: over GPP ran in 6.15 s; in-process {"cold_s":7.2743881249999998,"guidance":1,"height":768,"lane":"int8","model":"sensenova-u1-tailsteer","prepare_s":1.1608193330000001,"references":1,"run1_s":6.0917152919999999,"seed":42,"size_snapped":false,"steps":8,"think":false,"width":768}
+PASS  tail-edit2: the same PNG, sha256 d0ae286996496777…, 768x768
+      fast-edit1: over GPP ran in 5.72 s; in-process {"cold_s":7.0847376669999997,"guidance":1,"height":768,"lane":"int8","model":"sensenova-u1-fast","prepare_s":1.1468606669999999,"references":1,"run1_s":5.9225910410000004,"seed":42,"size_snapped":false,"steps":8,"think":false,"width":768}
+PASS  fast-edit1: the same PNG, sha256 55a83afc66c07304…, 768x768
+PASS  the TailSteer edit is another picture than sensenova-u1-fast's of the same input and seed
+      u16: over GPP ran in 1.82 s; in-process {"cold_s":2.9472183329999999,"guidance":1,"height":512,"lane":"int8","model":"sensenova-u1.6-turbo","prepare_s":1.197473958,"references":0,"run1_s":1.736998166,"seed":42,"size_snapped":false,"steps":4,"think":false,"width":512}
+PASS  u16: the same PNG, sha256 091cf4a0fca49cac…, 512x512
+      u16-edit: over GPP ran in 2.09 s; in-process {"cold_s":3.2528654169999998,"guidance":1,"height":512,"lane":"int8","model":"sensenova-u1.6-turbo","prepare_s":1.189952583,"references":1,"run1_s":2.0500308330000001,"seed":42,"size_snapped":false,"steps":4,"think":false,"width":512}
+PASS  u16-edit: the same PNG, sha256 d093acc439065004…, 512x512
+      u16-int4: over GPP ran in 2.20 s; in-process {"cold_s":3.1257020839999998,"guidance":1,"height":512,"lane":"int4","model":"sensenova-u1.6-turbo","prepare_s":0.856214166,"references":0,"run1_s":2.2547270419999998,"seed":42,"size_snapped":false,"steps":4,"think":false,"width":512}
+PASS  u16-int4: the same PNG, sha256 d5ebeb52892a89de…, 512x512
+      u16-int4-edit: over GPP ran in 1.98 s; in-process {"cold_s":2.9879922089999997,"guidance":1,"height":512,"lane":"int4","model":"sensenova-u1.6-turbo","prepare_s":0.86140091600000002,"references":1,"run1_s":2.1142045409999999,"seed":42,"size_snapped":false,"steps":4,"think":false,"width":512}
+PASS  u16-int4-edit: the same PNG, sha256 4e5f7029e888fcd9…, 512x512
+PASS  u16 ran 4 steps (in-process, and the worker's effective)
+PASS  u16-edit ran 4 steps (in-process, and the worker's effective)
+PASS  u16-int4 ran 4 steps (in-process, and the worker's effective)
+PASS  u16-int4-edit ran 4 steps (in-process, and the worker's effective)
+PASS  sensenova-u1.6-turbo's picture is another than sensenova-u1-fast's of the same prompt and seed
+PASS  the U1.6 int4 picture is another than int8's: each lane is its own artifact
+PASS  the U1.6 int4 edit is another than int8's
+OK
+PASS  fast-edit1.gpp passes validate.py
+OK
+PASS  fast.gpp passes validate.py
+OK
+PASS  tail-edit1.gpp passes validate.py
+OK
+PASS  tail-edit2.gpp passes validate.py
+OK
+PASS  tail.gpp passes validate.py
+OK
+PASS  u16-edit.gpp passes validate.py
+OK
+PASS  u16-int4-edit.gpp passes validate.py
+OK
+PASS  u16-int4.gpp passes validate.py
+OK
+PASS  u16.gpp passes validate.py
+== 26 passed, 0 failed

@@ -1,0 +1,63 @@
+# SenseNova-U1.6 4-step acceptance 2026-12-05T04:09:04Z: Gaea 1.14.0, sensenova 0.3.0 from GitHub
+host: Mac17,14 Apple M5 Max, 128 GB, macOS 27.3
+PASS  add gaea-plugin-flux2-klein (the default image.generate) by repo URL
+PASS  add sensenova 0.3.0 by repo URL
+      on  klein-4b  FLUX.2 Klein 4B  [com.xocialize.gaea.flux2-klein 0.5.0] lanes: bf16* 25.90 GB, int8 22.70 GB, int4 20.50 GB
+      on  klein-4b-base  FLUX.2 Klein 4B Base  [com.xocialize.gaea.flux2-klein 0.5.0] lanes: bf16* 27.10 GB, int8 23.90 GB, int4 21.70 GB
+      on  klein-4b-rdm  FLUX.2 Klein 4B 1-step (RDM)  [com.xocialize.gaea.flux2-klein 0.5.0] lanes: bf16* 25.90 GB, int8 22.70 GB, int4 20.50 GB
+      on  klein-4b-bonsai  Bonsai Image Ternary 4B (Klein 4B)  [com.xocialize.gaea.flux2-klein 0.5.0] lanes: ternary* 8.00 GB
+      on  sensenova-u1  SenseNova-U1.5  [com.xocialize.gaea.sensenova 0.3.0] lanes: int8* 24.70 GB, bf16 39.50 GB
+      on  sensenova-u1-fast  SenseNova-U1.5 8-step  [com.xocialize.gaea.sensenova 0.3.0] lanes: int8* 24.70 GB, int4 16.70 GB
+      on  sensenova-u1-fast-v1  SenseNova-U1.5 8-step (V1 adapter)  [com.xocialize.gaea.sensenova 0.3.0] lanes: int8* 24.70 GB, int4 16.70 GB  (weights not under the models root: mlx-community/SenseNova-U1.5-8B-MoT-8step-8bit; the first job downloads them, or gaea plugins warm com.xocialize.gaea.sensenova)
+      on  sensenova-u1-tailsteer  SenseNova-U1.5 TailSteer 8-step  [com.xocialize.gaea.sensenova 0.3.0] lanes: int8* 24.70 GB
+      on  sensenova-u1.6-turbo  SenseNova-U1.6 4-step  [com.xocialize.gaea.sensenova 0.3.0] lanes: int8* 24.70 GB, int4 16.70 GB
+PASS  gaea models finds U1.6's weights under the models root
+PASS  U1.6 has two lanes, int8 and int4, and no bf16
+image.generate {'id': 'sensenova-u1.6-turbo', 'license': {'commercial_use': True, 'spdx': 'Apache-2.0', 'terms_url': 'https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT'}, 'memory_class': 'large', 'named_only': True, 'port_license': 'MIT', 'quality_tiers': ['standard'], 'speed_class': 'fast', 'title': 'SenseNova-U1.6 4-step'}
+image.generate defaults: ['klein-4b-rdm']
+image.edit {'id': 'sensenova-u1.6-turbo', 'license': {'commercial_use': True, 'spdx': 'Apache-2.0', 'terms_url': 'https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT'}, 'memory_class': 'large', 'named_only': True, 'port_license': 'MIT', 'quality_tiers': ['standard'], 'speed_class': 'fast', 'title': 'SenseNova-U1.6 4-step'}
+image.edit defaults: ['klein-4b']
+PASS  image.generate and image.edit offer U1.6 by name only and never as a default, Apache-2.0 with U1.6's terms page, beside the four U1.5 models
+      default: succeeded klein-4b-base bf16 75.383 [] 
+klein-4b-base
+PASS  image.generate naming no model runs FLUX.2 Klein, not a SenseNova model
+      u16: succeeded sensenova-u1.6-turbo int8 7.058 [] 
+int8 {'count': 1, 'seed': 42, 'size': {'height': 768, 'width': 768}, 'x-sensenova.steps': 4}
+PASS  U1.6 by name draws 768² in four steps without CFG on its default lane, int8
+PASS  the picture is 768×768
+      u16-int4: succeeded sensenova-u1.6-turbo int4 3.328 [] 
+int4 {'count': 1, 'seed': 42, 'size': {'height': 768, 'width': 768}, 'x-sensenova.steps': 4}
+PASS  U1.6 by name on int4 (x-gaea.lane) draws 768² in four steps
+      fast768: succeeded sensenova-u1-fast int8 15.036 [] 
+PASS  the int4 picture is another than int8's: each lane is its own artifact
+PASS  U1.6's picture is another than sensenova-u1-fast's of the same prompt and seed
+      photo: 0001-01.png 1024x672
+      u16-edit: succeeded sensenova-u1.6-turbo int8 11.211 [] 
+int8 {'seed': 42, 'size': {'height': 672, 'width': 1024}, 'x-sensenova.steps': 4}
+PASS  U1.6 edits the photo by name at its size (1024x672) in four steps on int8
+      u16-edit-int4: succeeded sensenova-u1.6-turbo int4 5.604 [] 
+int4 {'seed': 42, 'size': {'height': 672, 'width': 1024}, 'x-sensenova.steps': 4}
+PASS  U1.6 edits the photo by name on int4 at its size
+/Volumes/DEV_VOL1/Evidence/sensenova-u1.6/acceptance/u16-edit.png mean abs change 8.549238901289682
+/Volumes/DEV_VOL1/Evidence/sensenova-u1.6/acceptance/u16-edit-int4.png mean abs change 8.93545629107763
+PASS  each edit changed the photo
+      ignore: succeeded sensenova-u1.6-turbo int8 6.505 ['negative_prompt_ignored'] 
+succeeded ['negative_prompt_ignored'] None
+PASS  a negative prompt is reported ignored, and think mode, which its offer doesn't list, isn't run
+      fast: succeeded sensenova-u1-fast int8 4.557 [] 
+(768, 768, 3) (768, 768, 3) differing pixels 0
+PASS  U1.6 int8's picture is sensenova-inproc's, pixel for pixel
+(768, 768, 3) (768, 768, 3) differing pixels 0
+PASS  U1.6 int4's picture is sensenova-inproc's, pixel for pixel
+(672, 1024, 3) (672, 1024, 3) differing pixels 0
+PASS  U1.6 int8's edit is sensenova-inproc's edit of the same photo, pixel for pixel
+(672, 1024, 3) (672, 1024, 3) differing pixels 0
+PASS  U1.6 int4's edit is sensenova-inproc's edit of the same photo, pixel for pixel
+(512, 512, 3) (512, 512, 3) differing pixels 0
+PASS  sensenova-u1-fast by name is still sensenova-inproc's, pixel for pixel
+      in-process: {"cold_s":6.2695277919999999,"guidance":1,"height":768,"lane":"int8","model":"sensenova-u1.6-turbo","prepare_s":3.237637833,"references":0,"run1_s":2.997615916,"seed":42,"size_snapped":false,"steps":4,"think":false,"width":768}
+OK
+PASS  transcript com.xocialize.gaea.flux2-klein-0.5.0-2026-12-05T040909Z-05fbd333.gpp passes validate.py
+OK
+PASS  transcript com.xocialize.gaea.sensenova-0.3.0-2026-12-05T041028Z-12acf202.gpp passes validate.py
+== 22 passed, 0 failed
