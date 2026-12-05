@@ -53,6 +53,9 @@ struct SettingsView: View {
     let host: GaeaHost
     @State private var root = ""
     @State private var error: String?
+    @State private var origins: [String] = []
+    @State private var newOrigin = ""
+    @State private var originError: String?
 
     var body: some View {
         Form {
@@ -72,9 +75,46 @@ struct SettingsView: View {
                     Text(error).font(.callout).foregroundStyle(.red)
                 }
             }
+            Section("Browser origins") {
+                ForEach(origins, id: \.self) { origin in
+                    HStack {
+                        Text(origin).textSelection(.enabled)
+                        Spacer()
+                        Button("Remove", role: .destructive) { changeOrigins(remove: origin) }
+                    }
+                }
+                HStack {
+                    TextField("Origin", text: $newOrigin, prompt: Text("https://example.com"))
+                        .onSubmit { changeOrigins(add: newOrigin) }
+                    Button("Add") { changeOrigins(add: newOrigin) }
+                        .disabled(newOrigin.trimmingCharacters(in: .whitespaces).isEmpty)
+                }
+                Text("Web pages from these origins may call this server's MES API. None by default, so every page is "
+                     + "refused; native apps aren't affected. Give each origin exactly, as scheme://host[:port].")
+                    .font(.callout).foregroundStyle(.secondary)
+                if Set(origins).union(host.options.allowedOrigins) != host.servingOrigins {
+                    Text("Changes apply from Gaea's next launch.").font(.callout).foregroundStyle(.orange)
+                }
+                if let originError {
+                    Text(originError).font(.callout).foregroundStyle(.red)
+                }
+            }
         }
         .formStyle(.grouped)
-        .task { root = await host.scheduler.modelsRoot.path }
+        .task {
+            root = await host.scheduler.modelsRoot.path
+            origins = AllowedOrigins.stored(host.database)
+        }
+    }
+
+    private func changeOrigins(add: String? = nil, remove: String? = nil) {
+        do {
+            origins = try AllowedOrigins.change(host.database, add: add, remove: remove)
+            originError = nil
+            if add != nil { newOrigin = "" }
+        } catch {
+            originError = "\(error)"
+        }
     }
 
     private func choose() {

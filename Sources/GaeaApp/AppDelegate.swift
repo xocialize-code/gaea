@@ -287,10 +287,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 print("wrote \(file.path)")
             }
         }
-        // Gaea's own Settings: the adapters tab (GPP-1 §4.8) and the updates tab (G-24).
+        // Gaea's own Settings: the general tab (the models folder, browser origins), the adapters tab (GPP-1 §4.8) and the updates tab (G-24).
         if let host {
             await host.updater.check()
-            let tabs: [(String, AnyView)] = [("adapters", AnyView(AdaptersView(host: host))), ("updates", AnyView(UpdatesView(host: host)))]
+            let tabs: [(String, AnyView)] = [("general", AnyView(SettingsView(host: host))), ("adapters", AnyView(AdaptersView(host: host))), ("updates", AnyView(UpdatesView(host: host)))]
             for (tab, content) in tabs {
                 for appearance in [NSAppearance.Name.aqua, .darkAqua] {
                     let view = NSHostingView(rootView: content.frame(width: 720, height: 760)

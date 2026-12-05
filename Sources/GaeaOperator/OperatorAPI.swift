@@ -63,6 +63,8 @@ public enum OperatorAPI {
         case modelsLimit = "models.limit"
         /// The memory budget: `gb` sets it (a number of GB, or `default` for three quarters of memory), none reads it.
         case budget
+        /// The browser origins allowed to call MES (AB-A-0384, Base §3.2): `add` or `remove` one, none reads them.
+        case origins
         /// Adapters (LoRAs), shipped by plugins or added by the operator (GPP-1 §4.8).
         case adaptersList = "adapters.list"
         /// `url` a Hugging Face repo, `model` the model it's for; optional `file`, `id`, `title`, `trigger`, `format`,

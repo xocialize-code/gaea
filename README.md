@@ -169,6 +169,18 @@ Gaea runs one GPU job at a time across all its plugins, and it keeps workers war
   go when the job ends. With one job at a time, that is never more than the job Gaea admitted. `GAEA_UNWIRED=1` in
   Gaea's environment turns it off.
 
+### Web pages
+
+Gaea refuses every request from a web page by default: a page's request carries an `Origin` header, and MES only
+accepts origins on the server's list (Base §3.2), which starts empty. Native apps send no `Origin` and aren't affected.
+
+- **Allowing one:** `gaea origins add <origin>`, or Settings → General → Browser origins. Give the origin exactly as
+  the browser sends it, `scheme://host[:port]` (http or https, no path), for example `http://127.0.0.1:5185`.
+  Wildcards and `null` are refused. `gaea origins` lists them and `gaea origins remove <origin>` takes one off.
+- **For one launch:** `--allow-origin <origin>` (repeatable) adds an origin without keeping it.
+- **When it applies:** from Gaea's next launch. `gaea origins` says when what this launch serves differs from the list.
+- **What it costs:** any page from an allowed origin can run jobs on this server. Add only pages you run or trust.
+
 ### Trust
 
 Gaea runs a plugin that is signed with a Developer ID and notarized by Apple, whoever its developer is. It checks the

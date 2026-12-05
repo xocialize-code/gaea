@@ -37,6 +37,8 @@ import GaeaOperator
 //                                       (max_megapixels, max_side, max_duration_s, max_frames, max_count, max_faces, …)
 //   gaea budget [<GB> | default]        the memory budget: read it, set it now and for later launches, or go back to
 //                                       three quarters of memory
+//   gaea origins [add | remove <origin>]  the browser origins allowed to call MES (Base §3.2), exact
+//                                       scheme://host[:port]; none by default, so web pages are refused
 //   gaea adapters [list]                every adapter (LoRA), shipped by a plugin or added, on or off
 //   gaea adapters add <hf-url> --model <id> [--file f] [--id id] [--title t] [--trigger t] [--format f] [--strength s]
 //                                       add a LoRA by its Hugging Face repo URL for one model (GPP-1 §4.8)
@@ -63,6 +65,7 @@ let usage = """
            gaea models [list | enable <id> | disable <id> | root [<folder> | default] | lane <id> [<lane> | default]
                         | lanes <id> [on | off <lane>] | limit <id> [<field> <value | none> | none]]
            gaea budget [<GB> | default]
+           gaea origins [add <origin> | remove <origin>]
            gaea adapters [list | add <hf-url> --model <id> [--file f] [--id id] [--title t] [--trigger t] [--format f]
                           [--strength s] | enable <id> | disable <id> | remove <id>]
            gaea update [<version> | --check | --rollback | --cancel | --prereleases [on|off]]
@@ -159,6 +162,9 @@ func fail(_ message: String) -> Never {
         return OperatorRequest(command: .modelsLimit, args: a)
     case ("budget", nil): return OperatorRequest(command: .budget)
     case ("budget", let gb?): return OperatorRequest(command: .budget, args: ["gb": gb])
+    case ("origins", nil), ("origins", "list"): return OperatorRequest(command: .origins)
+    case ("origins", "add"): return OperatorRequest(command: .origins, args: ["add": operand()])
+    case ("origins", "remove"): return OperatorRequest(command: .origins, args: ["remove": operand()])
     case ("adapters", nil), ("adapters", "list"): return OperatorRequest(command: .adaptersList)
     case ("adapters", "add"):
         var a = ["url": operand()]

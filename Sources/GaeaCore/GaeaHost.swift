@@ -34,6 +34,8 @@ public final class GaeaHost: Sendable {
         /// Whether Gaea's own team is trusted without asking. `GAEA_UNTRUST_OWN_TEAM=1` treats it as unknown, so a run
         /// can test the trust list with Gaea's own plugins (G-25). It only ever narrows trust.
         public var ownTeamTrusted = ProcessInfo.processInfo.environment["GAEA_UNTRUST_OWN_TEAM"] != "1"
+        /// Browser origins allowed for this launch only (`--allow-origin`, normalized), beside the operator's list.
+        public var allowedOrigins: [String] = []
         public init() {}
     }
 
@@ -48,6 +50,8 @@ public final class GaeaHost: Sendable {
     public let server: MESEngineServer
     public let operatorServer: OperatorServer
     public let updater: GaeaUpdater
+    /// The browser origins MES accepts in this launch: the operator's list as it was at launch, and `--allow-origin`.
+    public let servingOrigins: Set<String>
     private let port = Mutex<Int?>(nil)
     private let latestActivity = Mutex<EngineActivity?>(nil)
     private let relaunching = Mutex<(target: URL?, stop: (@Sendable () -> Void)?)>((nil, nil))
@@ -74,6 +78,8 @@ public final class GaeaHost: Sendable {
         config.advertise = options.advertise
         config.handlesShutdownSignals = false
         if let ttl = options.outputsTTLSeconds { config.outputsTTLSeconds = ttl }
+        servingOrigins = Set(AllowedOrigins.stored(database) + options.allowedOrigins)
+        config.allowedOrigins = servingOrigins
         if options.paired {
             config.mode = .paired
             config.host = options.bindHost ?? "0.0.0.0"
@@ -252,6 +258,15 @@ public final class GaeaHost: Sendable {
                 }
                 return OperatorResponse(id: request.id, ok: true,
                                         text: "A worker idle \(await scheduler.idleSeconds) s is stopped and its memory freed.")
+            case .origins:
+                let kept: [String]
+                do {
+                    kept = try AllowedOrigins.change(database, add: args["add"].flatMap { $0.isEmpty ? nil : $0 },
+                                                     remove: args["remove"].flatMap { $0.isEmpty ? nil : $0 })
+                } catch let invalid as AllowedOrigins.Invalid { throw OperatorError(invalid.description) }
+                let text = Self.originsText(kept: kept, serving: servingOrigins, launchOnly: options.allowedOrigins)
+                return OperatorResponse(id: request.id, ok: true, text: text,
+                                        json: Self.json(["origins": kept, "serving": servingOrigins.sorted()]))
             case .budget:
                 if let value = args["gb"], !value.isEmpty {
                     let bytes: UInt64?
@@ -725,6 +740,20 @@ public final class GaeaHost: Sendable {
                 + "charged \(w.chargedBytes.gb)\(w.overrun ? " — OVER its declaration" : "") lanes \(w.lanes)")
         }
         return lines.joined(separator: "\n")
+    }
+
+    /// What `gaea origins` says: the operator's list, and what this launch serves when that differs.
+    static func originsText(kept: [String], serving: Set<String>, launchOnly: [String]) -> String {
+        var text = kept.isEmpty
+            ? "No browser origins are allowed: web pages can't call this server's MES API. Native clients aren't affected."
+            : "Browser origins allowed: \(kept.joined(separator: ", "))."
+        let launch = Set(launchOnly).subtracting(kept)
+        if !launch.isEmpty { text += "\nThis launch also allows \(launch.sorted().joined(separator: ", ")) (--allow-origin)." }
+        if Set(kept).union(launchOnly) != serving {
+            text += "\nThe change applies from Gaea's next launch: this launch serves "
+                + (serving.isEmpty ? "none." : "\(serving.sorted().joined(separator: ", ")).")
+        }
+        return text
     }
 
     static func json(_ value: some Encodable) -> String? {
