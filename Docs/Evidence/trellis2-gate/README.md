@@ -85,7 +85,7 @@ Run on 2026-12-04 (PST) on a Mac Studio (Mac17,14, M5 Max, 128 GB, macOS 27.3).
 | Run | Script | Result | Log |
 |---|---|---|---|
 | Golden, local build over GPP against in-process, and against 0.2.2's golden GLBs | `scripts/golden.sh` in gaea-plugin-trellis2 (`REF=/Volumes/DEV_VOL1/Evidence/plugin-birefnet-0.4.3/trellis2/golden`, `FLAT=` the archive picture) | **47 passed, 0 failed** | [golden/golden.log](golden/golden.log) |
-| Unit tests | `swift test` (a synthetic GLB with and without the extras; `exhausted`) | **8 passed, 0 failed** | — |
+| Unit tests | `swift test` on `cc75148` (a synthetic GLB with and without the extras; `exhausted`) | **8 passed, 0 failed** | — |
 | Gaea, the local build through the stand-in, section 9 only | [tools/acceptance-trellis2.sh](../../../tools/acceptance-trellis2.sh), `APP=/Applications/Gaea.app ONLY=gate` | **16 passed, 0 failed** | [acceptance-standin/acceptance.log](acceptance-standin/acceptance.log) |
 | Gaea, the release from GitHub, every section but FULL | the same, `REPO_FROM=github` | **52 passed, 0 failed** | [acceptance-github/acceptance.log](acceptance-github/acceptance.log) |
 
@@ -113,7 +113,7 @@ min/max extent is 0.825, where 0.2.2's was 0.011.
 The published v0.3.0 was installed by repo URL into Gaea 1.14.0 (`GAEA_GITHUB_TOKEN`). Sections 1 to 5, 7, 9 and 8 ran;
 section 6 is FULL=1.
 
-**Sections 1 to 7 pass as on 0.2.0 and 0.2.2.**
+**Sections 1 to 7 pass as they did on 0.2.0** (0.2.2 had only a smoke run through Gaea).
 - The fox's buffers are trellis2-inproc's.
 - So are Pixal3D 1024's. Its bf16-lowmem lane gives the same buffers, named or by fallback under a 70 GB budget.
 - The cut-out still runs as `alpha`.
