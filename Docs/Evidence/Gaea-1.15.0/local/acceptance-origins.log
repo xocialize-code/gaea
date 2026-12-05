@@ -1,0 +1,47 @@
+# Browser origins (AB-A-0384) 2026-12-05T23:40:50Z: Gaea 1.14.0
+## 1. No Origin
+PASS  a native client's reply is 200 with no CORS header
+## 2. An origin from --allow-origin (normalized to http://localhost:3000)
+PASS  its preflight is 204
+PASS    with Access-Control-Allow-Origin: http://localhost:3000
+PASS    with Allow-Methods including POST
+PASS    with Allow-Headers including MES-Version and Content-Type
+PASS    with Access-Control-Allow-Private-Network: true
+PASS    with Vary: Origin
+PASS  a GET is 200 with Access-Control-Allow-Origin, Vary and Expose-Headers (MES-Request-Id)
+PASS  an error reply (an unsupported MES-Version) carries them too
+## 3. Another origin
+PASS  its preflight is 403 with no Access-Control-Allow-Origin
+PASS  its GET is origin_not_allowed
+## 4. gaea origins
+No browser origins are kept.
+This launch also allows http://localhost:3000 (--allow-origin).
+PASS  the operator's list starts empty (the launch's origin is shown apart)
+PASS  http://127.0.0.1:5185 is refused before it's added
+Browser origins allowed: http://127.0.0.1:5185.
+This launch also allows http://localhost:3000 (--allow-origin).
+Browser origins allowed: http://127.0.0.1:5185, https://vrmxstudio.com.
+This launch also allows http://localhost:3000 (--allow-origin).
+PASS  added, http://127.0.0.1:5185 is answered at once (204, its own origin)
+PASS  added as https://vrmxstudio.com/, https://vrmxstudio.com is answered (normalized)
+* isn't an origin: wildcards aren't allowed; give each origin exactly
+PASS  gaea origins add '*' is refused
+null isn't an origin: null would let any sandboxed page or file in
+PASS  gaea origins add 'null' is refused
+http://127.0.0.1:5185/editor isn't an origin: an origin has no path (/editor)
+PASS  gaea origins add 'http://127.0.0.1:5185/editor' is refused
+ftp://example.com isn't an origin: the scheme must be http or https
+PASS  gaea origins add 'ftp://example.com' is refused
+http://*.example.com isn't an origin: wildcards aren't allowed; give each origin exactly
+PASS  gaea origins add 'http://*.example.com' is refused
+Gaea: --allow-origin: null isn't an origin: null would let any sandboxed page or file in
+PASS  --allow-origin null stops the launch (exit 2)
+Browser origins allowed: http://127.0.0.1:5185.
+This launch also allows http://localhost:3000 (--allow-origin).
+PASS  removed, https://vrmxstudio.com is refused at once
+## 5. A restart
+PASS  the operator's http://127.0.0.1:5185 is still answered
+PASS  the last launch's http://localhost:3000 isn't
+No browser origins are allowed: web pages can't call this server's MES API. Native clients aren't affected.
+
+24 passed, 0 failed

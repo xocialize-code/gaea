@@ -178,7 +178,8 @@ accepts origins on the server's list (Base §3.2), which starts empty. Native ap
   the browser sends it, `scheme://host[:port]` (http or https, no path), for example `http://127.0.0.1:5185`.
   Wildcards and `null` are refused. `gaea origins` lists them and `gaea origins remove <origin>` takes one off.
 - **For one launch:** `--allow-origin <origin>` (repeatable) adds an origin without keeping it.
-- **When it applies:** from Gaea's next launch. `gaea origins` says when what this launch serves differs from the list.
+- **When it applies:** at once. The next request, preflight or not, is checked against the new list.
+- **What a browser gets:** an allowed origin's preflight is answered, and every reply carries the CORS headers it needs, including Private Network Access for an https page calling this Mac (MES Base §3.2, media-engine-spec 0.18.0).
 - **What it costs:** any page from an allowed origin can run jobs on this server. Add only pages you run or trust.
 
 ### Trust

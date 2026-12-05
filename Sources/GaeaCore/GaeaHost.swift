@@ -50,8 +50,8 @@ public final class GaeaHost: Sendable {
     public let server: MESEngineServer
     public let operatorServer: OperatorServer
     public let updater: GaeaUpdater
-    /// The browser origins MES accepts in this launch: the operator's list as it was at launch, and `--allow-origin`.
-    public let servingOrigins: Set<String>
+    /// The browser origins MES accepts now: the operator's list and this launch's `--allow-origin`.
+    public var servingOrigins: Set<String> { server.allowedOrigins }
     private let port = Mutex<Int?>(nil)
     private let latestActivity = Mutex<EngineActivity?>(nil)
     private let relaunching = Mutex<(target: URL?, stop: (@Sendable () -> Void)?)>((nil, nil))
@@ -78,8 +78,7 @@ public final class GaeaHost: Sendable {
         config.advertise = options.advertise
         config.handlesShutdownSignals = false
         if let ttl = options.outputsTTLSeconds { config.outputsTTLSeconds = ttl }
-        servingOrigins = Set(AllowedOrigins.stored(database) + options.allowedOrigins)
-        config.allowedOrigins = servingOrigins
+        config.allowedOrigins = Set(AllowedOrigins.stored(database) + options.allowedOrigins)
         if options.paired {
             config.mode = .paired
             config.host = options.bindHost ?? "0.0.0.0"
@@ -261,10 +260,10 @@ public final class GaeaHost: Sendable {
             case .origins:
                 let kept: [String]
                 do {
-                    kept = try AllowedOrigins.change(database, add: args["add"].flatMap { $0.isEmpty ? nil : $0 },
-                                                     remove: args["remove"].flatMap { $0.isEmpty ? nil : $0 })
+                    kept = try changeOrigins(add: args["add"].flatMap { $0.isEmpty ? nil : $0 },
+                                             remove: args["remove"].flatMap { $0.isEmpty ? nil : $0 })
                 } catch let invalid as AllowedOrigins.Invalid { throw OperatorError(invalid.description) }
-                let text = Self.originsText(kept: kept, serving: servingOrigins, launchOnly: options.allowedOrigins)
+                let text = Self.originsText(kept: kept, launchOnly: options.allowedOrigins)
                 return OperatorResponse(id: request.id, ok: true, text: text,
                                         json: Self.json(["origins": kept, "serving": servingOrigins.sorted()]))
             case .budget:
@@ -742,17 +741,22 @@ public final class GaeaHost: Sendable {
         return lines.joined(separator: "\n")
     }
 
-    /// What `gaea origins` says: the operator's list, and what this launch serves when that differs.
-    static func originsText(kept: [String], serving: Set<String>, launchOnly: [String]) -> String {
-        var text = kept.isEmpty
-            ? "No browser origins are allowed: web pages can't call this server's MES API. Native clients aren't affected."
-            : "Browser origins allowed: \(kept.joined(separator: ", "))."
+    /// Adds or removes one of the operator's browser origins and applies the list at once (MESEngineServer's live
+    /// allowlist, media-engine-spec 0.18.0): the next request, preflight or not, is checked against it.
+    @discardableResult
+    public func changeOrigins(add: String? = nil, remove: String? = nil) throws -> [String] {
+        let kept = try AllowedOrigins.change(database, add: add, remove: remove)
+        server.setAllowedOrigins(Set(kept + options.allowedOrigins))
+        return kept
+    }
+
+    /// What `gaea origins` says: the operator's list, and this launch's own.
+    static func originsText(kept: [String], launchOnly: [String]) -> String {
         let launch = Set(launchOnly).subtracting(kept)
+        var text = kept.isEmpty && launch.isEmpty
+            ? "No browser origins are allowed: web pages can't call this server's MES API. Native clients aren't affected."
+            : kept.isEmpty ? "No browser origins are kept." : "Browser origins allowed: \(kept.joined(separator: ", "))."
         if !launch.isEmpty { text += "\nThis launch also allows \(launch.sorted().joined(separator: ", ")) (--allow-origin)." }
-        if Set(kept).union(launchOnly) != serving {
-            text += "\nThe change applies from Gaea's next launch: this launch serves "
-                + (serving.isEmpty ? "none." : "\(serving.sorted().joined(separator: ", ")).")
-        }
         return text
     }
 

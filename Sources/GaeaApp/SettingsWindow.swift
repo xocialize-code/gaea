@@ -90,11 +90,8 @@ struct SettingsView: View {
                         .disabled(newOrigin.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
                 Text("Web pages from these origins may call this server's MES API. None by default, so every page is "
-                     + "refused; native apps aren't affected. Give each origin exactly, as scheme://host[:port].")
+                     + "refused; native apps aren't affected. Give each origin exactly, as scheme://host[:port]. A change applies at once.")
                     .font(.callout).foregroundStyle(.secondary)
-                if Set(origins).union(host.options.allowedOrigins) != host.servingOrigins {
-                    Text("Changes apply from Gaea's next launch.").font(.callout).foregroundStyle(.orange)
-                }
                 if let originError {
                     Text(originError).font(.callout).foregroundStyle(.red)
                 }
@@ -109,7 +106,7 @@ struct SettingsView: View {
 
     private func changeOrigins(add: String? = nil, remove: String? = nil) {
         do {
-            origins = try AllowedOrigins.change(host.database, add: add, remove: remove)
+            origins = try host.changeOrigins(add: add, remove: remove)
             originError = nil
             if add != nil { newOrigin = "" }
         } catch {

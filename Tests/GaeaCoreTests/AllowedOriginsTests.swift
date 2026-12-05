@@ -34,14 +34,11 @@ import Testing
         #expect(try db.setting(AllowedOrigins.setting) == nil)
     }
 
-    @Test func theAnswerSaysWhatThisLaunchServes() {
-        let none = GaeaHost.originsText(kept: [], serving: [], launchOnly: [])
-        #expect(none.contains("No browser origins are allowed") && !none.contains("next launch"))
-        let added = GaeaHost.originsText(kept: ["http://127.0.0.1:5185"], serving: [], launchOnly: [])
-        #expect(added.contains("http://127.0.0.1:5185") && added.contains("next launch") && added.contains("serves none"))
-        let same = GaeaHost.originsText(kept: ["http://127.0.0.1:5185"], serving: ["http://127.0.0.1:5185", "http://localhost:3000"],
-                                        launchOnly: ["http://localhost:3000"])
-        #expect(same.contains("--allow-origin") && !same.contains("next launch"))
+    @Test func theAnswerSaysWhatIsAllowed() {
+        #expect(GaeaHost.originsText(kept: [], launchOnly: []).contains("No browser origins are allowed"))
+        #expect(GaeaHost.originsText(kept: ["http://127.0.0.1:5185"], launchOnly: []) == "Browser origins allowed: http://127.0.0.1:5185.")
+        let both = GaeaHost.originsText(kept: ["http://127.0.0.1:5185"], launchOnly: ["http://localhost:3000"])
+        #expect(both.contains("http://127.0.0.1:5185") && both.contains("http://localhost:3000 (--allow-origin)"))
     }
 
     @Test func aHostServesTheOperatorsListAndTheLaunchsOwn() throws {
@@ -58,5 +55,10 @@ import Testing
         options.allowedOrigins = ["http://localhost:3000"]
         let host = try GaeaHost(paths: paths, options: options)
         #expect(host.servingOrigins == ["http://127.0.0.1:5185", "http://localhost:3000"])
+        // A change applies at once, and the launch's own origin stays.
+        try host.changeOrigins(add: "https://vrmxstudio.com")
+        #expect(host.servingOrigins == ["http://127.0.0.1:5185", "http://localhost:3000", "https://vrmxstudio.com"])
+        try host.changeOrigins(remove: "http://127.0.0.1:5185")
+        #expect(host.servingOrigins == ["http://localhost:3000", "https://vrmxstudio.com"])
     }
 }
