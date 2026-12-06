@@ -1,0 +1,12 @@
+HTTP/1.1 200 OK
+ETag: "ops-4f53cda18c2baa0c"
+Content-Type: application/json
+Content-Length: 51
+MES-Request-Id: req_8wt4hh2j44z4
+MES-Version: 0.1
+Access-Control-Allow-Origin: http://localhost:3000
+Access-Control-Expose-Headers: MES-Request-Id, MES-Version, Location, ETag, Retry-After, Content-Range, Accept-Ranges, Mcp-Session-Id
+Vary: Origin
+Date: Sun, 06 Dec 2026 00:00:54 GMT
+Server: mes-engine
+

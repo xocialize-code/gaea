@@ -1,0 +1,19 @@
+2026-12-06T00:00:54Z operator: listening on /tmp/gor2/h/operator.sock (same user, Developer ID team)
+2026-12-06T00:00:54Z gaea 1.15.0 starting: /tmp/gor2/h, budget 103.08 GB, models /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+2026-12-05T16:00:54-0800 info mes-engine: [HummingbirdCore] Server started and listening on 127.0.0.1:17721
+2026-12-06T00:00:54Z gaea: serving MES at http://127.0.0.1:17721/mes/v0
+gaea 1.15.0 serving MES at http://127.0.0.1:17721/mes/v0; operator API at /tmp/gor2/h/operator.sock
+2026-12-06T00:00:55Z operator: origins failed: * isn't an origin: wildcards aren't allowed; give each origin exactly
+2026-12-06T00:00:55Z operator: origins failed: null isn't an origin: null would let any sandboxed page or file in
+2026-12-06T00:00:55Z operator: origins failed: http://127.0.0.1:5185/editor isn't an origin: an origin has no path (/editor)
+2026-12-06T00:00:55Z operator: origins failed: ftp://example.com isn't an origin: the scheme must be http or https
+2026-12-06T00:00:55Z operator: origins failed: http://*.example.com isn't an origin: wildcards aren't allowed; give each origin exactly
+2026-12-05T16:00:55-0800 error mes-engine: [HummingbirdCore] Server shutdown error: Already closed
+2026-12-05T16:00:55-0800 error mes-engine: [HummingbirdCore] Waiting on child channel: CancellationError()
+2026-12-06T00:00:55Z operator: listening on /tmp/gor2/h/operator.sock (same user, Developer ID team)
+2026-12-06T00:00:55Z gaea 1.15.0 starting: /tmp/gor2/h, budget 103.08 GB, models /Users/dustinnielson/Library/Application Support/MLXEngine/Models
+2026-12-05T16:00:55-0800 info mes-engine: [HummingbirdCore] Server started and listening on 127.0.0.1:17721
+2026-12-06T00:00:55Z gaea: serving MES at http://127.0.0.1:17721/mes/v0
+gaea 1.15.0 serving MES at http://127.0.0.1:17721/mes/v0; operator API at /tmp/gor2/h/operator.sock
+2026-12-05T16:00:55-0800 error mes-engine: [HummingbirdCore] Server shutdown error: Already closed
+2026-12-05T16:00:55-0800 error mes-engine: [HummingbirdCore] Waiting on child channel: CancellationError()

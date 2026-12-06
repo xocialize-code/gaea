@@ -1,0 +1,13 @@
+HTTP/1.1 204 No Content
+Access-Control-Allow-Methods: GET, POST, DELETE
+Access-Control-Allow-Headers: Authorization, Content-Type, MES-Version, Idempotency-Key, Content-Digest, If-None-Match, Last-Event-ID, Prefer, Range, Mcp-Session-Id, MCP-Protocol-Version
+Access-Control-Max-Age: 600
+Access-Control-Allow-Private-Network: true
+MES-Request-Id: req_gz4jteznsenn
+MES-Version: 0.1
+Access-Control-Allow-Origin: http://127.0.0.1:5185
+Access-Control-Expose-Headers: MES-Request-Id, MES-Version, Location, ETag, Retry-After, Content-Range, Accept-Ranges, Mcp-Session-Id
+Vary: Origin
+Date: Sun, 06 Dec 2026 00:00:54 GMT
+Server: mes-engine
+
