@@ -1,0 +1,32 @@
+# Plugin options acceptance 2026-12-08T03:29:37Z: Gaea 1.15.1
+host: Mac17,14, 128 GB, macOS 27.3
+PASS  add gaea-plugin-z-image by repo URL
+PASS  add gaea-plugin-sensenova by repo URL
+      image.generate ['x-gaea.lane', 'x-sensenova.guidance', 'x-sensenova.steps', 'x-sensenova.think', 'x-zimage.guidance', 'x-zimage.steps']
+      image.edit ['x-gaea.lane', 'x-sensenova.guidance', 'x-sensenova.steps', 'x-zimage.guidance', 'x-zimage.steps']
+      image.fill ['x-gaea.lane', 'x-sensenova.guidance', 'x-sensenova.steps']
+{'x-sensenova.steps', 'x-sensenova.guidance', 'x-sensenova.think', 'x-gaea.lane', 'x-zimage.guidance', 'x-zimage.steps'}
+PASS  image.generate lists x-sensenova.think
+image.edit True {'x-sensenova.steps', 'x-gaea.lane', 'x-sensenova.guidance', 'x-zimage.guidance', 'x-zimage.steps'}
+image.fill True {'x-sensenova.steps', 'x-sensenova.guidance', 'x-gaea.lane'}
+image.extend False set()
+PASS  image.edit, fill and extend don't list it, a generate-only option
+{'x-sensenova.guidance', 'x-zimage.steps', 'x-gaea.lane', 'x-sensenova.steps', 'x-zimage.guidance'}
+PASS  image.edit still lists x-zimage.steps, which Z-Image's edit offer takes
+      edit-think: HTTP 422 None None None [] unsupported_parameter Unknown extension x-sensenova.think.
+422 {'error': {'code': 'unsupported_parameter', 'message': 'Unknown extension x-sensenova.think.', 'param': 'x-sensenova.think', 'request_id': 'req_669p77e00gmh'}}
+PASS  image.edit naming sensenova-u1 with x-sensenova.think is refused at submit: 422 unsupported_parameter
+      fast-think: HTTP 201 succeeded sensenova-u1-fast 4.541 [('param_ignored', 'x-sensenova.think')]  
+succeeded [('param_ignored', 'x-sensenova.think')]
+PASS  sensenova-u1-fast with x-sensenova.think runs and warns param_ignored once, for that option
+      base-think: HTTP 201 succeeded sensenova-u1 12.174 []  
+succeeded []
+PASS  sensenova-u1 with x-sensenova.think runs it: no param_ignored
+{'count': 1, 'seed': 42, 'size': {'height': 512, 'width': 512}, 'x-sensenova.guidance': 4, 'x-sensenova.steps': 8, 'x-sensenova.think': True}
+PASS  and the worker reports think and the 8 steps asked
+      zimage-steps: HTTP 201 succeeded z-image-turbo 2.363 []  
+succeeded []
+PASS  z-image-turbo with x-zimage.steps: taken, no param_ignored
+{'count': 1, 'seed': 42, 'size': {'height': 512, 'width': 512}, 'x-zimage.steps': 6}
+PASS  and the worker reports the 6 steps asked
+11 passed, 0 failed
