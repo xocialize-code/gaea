@@ -111,6 +111,25 @@ import Testing
         }
     }
 
+    /// A staged app that never answers `--version` (a launch macOS holds neither answers nor exits) is refused at the
+    /// timeout and killed, instead of the update waiting for ever.
+    @Test func anAppThatDoesNotAnswerIsRefusedAtTheTimeout() throws {
+        let dir = try scratch()
+        let updater = GaeaUpdater(database: try GaeaDatabase(), paths: GaeaPaths(root: dir.appending(path: "home")),
+                                  log: HostLog(file: dir.appending(path: "log"), echo: false), appBundle: nil)
+        let app = try fakeApp(in: dir.appending(path: "silent"), version: "9.9.9")
+        let executable = app.appending(path: "Contents/MacOS/Gaea")
+        try FileManager.default.createDirectory(at: executable.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try "#!/bin/sh\necho $$ > \"\(dir.appending(path: "pid").path)\"\nexec sleep 30\n".write(to: executable, atomically: true, encoding: .utf8)
+        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: executable.path)
+        let clock = ContinuousClock()
+        let began = clock.now
+        #expect(throws: GaeaUpdater.UpdateError.self) { try updater.buildInfo(of: app, timeout: .seconds(1)) }
+        #expect(clock.now - began < .seconds(5))
+        let pid = try #require(Int32(String(contentsOf: dir.appending(path: "pid"), encoding: .utf8).trimmingCharacters(in: .whitespacesAndNewlines)))
+        #expect(kill(pid, 0) != 0, "the silent app was left running")
+    }
+
     /// Releases served from memory: `StubProtocol.files` maps a URL's path to its bytes.
     final class StubProtocol: URLProtocol, @unchecked Sendable {
         nonisolated(unsafe) static var files: [String: Data] = [:]

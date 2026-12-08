@@ -378,17 +378,26 @@ public actor GaeaUpdater {
 
     /// What a Gaea.app says it is (`Gaea --version`, which loads its bundled resources first). A Gaea from before
     /// 0.12.0 doesn't answer (it exits 2 on an unknown argument), and spoke GPP 1 and manifest version 1. An app that
-    /// crashes answering is refused: it would crash serving too.
-    nonisolated func buildInfo(of app: URL) throws -> Gaea.BuildInfo {
+    /// crashes answering is refused: it would crash serving too. So is one that doesn't answer within `timeout`
+    /// (a launch macOS holds neither answers nor exits), rather than the update waiting for ever.
+    nonisolated func buildInfo(of app: URL, timeout: Duration = .seconds(60)) throws -> Gaea.BuildInfo {
         let process = Process()
         process.executableURL = app.appending(path: "Contents/MacOS/Gaea")
         process.arguments = ["--version"]
         let pipe = Pipe()
         process.standardOutput = pipe
         process.standardError = FileHandle.nullDevice
+        let ended = DispatchSemaphore(value: 0)
+        process.terminationHandler = { _ in ended.signal() }
         try process.run()
+        // The answer is a line of JSON, well inside a pipe's buffer, so it is read once the process has ended.
+        let seconds = Double(timeout.components.seconds) + Double(timeout.components.attoseconds) / 1e18
+        if ended.wait(timeout: .now() + seconds) == .timedOut {
+            Darwin.kill(process.processIdentifier, SIGKILL)
+            _ = ended.wait(timeout: .now() + 5)
+            throw UpdateError.refused("Gaea \(Self.version(of: app) ?? "?") didn't answer --version within \(timeout) (held at launch?)")
+        }
         let data = pipe.fileHandleForReading.readDataToEndOfFile()
-        process.waitUntilExit()
         if process.terminationReason == .uncaughtSignal {
             throw UpdateError.refused("Gaea \(Self.version(of: app) ?? "?") crashes at start (signal \(process.terminationStatus))")
         }

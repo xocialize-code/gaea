@@ -115,6 +115,8 @@ public final class WorkerProcess: @unchecked Sendable {
         var pending: [String: Pending] = [:]
         var helloWaiter: CheckedContinuation<[String: JSONValue], Error>?
         var hello: [String: JSONValue]?
+        /// The hello timeout passed: a waiter that comes later fails at once.
+        var helloTimedOut = false
         var exited = false
         var exitWaiters: [CheckedContinuation<Void, Never>] = []
         var nextID = 1
@@ -214,24 +216,45 @@ public final class WorkerProcess: @unchecked Sendable {
         let began = clock.now
         try process.run()
 
-        let hello: [String: JSONValue] = try await withThrowingTaskGroup(of: [String: JSONValue].self) { group in
-            group.addTask {
-                try await withCheckedThrowingContinuation { continuation in
-                    let ready = self.state.withLock { state -> Result<[String: JSONValue], Error>? in
-                        if let hello = state.hello { return .success(hello) }
-                        if state.exited { return .failure(self.exitFailure(state.exit)) }
-                        state.helloWaiter = continuation
-                        return nil
+        let timedOut = WorkerFailure(code: "internal", message: "no hello within \(helloTimeout) (held at launch?)")
+        let hello: [String: JSONValue]
+        do {
+            hello = try await withThrowingTaskGroup(of: [String: JSONValue].self) { group in
+                group.addTask {
+                    try await withCheckedThrowingContinuation { continuation in
+                        let ready = self.state.withLock { state -> Result<[String: JSONValue], Error>? in
+                            if let hello = state.hello { return .success(hello) }
+                            if state.exited { return .failure(self.exitFailure(state.exit)) }
+                            if state.helloTimedOut { return .failure(timedOut) }
+                            state.helloWaiter = continuation
+                            return nil
+                        }
+                        if let ready { continuation.resume(with: ready) }
                     }
-                    if let ready { continuation.resume(with: ready) }
                 }
+                group.addTask {
+                    try await Task.sleep(for: helloTimeout)
+                    // The group waits for every child, so the hello waiter must be released too: a launch macOS holds
+                    // neither says hello nor exits (seen on 2026-12-07, while syspolicyd sat in an uninterruptible
+                    // wait), and the waiter would wait for ever.
+                    let waiter = self.state.withLock { s in
+                        s.helloTimedOut = true
+                        defer { s.helloWaiter = nil }
+                        return s.helloWaiter
+                    }
+                    waiter?.resume(throwing: timedOut)
+                    throw timedOut
+                }
+                defer { group.cancelAll() }
+                return try await group.next()!
             }
-            group.addTask {
-                try await Task.sleep(for: helloTimeout)
-                throw WorkerFailure(code: "internal", message: "no hello within \(helloTimeout) (held at launch?)")
+        } catch {
+            // A held launch is still a process: end it, as Gaea's own stop, so it isn't counted as a crash.
+            if isRunning {
+                state.withLock { $0.stopping = true }
+                kill(SIGKILL)
             }
-            defer { group.cancelAll() }
-            return try await group.next()!
+            throw error
         }
         let elapsed = clock.now - began
         do {
