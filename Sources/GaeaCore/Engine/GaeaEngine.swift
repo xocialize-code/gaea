@@ -173,7 +173,9 @@ public struct GaeaEngine: MediaEngine {
                                  "help": "Run this lane (quant) or refuse; without it Gaea picks the default lane, or a smaller one that fits."],
                 ]))
             }
-            for route in served {
+            // Only the options of offers the normalizer calls for this operation: generate's `x-sensenova.think` isn't
+            // image.edit's, and MES refuses an extension the operation doesn't list (AB-A-0388).
+            for route in Self.callable(served, for: descriptor.operation) {
                 for (name, schema) in route.extensions where seen.insert(name).inserted {
                     let title = schema["x-mes-ui"]?["label"]?.stringValue ?? schema["title"]?.stringValue ?? name
                     extensions.append(ExtensionSpec(name: name, title: title, schema: schema.mes))
@@ -191,6 +193,29 @@ public struct GaeaEngine: MediaEngine {
             descriptors.append(descriptor)
         }
         return descriptors
+    }
+
+    /// The offers the normalizer may call for an Image operation: that operation's own, and for fill, extend and erase
+    /// also the inpainter's (image.fill) and the edit models' (image.edit), which those operations run on.
+    static func callable(_ routes: [PluginRoute], for operation: String) -> [PluginRoute] {
+        let operations: Set<String> = ["image.fill", "image.extend", "image.erase"].contains(operation)
+            ? [operation, "image.fill", "image.edit"] : [operation]
+        return routes.filter { operations.contains($0.operation) }
+    }
+
+    /// A `param_ignored` warning for each plugin option the request sent that no model call took (AB-A-0388): the
+    /// operation lists every offer's options, and a model whose offer lacks one never receives it. Only the plugins'
+    /// options (`options`, every live offer's) count: Gaea's own (`x-gaea.*`) and the normalizer's
+    /// (`x-pixelagency.creative`) are used without a plugin taking them. One the worker already warned about is left out.
+    static func ignoredExtensions(_ sent: [String: MESValue], options: Set<String>, taken: Set<String>, models: [String],
+                                  operation: String, warned: [Warning]) -> [Warning] {
+        sent.keys.sorted().filter { options.contains($0) && !taken.contains($0) }
+            .filter { name in !warned.contains { $0.param == name } }
+            .map { name in
+                let message = models.isEmpty ? "No model call took \(name) on \(operation), so it was not used."
+                    : "\(models.joined(separator: " and ")) doesn't take \(name) on \(operation), so it was not used."
+                return Warning(code: "param_ignored", message: message, param: name)
+            }
     }
 
     /// The lane extension (MEM-7) and the offers' own `x-` options (Base §6.2), for a descriptor whose offers run as
@@ -358,17 +383,30 @@ public struct GaeaEngine: MediaEngine {
             defer { try? FileManager.default.removeItem(at: scope.directory) }
             var output = try await NormalizerScope.$current.withValue(scope) { try await normalizer.run(context) }
             Self.attach(scope.calls, to: &output)
+            let calls = scope.calls
+            output.warnings += Self.ignoredExtensions(context.extensions, options: await pluginOptions(),
+                                                      taken: Set(calls.flatMap { $0.route.extensions.map(\.name) }),
+                                                      models: calls.map(\.route.model.id).uniqued(), operation: context.operation,
+                                                      warned: output.warnings)
             return output
         }
         guard let route = await liveRoutes().first(where: { $0.operation == context.operation && $0.model.id == context.model.id }) else {
             throw MESError(.modelUnavailable, "\(context.model.id) isn't enabled for \(context.operation).")
         }
-        if context.descriptor.profile == AudioProfile.id { return try await runAudio(route, context) }
-        if context.descriptor.profile == VideoProfile.id { return try await runVideo(route, context) }
-        if context.descriptor.profile == MeshProfile.id { return try await runMesh(route, context) }
-        if context.descriptor.profile == ImageProfile.id { return try await runOwnImage(route, context) }
-        return try await run(route, context)
+        var output: RunOutput
+        if context.descriptor.profile == AudioProfile.id { output = try await runAudio(route, context) }
+        else if context.descriptor.profile == VideoProfile.id { output = try await runVideo(route, context) }
+        else if context.descriptor.profile == MeshProfile.id { output = try await runMesh(route, context) }
+        else if context.descriptor.profile == ImageProfile.id { output = try await runOwnImage(route, context) }
+        else { output = try await run(route, context) }
+        output.warnings += Self.ignoredExtensions(context.extensions, options: await pluginOptions(),
+                                                  taken: Set(route.extensions.map(\.name)), models: [route.model.id],
+                                                  operation: context.operation, warned: output.warnings)
+        return output
     }
+
+    /// Every option a live plugin offer declares, whatever its operation.
+    func pluginOptions() async -> Set<String> { Set(await liveRoutes().flatMap { $0.extensions.map(\.name) }) }
 
     /// One plugin offer, run as itself.
     func run(_ route: PluginRoute, _ context: RunContext) async throws -> RunOutput {

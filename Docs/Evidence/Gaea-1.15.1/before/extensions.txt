@@ -1,0 +1,3 @@
+image.generate ['x-gaea.lane', 'x-sensenova.guidance', 'x-sensenova.steps', 'x-sensenova.think', 'x-zimage.guidance', 'x-zimage.steps']
+image.edit ['x-gaea.lane', 'x-sensenova.guidance', 'x-sensenova.steps', 'x-sensenova.think', 'x-zimage.guidance', 'x-zimage.steps']
+image.fill ['x-gaea.lane', 'x-sensenova.guidance', 'x-sensenova.steps', 'x-sensenova.think']

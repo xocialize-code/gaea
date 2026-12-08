@@ -1,0 +1,27 @@
+# Plugin options acceptance 2026-12-08T03:14:58Z: Gaea 1.15.0
+host: Mac17,14, 128 GB, macOS 27.3
+PASS  add gaea-plugin-z-image by repo URL
+PASS  add gaea-plugin-sensenova by repo URL
+      image.generate ['x-gaea.lane', 'x-sensenova.guidance', 'x-sensenova.steps', 'x-sensenova.think', 'x-zimage.guidance', 'x-zimage.steps']
+      image.edit ['x-gaea.lane', 'x-sensenova.guidance', 'x-sensenova.steps', 'x-sensenova.think', 'x-zimage.guidance', 'x-zimage.steps']
+      image.fill ['x-gaea.lane', 'x-sensenova.guidance', 'x-sensenova.steps', 'x-sensenova.think']
+{'x-zimage.steps', 'x-sensenova.think', 'x-sensenova.steps', 'x-gaea.lane', 'x-zimage.guidance', 'x-sensenova.guidance'}
+PASS  image.generate lists x-sensenova.think
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+    assert 'x-sensenova.think' not in names
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+image.edit True {'x-zimage.guidance', 'x-gaea.lane', 'x-sensenova.steps', 'x-zimage.steps', 'x-sensenova.think', 'x-sensenova.guidance'}
+FAIL  image.edit, fill and extend don't list it, a generate-only option
+{'x-sensenova.think', 'x-gaea.lane', 'x-sensenova.guidance', 'x-zimage.guidance', 'x-sensenova.steps', 'x-zimage.steps'}
+PASS  image.edit still lists x-zimage.steps, which Z-Image's edit offer takes
+      edit-think: HTTP 201 succeeded sensenova-u1 45.346 []  
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    assert s=='422' and (j.get('error') or j).get('code')=='unsupported_parameter' and (j.get('error') or j).get('param')=='x-sensenova.think'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+201 {'created_at': '2026-12-08T03:15:04Z', 'id': 'job_h380zdxkv8k93pfr1e95', 'operation': 'image.edit', 'outcome': 'succeeded', 'plan': {'effective': {'model_params': {'guidance': 4, 'model': 'sensenova-u1', 'prompt_enhancement': {'applied': False, 'outcome': 'no_profile'}, 'steps': 50, 'x-gaea.worker': {'effective': {'seed': 1, 'size': {'height': 1024, 'width': 1024}, 'x-sensenova.guidance': 4, 'x-sensenova.steps': 50}, 'lane': 'int8', 'operation': 'image.edit', 'outputs': [{'media_type': 'image/png', 'name': 'image', 'path': '/tmp/gx-before/home/Caches/spool/jobs/job_h380zdxkv8k93pfr1e95/outputs/worker/worker-1/out/image-0.png'}], 'plugin': 'com.xocialize.gaea.sensenova', 'prepare_seconds': 5.188, 'seconds': 45.346, 'version': '0.3.0'}}, 'quality': 'standard', 'seed': 1, 'x-sensenova.guidance': 4, 'x-sensenova.steps': 50}, 'model': {'id': 'sensenova-u1', 'license': {'commercial_use': True, 'spdx': 'Apache-2.0', 'terms_url': 'https://huggingface.co/sensenova/SenseNova-U1.5-8B-MoT'}, 'port_license': 'MIT', 'title': 'SenseNova-U1.5'}}, 'progress': {'fraction': 1, 'stage': 'finishing'}, 'result': {'effective': {'model_params': {'guidance': 4, 'model': 'sensenova-u1', 'prompt_enhancement': {'applied': False, 'outcome': 'no_profile'}, 'steps': 50, 'x-gaea.worker': {'effective': {'seed': 1, 'size': {'height': 1024, 'width': 1024}, 'x-sensenova.guidance': 4, 'x-sensenova.steps': 50}, 'lane': 'int8', 'operation': 'image.edit', 'outputs': [{'media_type': 'image/png', 'name': 'image', 'path': '/tmp/gx-before/home/Caches/spool/jobs/job_h380zdxkv8k93pfr1e95/outputs/worker/worker-1/out/image-0.png'}], 'plugin': 'com.xocialize.gaea.sensenova', 'prepare_seconds': 5.188, 'seconds': 45.346, 'version': '0.3.0'}}, 'quality': 'standard', 'seed': 1, 'x-sensenova.guidance': 4, 'x-sensenova.steps': 50}, 'outputs': [{'bytes': 1464558, 'height': 1024, 'href': '/mes/v0/jobs/job_h380zdxkv8k93pfr1e95/outputs/0', 'index': 0, 'kind': 'image', 'media_type': 'image/png', 'name': 'image', 'sha256': 'c064e6301e466f5f6f7db5ea4774a3434b01596e57e8bffe643294a67da77442', 'width': 1024}], 'provenance': {'engine': {'id': 'eng_gaea_dustin_s_mac_studio_thzy7e', 'implementation': 'gaea', 'name': 'Gaea', 'version': '1.15.0'}, 'model': {'id': 'sensenova-u1', 'license': {'commercial_use': True, 'spdx': 'Apache-2.0', 'terms_url': 'https://huggingface.co/sensenova/SenseNova-U1.5-8B-MoT'}, 'port_license': 'MIT', 'quant': 'int8', 'revision': '0.3.0', 'title': 'SenseNova-U1.5'}, 'operation': 'image.edit', 'profile_version': '0.1', 'seed': 1, 'timings': {'finished_at': '2026-12-08T03:15:55Z', 'prepare_ms': 10256, 'queue_ms': 1, 'received_at': '2026-12-08T03:15:04Z', 'run_ms': 40925, 'started_at': '2026-12-08T03:15:04Z'}}}, 'retention': {'outputs_expire_at': '2026-12-08T04:15:55Z', 'record_expires_at': '2026-12-09T03:15:04Z'}, 'state': 'holding', 'updated_at': '2026-12-08T03:15:55Z', 'warnings': []}
+FAIL  image.edit naming sensenova-u1 with x-sensenova.think is refused at submit: 422 unsupported_parameter
+4 passed, 2 failed

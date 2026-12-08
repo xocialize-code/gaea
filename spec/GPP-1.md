@@ -302,7 +302,10 @@ What Gaea advertises to MES clients. Each offer is one model for one operation:
 
 - `operation`, `profile`, and `model` (a MES `ModelOffer`: licence, tiers, memory and speed class, adapters, notes);
 - `lanes` that may serve it (default: all);
-- `params`: the model's own options as `x-` extension parameters, rendered by MESFormsUI. Plugins ship no UI code;
+- `params`: the model's own options as `x-` extension parameters, rendered by MESFormsUI. Plugins ship no UI code.
+  Gaea lists an option only on the operations whose offers declare it (fill, extend and erase also take the
+  `image.fill` and `image.edit` offers they run on). An option the request sent that the model which ran doesn't
+  declare never reaches the worker, so Gaea warns `param_ignored` for it (Gaea 1.15.1, AB-A-0388);
 - `defaults` for profile-vocabulary params, and `limits` (pixels, sides, size multiple, images, seconds, frames,
   sample rates, and `max_layer_count` for `image.decompose`);
 - `supports`: what the model does beyond the operation's required behaviour, by key, absent keys false:
