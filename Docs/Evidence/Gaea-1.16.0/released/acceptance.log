@@ -1,0 +1,38 @@
+# describe with a question 2026-12-08T06:25:19Z: Gaea 1.16.0, picture picture-s7.png
+host: Mac17,14, 128 GB, macOS 27.3
+PASS  add gaea-plugin-mage-vl by repo URL
+[{'kind': 'text', 'name': 'question', 'required': False}] {'question': True}
+PASS  image.describe lists the optional text input question, and mage-vl states supports.question
+      caption: HTTP 201 succeeded 517 ms  
+{'alt_text': '3D rendered girl in blue dress with white collar and bow.', 'caption': 'A 3D-rendered character of a young girl in a blue dress with white accents.', 'language': 'en', 'tags': ['girl', 'dress', '3d', 'blue', 'white', 'collar', 'bow']}
+PASS  without a question: caption, alt_text and tags, no answer
+      plain: HTTP 201 succeeded 391 ms  
+{'answer': 'navy blue', 'language': 'en'}
+PASS  a plain question is answered as text: answer and language, no caption, no json
+      schema: HTTP 201 succeeded 1468 ms  
+{
+  "bodice": "fitted",
+  "neckline": "round",
+  "collar": "yes",
+  "sleeve": "short puff",
+  "cuff": "yes",
+  "waist_seam": "yes",
+  "sash_or_belt": "yes",
+  "skirt": "A-line",
+  "skirt_fullness": "gathered",
+  "length": "below knee",
+  "main_colour": "navy blue"
+}
+{'bodice': 'fitted', 'collar': 'yes', 'cuff': 'yes', 'length': 'below knee', 'main_colour': 'navy blue', 'neckline': 'round', 'sash_or_belt': 'yes', 'skirt': 'A-line', 'skirt_fullness': 'gathered', 'sleeve': 'short puff', 'waist_seam': 'yes'}
+PASS  the schema question comes back with json parsed: every key asked, each value from its list
+      what Mage-VL read: {"bodice": "fitted", "collar": "yes", "cuff": "yes", "length": "below knee", "main_colour": "navy blue", "neckline": "round", "sash_or_belt": "yes", "skirt": "A-line", "skirt_fullness": "gathered", "sleeve": "short puff", "waist_seam": "yes"}
+      the dress (vrmx-studio, DRESS-PLAN §9): navy, short puff sleeves with white cuffs, a white waist sash, an A-line skirt
+      schema-again: HTTP 201 succeeded 1461 ms  
+PASS  the same question again gives the same answer
+      empty: HTTP 400 None None ms invalid_request image.describe's question is empty: ask something, or leave it out for a caption.
+400 {'code': 'invalid_request', 'message': "image.describe's question is empty: ask something, or leave it out for a caption.", 'param': 'question', 'request_id': 'req_fksx87n3ntjb'}
+PASS  a question of only whitespace is refused: 400 invalid_request, param question
+plain 'navy blue' 'navy blue'
+schema '{\n  "bodice": "fitted",\n  "neckline": "round",\n  "collar": "yes",\n  "sleeve": "s' '{\n  "bodice": "fitted",\n  "neckline": "round",\n  "collar": "yes",\n  "sleeve": "s'
+PASS  each answer is word for word mage-vl-inproc's for the same picture and question
+8 passed, 0 failed

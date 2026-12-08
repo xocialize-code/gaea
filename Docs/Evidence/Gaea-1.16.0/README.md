@@ -33,6 +33,7 @@ kit's to harden (a worker whose host is gone should exit quietly), not this rele
 |---|---|---|---|
 | Unit tests (`swift test`, `GAEA_TEST_SKIP_TRAP=1`) | local 1.16.0 | 147 tests in 27 suites passed; the updater's 10 tests with the new one passed | — |
 | [tools/acceptance-describe-question.sh](../../../tools/acceptance-describe-question.sh), Mage-VL 0.1.2 from GitHub, vrmx-studio's step-2c dress picture | local 1.16.0 | **8 passed, 0 failed** | [local/acceptance.log](local/acceptance.log) |
+| The same | 1.16.0 from GitHub (the published zip: digest checked, notarized and stapled) | **8 passed, 0 failed** | [released/acceptance.log](released/acceptance.log) |
 | MES conformance 0.19.0 with the demo and Mage-VL from GitHub and `--origin http://127.0.0.1:5185` | local 1.16.0 | **61 passed, 0 failed, 63 skipped**; IMAGE-023 passes on Mage-VL. Mage-VL is added, so the counts aren't comparable to 1.15.1's 60/0/63 | [local/conformance/report.md](local/conformance/report.md) |
 | Self-update of a scratch copy of local 1.16.0 to the published 1.15.1 and back (`gaea update 1.15.1`, `gaea update --rollback`) | local 1.16.0 | verified 1.15.1 (sha256, notarized, its `--version`), swapped and relaunched; rolled back to 1.16.0 the same way | — |
 
