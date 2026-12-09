@@ -25,6 +25,7 @@ GPP_SCHEMA = SCHEMAS / "v1" / "gpp.schema.json"
 
 ASSERTIONS = {"type", "enum", "const", "properties", "required", "additionalProperties", "propertyNames",
               "minProperties", "items", "minItems", "maxItems", "uniqueItems", "minimum", "maximum", "exclusiveMinimum",
+              "exclusiveMaximum",
               "minLength", "maxLength", "pattern", "oneOf", "anyOf", "allOf", "if", "then", "$ref"}
 ANNOTATIONS = {"$schema", "title", "description", "default", "$defs", "$comment"}
 _cache = {}
@@ -102,6 +103,8 @@ def validate(value, schema, file, path="$"):
             errs.append(f"{path}: above {schema['maximum']}")
         if "exclusiveMinimum" in schema and value <= schema["exclusiveMinimum"]:
             errs.append(f"{path}: not above {schema['exclusiveMinimum']}")
+        if "exclusiveMaximum" in schema and value >= schema["exclusiveMaximum"]:
+            errs.append(f"{path}: not below {schema['exclusiveMaximum']}")
     if isinstance(value, dict):
         props = schema.get("properties", {})
         for key in schema.get("required", []):
