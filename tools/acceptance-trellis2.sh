@@ -38,6 +38,25 @@
 #      - an ordinary picture (the fox) reports neither the warning nor the values.
 #      The fox cut-out at seed 42, a flat card up to 0.2.2, is reseeded too, and is no longer flat; that part needs no
 #      FLAT. Without FLAT the rest of the section is skipped, and says so. ONLY=gate runs sections 1 and 9 alone.
+#  10. Plugin 0.4.0 on Gaea 1.17.0 (mlx-trellis2-swift 0.19.0, MES RFC 0015; vrmx-studio's AB-A-0394), Pixal3D's camera.
+#      The fox cut-out drawn three times its size, off-centre, on a transparent 1600×1100 canvas (past the package's
+#      1024 px cap, so its crop is mapped back from the downscaled frame), its alpha made hard (the fixture's edge is
+#      feathered, and Pixal3D fills out to any alpha at all: against alpha > 0.5 the soft edge read IoU 0.908), run by
+#      name on pixal3d-1024, grounded at 2 m:
+#      - the descriptor states supports.camera on the two Pixal3D models and on no TRELLIS.2 model;
+#      - effective.camera is {fov_x_deg 20, to_mesh rigid, crop a square in the canvas's pixels}; x-gaea.placement is the
+#        root node Gaea added; the camera is the worker's (x-gaea.worker) with the placement composed in: the same
+#        rotation, at scale·c + offset;
+#      - the mesh's centre is in front of the camera;
+#      - Gaea's file through effective.camera and trellis2-inproc's GLB through in-process's own camera land every vertex
+#        on the same pixel (to 0.001 px): the composition, isolated from the model;
+#      - the silhouette through the camera covers the canvas's alpha (IoU ≥ IOU_MIN, 0.97; mlx-3d's corpus read
+#        0.970–0.987): the model and the camera together, end to end;
+#      - the same canvas flattened on grey (opaque, so BiRefNet cuts it out on a frame the package caps at 1024 px, and
+#        the crop is mapped back from that frame) with background remove: the crop a square in the canvas's pixels, the
+#        same pixels as in-process, and a silhouette over the subject (IoU ≥ 0.9, the matte's own edge counting);
+#      - a TRELLIS.2 job reports no camera.
+#      ONLY=camera runs sections 1 and 10 alone.
 #
 #   tools/acceptance-trellis2.sh <short-work-dir> <evidence-dir>
 #
@@ -140,7 +159,7 @@ a, b = bin(sys.argv[1]), bin(sys.argv[2]); print(len(a), len(b)); assert a == b
 PYEOF
 }
 
-if [[ ${ONLY:-} != gate ]]; then
+if [[ -z ${ONLY:-} ]]; then
 # 2. The default request.
 mesh fox $FOX '{"seed":42,"max_faces":20000,"texture_size":512}'
 check "a request with no quality runs trellis2-512 and succeeds" py "
@@ -290,6 +309,7 @@ check "an unnamed request never runs Pixal3D (the default run above was trellis2
 import json; assert json.load(open('$OUT/job-fox.json'))['result']['provenance']['model']['id'] == 'trellis2-512'"
 fi # ONLY
 
+if [[ -z ${ONLY:-} || ${ONLY:-} == gate ]]; then
 # 9. Plugin 0.3.0: the card-collapse gate (AB-A-0382).
 # The fox already cut out, at seed 42, was a flat card up to 0.2.2 (min/max extent 0.011); the gate redraws it. It is a
 # committed fixture, so this part runs without FLAT.
@@ -347,9 +367,77 @@ assert not any(k.startswith('x-trellis2.s') for k in list(e) + list(w)), e"
 else
   say "SKIP  9. the card-collapse gate: no flat picture at $FLAT (set FLAT)"
 fi
+fi # 9
+
+if [[ -z ${ONLY:-} || ${ONLY:-} == camera ]]; then
+# 10. Plugin 0.4.0: Pixal3D's camera (MES RFC 0015, AB-A-0394).
+CAMCHECK=(swift tools/mesh-camera-check.swift)
+kv() { python3 -c "import sys; t=open(sys.argv[1]).read(); print(t.strip()); v=dict(x.split('=') for x in t.split()); sys.exit(0 if eval(sys.argv[2]) else 1)" "$1" "$2" }
+CANVAS=$WORK/fox-canvas.png
+$CAMCHECK pad $CUT $CANVAS 1600 1100 140 300 3 2>> $LOG
+mes "http://127.0.0.1:$P/mes/v0/operations" > "$OUT/operations-camera.json"
+check "supports.camera on pixal3d-1024 and -1536, on no TRELLIS.2 model" py "
+import json; d = {o['operation']: o for o in json.load(open('$OUT/operations-camera.json'))['operations']}['mesh.generate']
+c = {m['id']: m['supports'].get('camera') for m in d['models']}; print(c)
+assert c['pixal3d-1024'] is True and c['pixal3d-1536'] is True and not any(c[m] for m in c if m.startswith('trellis2'))"
+mesh camera $CANVAS '{"seed":42,"max_faces":60000,"texture_size":1024,"placement":"grounded","size_m":2}' pixal3d-1024
+check "effective.camera: 20°, rigid, the crop a square in the canvas's pixels" py "
+import json; j=json.load(open('$OUT/job-camera.json')); assert j['outcome'] == 'succeeded', j.get('error')
+c = j['result']['effective']['camera']; print(c); assert sorted(c) == ['crop', 'fov_x_deg', 'to_mesh'] and c['fov_x_deg'] == 20
+m = c['to_mesh']; R = [[m[0], m[1], m[2]], [m[4], m[5], m[6]], [m[8], m[9], m[10]]]
+assert m[12:] == [0, 0, 0, 1] and all(abs(sum(R[k][i] * R[k][j] for k in range(3)) - (i == j)) < 1e-6 for i in range(3) for j in range(3))
+x, y, w, h = c['crop']; assert abs(w - h) <= 0.01 * w and 140 - 0.1 * w < x < 140 + 768 and 300 - 0.1 * w < y < 300 + 768 and w < 1100, c['crop']"
+check "x-gaea.placement is the root node Gaea added, and the camera is the worker's with it composed in" python3 - $OUT/job-camera.json $OUT/camera.glb <<'PYEOF'
+import json, struct, sys
+j = json.load(open(sys.argv[1])); e = j['result']['effective']; p = e['x-gaea.placement']; c = e['camera']
+w = e['model_params']['x-gaea.worker']['effective']['camera']; print(p, w['to_mesh'][3::4][:3])
+d = open(sys.argv[2], 'rb').read(); n = struct.unpack('<I', d[12:16])[0]; g = json.loads(d[20:20 + n])
+root = g['nodes'][g['scenes'][g.get('scene', 0)]['nodes'][0]]
+assert root['name'] == 'mes_placement' and root['scale'] == [p['scale']] * 3 and root['translation'] == p['offset'], (root, p)
+s, t = p['scale'], p['offset']
+assert all(abs(c['to_mesh'][i] - w['to_mesh'][i]) < 1e-12 for i in (0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 15))
+assert all(abs(c['to_mesh'][i] - (s * w['to_mesh'][i] + t[k])) < 1e-9 for k, i in enumerate((3, 7, 11)))
+assert c['crop'] == w['crop'] and c['fov_x_deg'] == w['fov_x_deg']
+PYEOF
+check "the mesh's centre is in front of the camera" py "
+import json; r=json.load(open('$OUT/job-camera.json'))['result']; c=r['effective']['camera']['to_mesh']
+b=[o for o in r['outputs'] if o['name']=='mesh'][0]['bounds']; ctr=[(lo + hi) / 2 for lo, hi in zip(b['min'], b['max'])]
+d=[ctr[k] - c[3 + 4 * k] for k in range(3)]; z=c[2] * d[0] + c[6] * d[1] + c[10] * d[2]; print('q.z', z); assert z < 0"
+if [[ -x $INPROC ]]; then
+  $INPROC --image $CANVAS --model pixal3d-1024 --seed 42 --faces 60000 --texture-size 1024 --background alpha --models-root "$MODELS" --out $OUT/inproc-camera.glb > $OUT/inproc-camera.json 2>> $LOG
+  py "import json; print(json.dumps(json.load(open('$OUT/inproc-camera.json'))['camera']))" > $OUT/inproc-camera-camera.json
+  check "Pixal3D's buffers on the canvas are trellis2-inproc's, byte for byte" bufs $OUT/camera.glb $OUT/inproc-camera.glb
+  $CAMCHECK compare $OUT/camera.glb $OUT/job-camera.json $OUT/inproc-camera.glb $OUT/inproc-camera-camera.json > $OUT/camera-compare.txt 2>> $LOG
+  check "Gaea's file through effective.camera puts every vertex on in-process's pixel (≤ 0.001 px)" kv $OUT/camera-compare.txt 'float(v["max_px"]) <= 1e-3'
+else
+  say "SKIP  the in-process comparison: no $INPROC"
+fi
+IOU_MIN=${IOU_MIN:-0.97}
+$CAMCHECK iou $OUT/camera.glb $OUT/job-camera.json $CANVAS $WORK/camera-mask.png > $OUT/camera-iou.txt 2>> $LOG
+check "its silhouette through the camera covers the canvas's alpha (IoU ≥ $IOU_MIN), every face in front" kv $OUT/camera-iou.txt "float(v['iou']) >= $IOU_MIN and float(v['in_front']) == 1"
+# The same canvas opaque: BiRefNet cuts it out on the package's capped frame, and the crop comes back in the canvas's pixels.
+OPAQUE=$WORK/fox-canvas-grey.png
+$CAMCHECK pad $CUT $OPAQUE 1600 1100 140 300 3 808080 2>> $LOG
+mesh camera-remove $OPAQUE '{"seed":42,"max_faces":60000,"texture_size":1024}' pixal3d-1024
+check "an opaque 1600×1100 picture, cut out by BiRefNet: the crop a square in its pixels" py "
+import json; j=json.load(open('$OUT/job-camera-remove.json')); assert j['outcome'] == 'succeeded', j.get('error')
+e = j['result']['effective']; c = e['camera']; print(e['background'], c['crop']); x, y, w, h = c['crop']
+assert e['background'] == 'remove' and abs(w - h) <= 0.01 * w and 140 - 0.1 * w < x < 140 + 768 and 300 - 0.1 * w < y < 300 + 768 and w < 1100"
+if [[ -x $INPROC ]]; then
+  $INPROC --image $OPAQUE --model pixal3d-1024 --seed 42 --faces 60000 --texture-size 1024 --background remove --models-root "$MODELS" --out $OUT/inproc-camera-remove.glb > $OUT/inproc-camera-remove.json 2>> $LOG
+  py "import json; print(json.dumps(json.load(open('$OUT/inproc-camera-remove.json'))['camera']))" > $OUT/inproc-camera-remove-camera.json
+  $CAMCHECK compare $OUT/camera-remove.glb $OUT/job-camera-remove.json $OUT/inproc-camera-remove.glb $OUT/inproc-camera-remove-camera.json > $OUT/camera-remove-compare.txt 2>> $LOG
+  check "and Gaea's file through its camera puts every vertex on in-process's pixel (≤ 0.001 px)" kv $OUT/camera-remove-compare.txt 'float(v["max_px"]) <= 1e-3'
+fi
+$CAMCHECK iou $OUT/camera-remove.glb $OUT/job-camera-remove.json $CANVAS $WORK/camera-remove-mask.png > $OUT/camera-remove-iou.txt 2>> $LOG
+check "and its silhouette lies over the subject (IoU ≥ 0.9 against the canvas's alpha)" kv $OUT/camera-remove-iou.txt "float(v['iou']) >= 0.9 and float(v['in_front']) == 1"
+[[ -f $OUT/job-fox.json ]] || mesh fox $FOX '{"seed":42,"max_faces":20000,"texture_size":512}'
+check "a TRELLIS.2 job reports no camera, but the placement" py "
+import json; e=json.load(open('$OUT/job-fox.json'))['result']['effective']; assert 'camera' not in e and 'scale' in e['x-gaea.placement'], e"
+fi # 10
 stop $P
 mkdir -p "$OUT/sessions"; cp $H/Logs/sessions/*.gpp "$OUT/sessions/" 2>/dev/null
-if [[ ${ONLY:-} != gate ]]; then
+if [[ -z ${ONLY:-} ]]; then
 # A 70 GB budget: Pixal3D's bf16 lane (71.3 GB) doesn't fit, its bf16-lowmem lane (60.3 GB) does.
 H3=$WORK/mid; P3=17679
 start $H3 $P3 --budget-bytes 70000000000

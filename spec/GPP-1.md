@@ -188,9 +188,19 @@ Meshes travel as glTF 2.0 binary files (`model/gltf-binary`), MES Mesh 0.1's for
   to the request's `size_m` (§1.4) with a root node over the scene, writes the disclosure and licences into
   `asset.extras.mes` and `asset.copyright` (§1.11, §1.12), and renders the `preview` itself (§1.7). A worker needn't
   write a preview; one it writes is replaced.
-- **Inputs**: a mesh input (`mesh.rig`) is passed as the client sent it, a GLB Gaea has read. An image input is passed
-  as sent; `params.background` tells the worker what to do with it: `alpha` (it has transparency and is already cut
-  out: use its alpha as the mask), `remove` (cut the object out first) or `keep` (use the whole picture).
+- **Inputs**: a mesh input (`mesh.rig`) is passed as the client sent it, a GLB Gaea has read. An image input is
+  upright (no orientation tag left to apply, Gaea 1.17.0): a PNG or JPEG as the client sent it, anything else, or a
+  picture an orientation tag turns, as an upright PNG with its alpha kept. `params.background` tells the worker what to
+  do with it: `alpha` (it has transparency and is already cut out: use its alpha as the mask), `remove` (cut the object
+  out first) or `keep` (use the whole picture).
+- **The camera** (`mesh.generate`, Mesh §3.1, RFC 0015, media-engine-spec v0.20.0; Gaea 1.17.0). An offer that states
+  `supports.camera: true` reports, on every successful run, `effective.camera`: `{fov_x_deg, to_mesh, crop}`, the
+  pinhole through which the model read the picture. `to_mesh` is the camera-to-world matrix, 16 numbers row-major,
+  rigid, glTF's camera convention, **in the scene frame of the GLB the worker wrote**: Gaea composes its placement into
+  it (`MeshCamera.placed`) and reports the placement itself as `effective["x-gaea.placement"]`, `{scale, offset}`.
+  `crop` is `[x, y, w, h]` in pixels of the image input the worker received, which is upright. A worker that can't
+  report a square-pixel camera for a run reports none and says so with a warning. Gaea refuses a camera that isn't
+  rigid as the worker's error, and drops `effective.camera` from an offer that doesn't state the key.
 - `params.resolution` is always set for an offer that lists `supports.resolutions`: the request's, or the offer's first.
 
 **A part made to fit a body** (`mesh.generate_part`, Mesh §3.3, RFC 0009, media-engine-spec v0.14.0; AB-T-0482). A model makes one part of a character (hair first) for the body it goes

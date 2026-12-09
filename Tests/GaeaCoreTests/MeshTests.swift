@@ -60,6 +60,57 @@ import UniformTypeIdentifiers
         #expect(abs((bounds.extents.max() ?? 0) - 1.8) < 1e-6)
     }
 
+    /// A model's camera (RFC 0015) with the placement composed in: every vertex lands on the same pixel through the placed
+    /// camera in the file as through the model's camera in the model's frame (AB-A-0394).
+    @Test func theCameraFollowsThePlacement() throws {
+        var glb = try Self.box()
+        let model = try glb.facts().bounds
+        // A camera 6 units in front of the box's centre, looking down −Z at it, turned 30° about Y.
+        let a = 30.0 * .pi / 180
+        let rotation = [cos(a), 0, sin(a), 0, 1, 0, -sin(a), 0, cos(a)]
+        let position = [model.center[0] + 6 * sin(a), model.center[1], model.center[2] + 6 * cos(a)]
+        let camera = MeshCamera(fovX: 20, rotation: rotation, position: position, crop: [-12.5, 30, 281, 281])
+        let placed = try GaeaEngine.place(&glb, grounded: true, size: 2)
+        let value = try #require(try GaeaEngine.placedCamera(camera.json, stated: true, placed: placed, title: "Pixal3D"))
+        let composed = try #require(MeshCamera(value))
+        #expect(composed.problems().isEmpty && composed.rotation == camera.rotation && composed.crop == camera.crop)
+        for corner in [model.min, model.max, model.center] {
+            let inFile = (0..<3).map { corner[$0] * placed.scale + placed.offset[$0] }
+            let before = try #require(camera.project(corner)), after = try #require(composed.project(inFile))
+            #expect(abs(before.u - after.u) < 1e-9 && abs(before.v - after.v) < 1e-9)
+        }
+        // An offer that doesn't state supports.camera reports none; a camera that isn't one is the worker's error.
+        #expect(try GaeaEngine.placedCamera(camera.json, stated: false, placed: placed, title: "TRELLIS.2") == nil)
+        #expect(try GaeaEngine.placedCamera(nil, stated: true, placed: placed, title: "Pixal3D") == nil)
+        let scaled = MeshCamera(fovX: 20, toMesh: [2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 5, 0, 0, 0, 1], crop: [0, 0, 10, 10])
+        #expect(throws: MESError.self) { try GaeaEngine.placedCamera(scaled.json, stated: true, placed: placed, title: "Pixal3D") }
+        #expect(throws: MESError.self) { try GaeaEngine.placedCamera(["fov_x_deg": 20], stated: true, placed: placed, title: "Pixal3D") }
+    }
+
+    /// mesh.generate's picture reaches the worker upright (1.17.0): a JPEG an orientation tag turns becomes an upright PNG.
+    @Test func aTurnedPictureIsSentUpright() throws {
+        let dir = FileManager.default.temporaryDirectory.appending(path: "gaea-mesh-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let (w, h) = (6, 4)
+        let pixels = [UInt8](repeating: 128, count: w * h * 4)
+        let image = CGImage(width: w, height: h, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: w * 4,
+                            space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipLast.rawValue),
+                            provider: CGDataProvider(data: Data(pixels) as CFData)!, decode: nil, shouldInterpolate: false, intent: .defaultIntent)!
+        func jpeg(_ name: String, orientation: Int) -> URL {
+            let url = dir.appending(path: name)
+            let dest = CGImageDestinationCreateWithURL(url as CFURL, UTType.jpeg.identifier as CFString, 1, nil)!
+            CGImageDestinationAddImage(dest, image, [kCGImagePropertyOrientation: orientation] as CFDictionary)
+            _ = CGImageDestinationFinalize(dest)
+            return url
+        }
+        #expect(try GaeaEngine.uprightImage(jpeg("plain.jpg", orientation: 1), into: dir) == nil)
+        let upright = try #require(try GaeaEngine.uprightImage(jpeg("turned.jpg", orientation: 6), into: dir))
+        let source = try #require(CGImageSourceCreateWithURL(upright as CFURL, nil))
+        let props = try #require(CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any])
+        #expect(props[kCGImagePropertyPixelWidth] as? Int == h && props[kCGImagePropertyPixelHeight] as? Int == w)
+    }
+
     @Test func disclosureAndAttributionInTheFile() throws {
         var glb = try Self.box()
         let license = License(spdx: "LicenseRef-DINOv3", commercialUse: .yes, attribution: "Built with DINOv3")

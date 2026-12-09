@@ -117,9 +117,11 @@ extension GaeaEngine {
                                         message: "\(title) can't remove a background; the whole picture was used.", param: P.background))
             }
             params[P.background] = .string(background)
-            // Workers read PNG or JPEG (GPP-1 §3.3.4): anything else ImageIO reads becomes a PNG, alpha kept.
-            if !["png", "jpg", "jpeg"].contains(url.pathExtension.lowercased()) {
-                inputs[MeshProfile.Input.image] = [.file(try Self.workerPNG(url, into: inputDirectory), mediaType: "image/png")]
+            // Workers read PNG or JPEG (GPP-1 §3.3.4), upright: anything else ImageIO reads, and any picture whose orientation
+            // tag turns it, becomes an upright PNG, alpha kept. A model reads the pixels as stored, so before 1.17.0 a turned
+            // photo reached it on its side; a camera's crop (RFC 0015) is in the upright picture's pixels.
+            if let upright = try Self.uprightImage(url, into: inputDirectory) {
+                inputs[MeshProfile.Input.image] = [.file(upright, mediaType: "image/png")]
             }
             // §1.9: an offer's default above its limit (an operator's cap, Gaea 1.5.0) is reduced to it, with a warning;
             // a request's own value past the limit never gets here (MESKit refuses it).
@@ -215,6 +217,7 @@ extension GaeaEngine {
                                                 outputDirectory: context.outputDirectory, specs: context.descriptor.outputs)
         let placement = context.param(P.placement)?.stringValue ?? "centered"
         let size = context.param(P.size)?.numberValue ?? 1
+        var placed: (scale: Double, offset: [Double])?
         for output in produced {
             // The worker's own preview, if it wrote one, is replaced by Gaea's of the placed result.
             if output.name == MeshProfile.Output.preview { continue }
@@ -229,7 +232,7 @@ extension GaeaEngine {
             }
             // A rig keeps its input's disclosure; a part is generated, and stays where its model put it, on its body.
             let generated = route.operation != "mesh.rig"
-            if route.operation == "mesh.generate" { try Self.place(&glb, grounded: placement == "grounded", size: size) }
+            if route.operation == "mesh.generate" { placed = try Self.place(&glb, grounded: placement == "grounded", size: size) }
             Self.stamp(&glb, license: route.offer.license, title: title, generated: generated)
             let meshURL = context.outputDirectory.appending(path: "\(output.name).glb")
             try glb.data().write(to: meshURL)
@@ -247,6 +250,15 @@ extension GaeaEngine {
         if route.operation == "mesh.generate" {
             effective[P.placement] = .string(placement)
             effective[P.size] = .number(size)
+            // The placement itself, host-only (RFC 0015's alternative: a client composes nothing, but may want it), and the
+            // model's camera with the placement composed in.
+            if let placed {
+                effective[Self.placementExtension] = .object(["scale": .number(placed.scale),
+                                                              "offset": .array(placed.offset.map { .number($0) })])
+            }
+            effective[MeshProfile.Effective.camera] = try Self.placedCamera(
+                effective[MeshProfile.Effective.camera], stated: route.offer.supports(MeshProfile.SupportsKey.camera)?.boolValue == true,
+                placed: placed, title: title)
             for key in [P.background, P.resolution] where effective[key] == nil { effective[key] = params[key]?.mes }
         } else if route.operation == Self.generatePart {
             // §3.3: what the job used, `background` included (`alpha` or `remove`), whatever the worker reported.
@@ -320,9 +332,32 @@ extension GaeaEngine {
         return stride(from: 3, to: pixels.count, by: 4).contains { pixels[$0] < 255 }
     }
 
+    /// `effective["x-gaea.placement"]` on a `mesh.generate` result: `{scale, offset}`, the root node Gaea put over the model's
+    /// scene (`p · scale + offset`, Mesh §1.4), so a client can map the model's own frame to the file's.
+    static let placementExtension = "x-gaea.placement"
+
+    /// The camera a worker reported in `effective.camera` (GPP-1 §3.3.4), in its GLB's own frame, with Gaea's placement
+    /// composed in (Mesh §3.1, RFC 0015: `MeshCamera.placed`). Nil when the offer doesn't state `supports.camera` (an offer
+    /// without it reports none) or the worker reported none. A camera that isn't one is the worker's error.
+    static func placedCamera(_ value: MESValue?, stated: Bool, placed: (scale: Double, offset: [Double])?,
+                             title: String) throws -> MESValue? {
+        guard stated, let value else { return nil }
+        guard let camera = MeshCamera(value) else {
+            throw MESError(.engineError, "\(title) reported a camera that isn't {fov_x_deg, to_mesh, crop}.")
+        }
+        let problems = camera.problems()
+        guard problems.isEmpty else {
+            throw MESError(.engineError, "\(title) reported a camera that isn't one: \(problems.joined(separator: "; ")).")
+        }
+        guard let placed else { return camera.json }
+        return camera.placed(scale: placed.scale, offset: placed.offset).json
+    }
+
     /// Places the scene (Mesh §1.4): a new root node over the default scene's roots, scaling uniformly so the longest
-    /// extent is `size` metres and moving the box's centre to the origin (or its lowest point to Y = 0).
-    static func place(_ glb: inout GLB, grounded: Bool, size: Double) throws {
+    /// extent is `size` metres and moving the box's centre to the origin (or its lowest point to Y = 0). Returns the
+    /// root's scale and translation.
+    @discardableResult
+    static func place(_ glb: inout GLB, grounded: Bool, size: Double) throws -> (scale: Double, offset: [Double]) {
         let bounds = try glb.facts().bounds
         let (scale, offset) = MeshProfile.placement(bounds, grounded: grounded, size: size)
         let sceneIndex = glb.json["scene"]?.intValue ?? 0
@@ -343,6 +378,7 @@ extension GaeaEngine {
         } else {
             glb.set("scenes", sceneIndex, scene)
         }
+        return (scale, offset)
     }
 
     /// The licence and disclosure in the file (Mesh §1.11, §1.12; Base §10.2 rule 2). `mesh.rig` keeps the input's and

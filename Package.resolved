@@ -1,5 +1,5 @@
 {
-  "originHash" : "afc147bbee4b86a57ed8ab9283683407c50f2b1b46420ad26f0b3cad378a8d29",
+  "originHash" : "35158d4df49275cb29da8ab31216a7a6337d6b12e1e9b1075caa6bbd8bfa949a",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -105,8 +105,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/xocialize/media-engine-spec.git",
       "state" : {
-        "revision" : "743a4fe6ee3ee5be3dfb110fa5826fb1d3521740",
-        "version" : "0.19.0"
+        "revision" : "ac345368633626e7adc67d79832d68e8768427e6",
+        "version" : "0.20.0"
       }
     },
     {
