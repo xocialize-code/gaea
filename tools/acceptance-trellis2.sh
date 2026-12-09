@@ -54,7 +54,9 @@
 #        0.970–0.987): the model and the camera together, end to end;
 #      - the same canvas flattened on grey (opaque, so BiRefNet cuts it out on a frame the package caps at 1024 px, and
 #        the crop is mapped back from that frame) with background remove: the crop a square in the canvas's pixels, the
-#        same pixels as in-process, and a silhouette over the subject (IoU ≥ 0.9, the matte's own edge counting);
+#        same pixels as in-process, and a silhouette inside the canvas's alpha: BiRefNet cuts out the fox, not the photo's oval, so
+#        at least 98 % of the silhouette lies on the canvas's alpha and it covers at least 40 % of it (a crop in the
+#        capped frame's pixels would be 1.56 times off and miss it);
 #      - a TRELLIS.2 job reports no camera.
 #      ONLY=camera runs sections 1 and 10 alone.
 #
@@ -430,7 +432,7 @@ if [[ -x $INPROC ]]; then
   check "and Gaea's file through its camera puts every vertex on in-process's pixel (≤ 0.001 px)" kv $OUT/camera-remove-compare.txt 'float(v["max_px"]) <= 1e-3'
 fi
 $CAMCHECK iou $OUT/camera-remove.glb $OUT/job-camera-remove.json $CANVAS $WORK/camera-remove-mask.png > $OUT/camera-remove-iou.txt 2>> $LOG
-check "and its silhouette lies over the subject (IoU ≥ 0.9 against the canvas's alpha)" kv $OUT/camera-remove-iou.txt "float(v['iou']) >= 0.9 and float(v['in_front']) == 1"
+check "and its silhouette lies inside the canvas's alpha (≥ 98 % of it, covering ≥ 40 % of the alpha)" kv $OUT/camera-remove-iou.txt "float(v['inside']) >= 0.98 and int(v['drawn']) >= 0.4 * int(v['alpha']) and float(v['in_front']) == 1"
 [[ -f $OUT/job-fox.json ]] || mesh fox $FOX '{"seed":42,"max_faces":20000,"texture_size":512}'
 check "a TRELLIS.2 job reports no camera, but the placement" py "
 import json; e=json.load(open('$OUT/job-fox.json'))['result']['effective']; assert 'camera' not in e and 'scale' in e['x-gaea.placement'], e"

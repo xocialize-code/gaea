@@ -1,0 +1,5 @@
+on  trellis2-512  TRELLIS.2 512  [com.xocialize.gaea.trellis2 0.4.0] lanes: bf16* 38.00 GB
+on  trellis2-1024  TRELLIS.2 1024  [com.xocialize.gaea.trellis2 0.4.0] lanes: bf16* 69.00 GB
+on  trellis2-1536  TRELLIS.2 1536  [com.xocialize.gaea.trellis2 0.4.0] lanes: bf16* 72.00 GB
+on  pixal3d-1024  Pixal3D 1024  [com.xocialize.gaea.trellis2 0.4.0] lanes: bf16* 71.31 GB, bf16-lowmem 60.31 GB
+on  pixal3d-1536  Pixal3D 1536  [com.xocialize.gaea.trellis2 0.4.0] lanes: bf16* 76.22 GB, bf16-lowmem 65.22 GB

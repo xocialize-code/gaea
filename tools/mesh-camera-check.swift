@@ -2,7 +2,8 @@
 //
 //   swift tools/mesh-camera-check.swift iou <file.glb> <camera.json> <picture.png> [mask.png]
 //       Draws the scene's triangles through the camera at the picture's size and compares the silhouette with the
-//       picture's alpha (> 0.5): prints "iou=<n> drawn=<pixels> alpha=<pixels> in_front=<share>". mask.png, if given, is
+//       picture's alpha (> 0.5): prints "iou=<n> inside=<share of the silhouette on the alpha> drawn=<pixels>
+//       alpha=<pixels> in_front=<share of triangles>". mask.png, if given, is
 //       the silhouette (white) over the alpha (red) for a person to look at.
 //   swift tools/mesh-camera-check.swift compare <a.glb> <a-camera.json> <b.glb> <b-camera.json>
 //       Projects each file's vertices through its own camera and compares them vertex for vertex (the two must hold the
@@ -163,8 +164,8 @@ case "iou" where args.count >= 4:
         if drawn[i] && s { inter += 1 }; if drawn[i] || s { union += 1 }
     }
     let triangleCount = mesh.indices.count / 3
-    print(String(format: "iou=%.4f drawn=%d alpha=%d in_front=%.4f", union > 0 ? Double(inter) / Double(union) : 0, drew, solid,
-                 triangleCount > 0 ? Double(front) / Double(triangleCount) : 0))
+    print(String(format: "iou=%.4f inside=%.4f drawn=%d alpha=%d in_front=%.4f", union > 0 ? Double(inter) / Double(union) : 0,
+                 drew > 0 ? Double(inter) / Double(drew) : 0, drew, solid, triangleCount > 0 ? Double(front) / Double(triangleCount) : 0))
     if args.count >= 5 {
         var out = [UInt8](repeating: 0, count: w * h * 4)
         for i in 0..<(w * h) {

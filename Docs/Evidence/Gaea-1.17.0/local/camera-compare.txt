@@ -1,0 +1,1 @@
+max_px=2.27e-13 mean_px=2.57e-14 vertices=35347

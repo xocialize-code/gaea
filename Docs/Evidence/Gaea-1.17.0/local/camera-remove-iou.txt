@@ -1,0 +1,1 @@
+iou=0.5311 inside=1.0000 drawn=141730 alpha=266826 in_front=1.0000
