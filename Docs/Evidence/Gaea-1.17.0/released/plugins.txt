@@ -1,0 +1,1 @@
+Installed TRELLIS.2 0.4.0 (com.xocialize.gaea.trellis2), enabled.

@@ -1,0 +1,41 @@
+# TRELLIS.2 acceptance (AB-T-0467) 2026-12-09T20:18:55Z: Gaea 1.17.0, trellis2 0.4.0, source github
+host: Mac17,14 Apple M5 Max, 128 GB, macOS 27.3
+PASS  add trellis2 0.4.0 by repo URL
+      on  trellis2-512  TRELLIS.2 512  [com.xocialize.gaea.trellis2 0.4.0] lanes: bf16* 38.00 GB
+      on  trellis2-1024  TRELLIS.2 1024  [com.xocialize.gaea.trellis2 0.4.0] lanes: bf16* 69.00 GB
+      on  trellis2-1536  TRELLIS.2 1536  [com.xocialize.gaea.trellis2 0.4.0] lanes: bf16* 72.00 GB
+      on  pixal3d-1024  Pixal3D 1024  [com.xocialize.gaea.trellis2 0.4.0] lanes: bf16* 71.31 GB, bf16-lowmem 60.31 GB
+      on  pixal3d-1536  Pixal3D 1536  [com.xocialize.gaea.trellis2 0.4.0] lanes: bf16* 76.22 GB, bf16-lowmem 65.22 GB
+['pixal3d-1024', 'pixal3d-1536', 'trellis2-1024', 'trellis2-1536', 'trellis2-512']
+PASS  mesh.generate is Mesh 0.1 with the three TRELLIS.2 models and their tiers, and Pixal3D by name only
+{'memory': {'idle_unload_s': 900}, 'queue_depth': 0, 'resident_models': [], 'status': 'ok'}
+PASS  GET /health states the idle policy (900 s)
+{'trellis2-512': None, 'trellis2-1024': None, 'trellis2-1536': None, 'pixal3d-1024': True, 'pixal3d-1536': True}
+PASS  supports.camera on pixal3d-1024 and -1536, on no TRELLIS.2 model
+      camera: succeeded pixal3d-1024 172.777 s [('mesh', 54176, 1024), ('preview', None, None)]
+{'crop': [189.0625, 387.5, 671.875, 671.875], 'fov_x_deg': 20, 'to_mesh': [1, 0, 0, -0.0008206114576638006, 0, 1, 0, 1.0077978715283409, 0, 0, 1, 6.188782531799111, 0, 0, 0, 1]}
+PASS  effective.camera: 20°, rigid, the crop a square in the canvas's pixels
+{'offset': [-0.0008206114576638006, 1.0077978715283409, -0.19367560682719753], 'scale': 2.250799146164293} [0, 0, 2.8356409098088546]
+PASS  x-gaea.placement is the root node Gaea added, and the camera is the worker's with it composed in
+q.z -6.188782531799111
+PASS  the mesh's centre is in front of the camera
+[Prewarm] pixal3d-1024: paged 10 file(s) / 14.3 GB into cache in 0.5s
+4451469 4451469
+PASS  Pixal3D's buffers on the canvas are trellis2-inproc's, byte for byte
+max_px=2.27e-13 mean_px=2.57e-14 vertices=35347
+PASS  Gaea's file through effective.camera puts every vertex on in-process's pixel (≤ 0.001 px)
+iou=0.9860 inside=1.0000 drawn=263100 alpha=266826 in_front=1.0000
+PASS  its silhouette through the camera covers the canvas's alpha (IoU ≥ 0.97), every face in front
+      camera-remove: succeeded pixal3d-1024 160.486 s [('mesh', 57952, 1024), ('preview', None, None)]
+remove [231.25, 410.9375, 587.5, 587.5]
+PASS  an opaque 1600×1100 picture, cut out by BiRefNet: the crop a square in its pixels
+[Prewarm] pixal3d-1024: paged 10 file(s) / 14.3 GB into cache in 3.5s
+max_px=1.61e-13 mean_px=2.89e-14 vertices=53285
+PASS  and Gaea's file through its camera puts every vertex on in-process's pixel (≤ 0.001 px)
+iou=0.5311 inside=1.0000 drawn=141730 alpha=266826 in_front=1.0000
+PASS  and its silhouette lies inside the canvas's alpha (≥ 98 % of it, covering ≥ 40 % of the alpha)
+      fox: succeeded trellis2-512 31.743 s [('mesh', 19888, 512), ('preview', None, None)]
+PASS  a TRELLIS.2 job reports no camera, but the placement
+OK
+PASS  transcript com.xocialize.gaea.trellis2-0.4.0-2026-12-09T201900Z-64d5a660.gpp passes validate.py
+== 15 passed, 0 failed

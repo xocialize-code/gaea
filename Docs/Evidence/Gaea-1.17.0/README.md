@@ -24,6 +24,7 @@ upright input. mlx-3d made Pixal3D report its crop (mlx-trellis2-swift 0.19.0, A
 | Plugin golden (`scripts/golden.sh`): every case over GPP against `trellis2-inproc` | trellis2 0.4.0 dist | **50 passed, 0 failed**. Stock TRELLIS.2 GLBs are byte for byte 0.3.0's; Pixal3D's BIN chunks are 0.3.0's (the JSON adds the crop); each camera is in-process's | `/Volumes/DEV_VOL1/Evidence/trellis2-camera/golden/` |
 | MES conformance 0.20.0 with the demo 0.6.1 from GitHub and trellis2 0.4.0 from a stand-in, `--job-timeout 1800` | local 1.17.0 | **64 passed, 0 failed, 61 skipped**: Base, Image, Audio and Mesh 0.1 conform; no crash rows. MESH-019 passes on Pixal3D itself for the first time (it had passed only on the mock): `pixal3d-1024` and `-1536` report 20° over the ball's crop `[31, 31, 194, 194]`, composed with the placement; `trellis2-512` reports none, as its offer states | [local/conformance/report.md](local/conformance/report.md) |
 | [tools/acceptance-trellis2.sh](../../../tools/acceptance-trellis2.sh) `ONLY=camera` (sections 1 and 10), trellis2 0.4.0 from a stand-in | local 1.17.0 | **14 passed, 1 failed**, then 15 of 15 with the remove check rewritten (below) | [local/acceptance.log](local/acceptance.log) |
+| The same, `REPO_FROM=github`: Gaea 1.17.0 from GitHub (the published zip: digest checked, notarized and stapled) and trellis2 0.4.0 from GitHub | 1.17.0 from GitHub | **15 passed, 0 failed**, the new remove check included; every number the same as the local run's (the same GLBs) | [released/acceptance.log](released/acceptance.log) |
 
 What section 10 showed, on `fox-cutout.png` ×3 pasted at (140, 300) on a 1600×1100 transparent canvas (an off-centre,
 non-square picture), `pixal3d-1024`, grounded, `size_m` 2:
@@ -47,7 +48,7 @@ BiRefNet cuts out the fox, not the photo's oval behind it, so the silhouette is 
 asks that ≥ 98 % of the silhouette lie inside the canvas's alpha and cover ≥ 40 % of it. A crop left in the 1024-px
 frame would be 1.56 times off and fail it; a sideways error of a few tens of pixels would not. The same files score
 100 % inside, covering 53 % ([local/camera-remove-iou.txt](local/camera-remove-iou.txt)). The from-GitHub run of the
-released builds runs the new check.
+released builds ran the new check and passed.
 
 ## The conformance run that crashed
 
