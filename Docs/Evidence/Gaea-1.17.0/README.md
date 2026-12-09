@@ -20,7 +20,7 @@ upright input. mlx-3d made Pixal3D report its crop (mlx-trellis2-swift 0.19.0, A
 
 | Check | Build | Result | Record |
 |---|---|---|---|
-| Unit tests (`MeshTests.theCameraFollowsThePlacement`, `aTurnedPictureIsSentUpright`; plugin's `pixal3dReportsItsCameraAndStockDoesNot`, `theCameraComesFromTheResponseAndTheCropFromTheGLB`) | local 1.17.0 | 150 tests in 27 suites passed (`GAEA_TEST_SKIP_TRAP=1 swift test`) | — |
+| Unit tests (`MeshTests.theCameraFollowsThePlacement`, `aTurnedPictureIsSentUpright`; plugin's `pixal3dReportsItsCameraAndStockDoesNot`, `theCameraComesFromTheResponseAndTheCropFromTheGLB`) | local 1.17.0 | Gaea: 150 tests in 27 suites passed (`GAEA_TEST_SKIP_TRAP=1 swift test`); trellis2 0.4.0: 10 tests passed (`swift test`) | — |
 | Plugin golden (`scripts/golden.sh`): every case over GPP against `trellis2-inproc` | trellis2 0.4.0 dist | **50 passed, 0 failed**. Stock TRELLIS.2 GLBs are byte for byte 0.3.0's; Pixal3D's BIN chunks are 0.3.0's (the JSON adds the crop); each camera is in-process's | `/Volumes/DEV_VOL1/Evidence/trellis2-camera/golden/` |
 | MES conformance 0.20.0 with the demo 0.6.1 from GitHub and trellis2 0.4.0 from a stand-in, `--job-timeout 1800` | local 1.17.0 | **64 passed, 0 failed, 61 skipped**: Base, Image, Audio and Mesh 0.1 conform; no crash rows. MESH-019 passes on Pixal3D itself for the first time (it had passed only on the mock): `pixal3d-1024` and `-1536` report 20° over the ball's crop `[31, 31, 194, 194]`, composed with the placement; `trellis2-512` reports none, as its offer states | [local/conformance/report.md](local/conformance/report.md) |
 | [tools/acceptance-trellis2.sh](../../../tools/acceptance-trellis2.sh) `ONLY=camera` (sections 1 and 10), trellis2 0.4.0 from a stand-in | local 1.17.0 | **14 passed, 1 failed**, then 15 of 15 with the remove check rewritten (below) | [local/acceptance.log](local/acceptance.log) |
@@ -40,7 +40,7 @@ non-square picture), `pixal3d-1024`, grounded, `size_m` 2:
 
 **The fixture's edge matters.** Pixal3D fills out to any alpha above zero. On the first run the canvas kept the
 cut-out's feathered edge (295,995 pixels above 0, 266,826 above 127), the mesh covered the feather, and the IoU was
-0.908 ([local-soft-edge on DEV_VOL1]). With a hard edge it is 0.986. A client comparing a silhouette should threshold
+0.908 (`/Volumes/DEV_VOL1/Evidence/trellis2-camera/local-soft-edge/`). With a hard edge it is 0.986. A client comparing a silhouette should threshold
 the alpha it sent the way the model reads it.
 
 **The remove check was rewritten after the run.** It asked for IoU ≥ 0.9 against the canvas's alpha and got 0.531:
