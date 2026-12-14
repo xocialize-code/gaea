@@ -1,0 +1,42 @@
+# Ming-Image Design-Layer acceptance (AB-T-0390) 2026-12-14T20:14:53Z — Gaea 1.17.0, ming-image 0.5.1, source github
+host: Mac17,14 Apple M5 Max, 128 GB, macOS 27.3
+PASS  add by repo URL installs ming-image 0.5.1
+PASS  image.decompose is offered with ming-image-layer, layer_count up to 12, composite an output
+      4 layers at 1024: 688.4 s from submit to settled (launch, prepare int8, decompose); worker run 686.992 s
+PASS  4 layers and the composite, each 1024², effective.layer_count 4
+      1280×720: worker drew {'height': 720, 'width': 1280}; outputs [('layers', 1280, 720), ('layers', 1280, 720), ('layers', 1280, 720), ('layers', 1280, 720)]
+PASS  the 1280×720 poster gives 4 layers at 1280×720, and no composite unless asked
+PASS  a 3-layer plan without layer_count gives 3 layers, effective.layer_count 3
+      draft: worker run 151.023 s, drew {'height': 512, 'width': 512}
+PASS  quality draft runs the 512 bucket and returns the input's size
+PASS  layer_count 13 is 422 out_of_limits
+PASS  a plan of 3 layers with layer_count 4 is 400 invalid_request
+PASS  outputs without layers is 400
+      transparent input: warnings ['alpha_reapplied']
+layers-0.png: 0 pixels above the input's alpha, by at most 0
+layers-1.png: 0 pixels above the input's alpha, by at most 0
+PASS  a transparent input's clear pixels stay clear in every layer
+Docs/Evidence/ming-image-0.5.1/layer/job-4.json: back layer Docs/Evidence/ming-image-0.5.1/layer/gaea-4/layers-3.png soft 0.0, input opaque 0.9999, soft there 0.0 (translucent False); job warnings []; worker warnings []
+PASS  back_layer_translucent on job-4 exactly when its back-most layer is partly transparent where the input is opaque
+Docs/Evidence/ming-image-0.5.1/layer/job-wide.json: back layer Docs/Evidence/ming-image-0.5.1/layer/gaea-wide/layers-3.png soft 0.0, input opaque 0.9999, soft there 0.0 (translucent False); job warnings []; worker warnings []
+PASS  back_layer_translucent on job-wide exactly when its back-most layer is partly transparent where the input is opaque
+Docs/Evidence/ming-image-0.5.1/layer/job-plan.json: back layer Docs/Evidence/ming-image-0.5.1/layer/gaea-plan/layers-2.png soft 1.0, input opaque 0.9998, soft there 1.0 (translucent True); job warnings ['back_layer_translucent']; worker warnings []
+PASS  back_layer_translucent on job-plan exactly when its back-most layer is partly transparent where the input is opaque
+Docs/Evidence/ming-image-0.5.1/layer/job-draft.json: back layer Docs/Evidence/ming-image-0.5.1/layer/gaea-draft/layers-3.png soft 0.0, input opaque 0.9998, soft there 0.0 (translucent False); job warnings []; worker warnings []
+PASS  back_layer_translucent on job-draft exactly when its back-most layer is partly transparent where the input is opaque
+Docs/Evidence/ming-image-0.5.1/layer/job-alpha.json: back layer Docs/Evidence/ming-image-0.5.1/layer/gaea-alpha/layers-1.png soft 0.6773, input opaque 0.3271, soft there 0.0133 (translucent False); job warnings ['alpha_reapplied']; worker warnings []
+PASS  back_layer_translucent on job-alpha exactly when its back-most layer is partly transparent where the input is opaque
+      back_layer_translucent reached the job's warnings on 1 of 5 decompositions
+1024x1024: 0 of 4194304 samples differ, max 0
+PASS  layers-0 through Gaea is the in-process one, pixel for pixel
+1024x1024: 0 of 4194304 samples differ, max 0
+PASS  layers-1 through Gaea is the in-process one, pixel for pixel
+1024x1024: 0 of 4194304 samples differ, max 0
+PASS  layers-2 through Gaea is the in-process one, pixel for pixel
+1024x1024: 0 of 4194304 samples differ, max 0
+PASS  layers-3 through Gaea is the in-process one, pixel for pixel
+1024x1024: 0 of 4194304 samples differ, max 0
+PASS  composite-0 through Gaea is the in-process one, pixel for pixel
+OK
+PASS  transcript com.xocialize.gaea.ming-image-0.5.1-2026-12-14T201455Z-99058c05.gpp passes validate.py
+== 21 passed, 0 failed

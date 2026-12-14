@@ -1,7 +1,8 @@
 #!/bin/zsh
 # AB-T-0390's acceptance: MES image.decompose (Image §3.2, RFC 0004) through Gaea, served by gaea-plugin-ming-image's
 # ming-image-layer installed by repo URL, on pixel-agency-normalizer's decompose route. Since the plugin's 0.5.0
-# (AB-A-0375) ming-image-layer reads Ming-Image 0.2 Design-Layer (0.1 before) and warns back_layer_translucent.
+# (AB-A-0375) ming-image-layer reads Ming-Image 0.2 Design-Layer (0.1 before) and warns back_layer_translucent; since
+# 0.5.1 that warning counts only the pixels where the input is opaque (AB-A-0375 reply #4).
 #
 #   1. image.decompose is offered with ming-image-layer: layer_count up to 12, and composite among the outputs;
 #   2. the 1024² poster into 4 layers with the composite: 4 straight-alpha PNGs at the input's size, front-most first,
@@ -12,10 +13,13 @@
 #      runs the 512 bucket and still returns the input's size;
 #   4. refusals: layer_count 13 (422 out_of_limits), a plan contradicting layer_count (400), outputs without layers (400);
 #   5. an input with transparency: no layer is more opaque than the input anywhere;
-#   6. back_layer_translucent (0.5.0): on every decompose job here, and on the 3-layer plan at 1024 at each of
-#      PLAN_SEEDS (default "1 2 3"; seed 7 is the plan job above, the seed mlx-image saw it on), the job's warnings carry
-#      it exactly when the back-most layer Gaea returned has more than 10% of its pixels below α 0.95 (α ≤ 241), the
-#      plugin's own measure. Where the warning lands (the job's warnings, the worker's) is logged;
+#   6. back_layer_translucent (0.5.1's measure): on every decompose job here, the transparent input's included, and on
+#      the 3-layer plan at 1024 at each of PLAN_SEEDS (default "1 2 3"; seed 7 is the plan job above, the seed mlx-image
+#      saw it on), the job's warnings carry it exactly when, counting only the pixels where the job's input is at
+#      α ≥ 242, more than 10% of the back-most layer Gaea returned is below α 0.95 (α ≤ 241), and at least 5% of the
+#      input is opaque: the plugin's own measure (tools/png-alpha-stats.swift with the input). On an opaque input that
+#      is the whole layer, as in 0.5.0. Gaea's cap at the input's alpha (alpha_reapplied) can't move a pixel the
+#      measure counts, so the returned layer judges as the worker's did. Where the warning lands is logged;
 #   7. every recorded GPP session passes the validator.
 #
 #   tools/acceptance-ming-layer.sh <short-work-dir> <evidence-dir>
@@ -81,16 +85,17 @@ py() { python3 -c "$1" }
 worker() { py "import json; print(json.load(open('$1'))['plan']['effective']['model_params']['x-gaea.worker']['seconds'])" }
 elapsed() { py "import time; print(round(time.time()-$1,2))" }
 now() { py 'import time; print(time.time())' }
-translucent() { # job file, its fetched dir → passes when back_layer_translucent is in the job's warnings exactly when its
-  # back-most layer has more than 10% of its pixels at α ≤ 241; logs the layer's stats and where the warning was found
-  local n back st; n=$(ls "$2"/layers-*.png | wc -l); back="$2/layers-$(( n - 1 )).png"; st=$($STATS "$back")
+translucent() { # job file, its fetched dir, the job's input → passes when back_layer_translucent is in the job's warnings
+  # exactly when, where the input is at α ≥ 242 (at least 5% of it), over 10% of the back-most layer is at α ≤ 241;
+  # logs the layer's stats and where the warning was found
+  local n back st; n=$(ls "$2"/layers-*.png | wc -l); back="$2/layers-$(( n - 1 )).png"; st=$($STATS "$back" "$3")
   python3 - "$1" "$st" "$back" <<'PY'
 import json, sys
 j = json.load(open(sys.argv[1])); s = json.loads(sys.argv[2])
 job = [w['code'] for w in j.get('warnings', [])]
 worker = [w['code'] for w in j['plan']['effective']['model_params'].get('x-gaea.worker', {}).get('warnings', [])]
-soft = s['soft'] > 0.10
-print(f"{sys.argv[1]}: back layer {sys.argv[3]} soft {s['soft']} (translucent {soft}); job warnings {job}; worker warnings {worker}")
+soft = s['input_opaque'] >= 0.05 and s['soft_within'] > 0.10
+print(f"{sys.argv[1]}: back layer {sys.argv[3]} soft {s['soft']}, input opaque {s['input_opaque']}, soft there {s['soft_within']} (translucent {soft}); job warnings {job}; worker warnings {worker}")
 sys.exit(0 if (('back_layer_translucent' in job) == soft) else 1)
 PY
 }
@@ -183,13 +188,12 @@ for s in $PLAN_SEEDS; do
   say "      plan seed $s: $(elapsed $t0) s; back_layer_translucent $(fired $OUT/job-plan-$s.json)"
 done
 n=0; f=0
-# job-alpha isn't in the loop: the normalizer caps its layers at the input's alpha after the worker returns
-# (alpha_reapplied), and the worker judged its back layer before the cap. It is logged only.
-say "      transparent input (logged, not checked): $($STATS $OUT/gaea-alpha/layers-1.png); warned $(fired $OUT/job-alpha.json)"
-for j in job-4 job-wide job-plan job-draft $PLAN_SEEDS; do
+input() { case $1 in job-4) print $FIX/poster-gaea-1024.png ;; job-wide) print $FIX/poster-1280x720.png ;;
+  job-alpha) print $FIX/sticker-alpha-1024.png ;; *) print $FIX/poster-1024.png ;; esac }
+for j in job-4 job-wide job-plan job-draft job-alpha $PLAN_SEEDS; do
   [[ $j == job-* ]] || j=job-plan-$j
   d=$OUT/gaea-${j#job-}
-  check "back_layer_translucent on $j exactly when its back-most layer is partly transparent" translucent "$OUT/$j.json" "$d"
+  check "back_layer_translucent on $j exactly when its back-most layer is partly transparent where the input is opaque" translucent "$OUT/$j.json" "$d" "$(input $j)"
   n=$((n+1)); [[ $(fired $OUT/$j.json) == True ]] && f=$((f+1))
 done
 say "      back_layer_translucent reached the job's warnings on $f of $n decompositions"
