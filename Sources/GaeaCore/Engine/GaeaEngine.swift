@@ -447,8 +447,9 @@ public struct GaeaEngine: MediaEngine {
         return output
     }
 
-    /// Runs a job through the scheduler, reporting the worker's progress, and turns its refusals into MES errors.
-    func schedule(_ job: WorkerJob, title: String, context: RunContext,
+    /// Runs a job through the scheduler, reporting the worker's progress, and turns its refusals into MES errors. A stage of
+    /// the worker's that is one of `phases`, the names the operation's profile has for the parts of a run, is the MES phase.
+    func schedule(_ job: WorkerJob, title: String, phases: Set<String> = [], context: RunContext,
                   onLine: @escaping @Sendable ([String: GPPValue]) -> Void = { _ in }) async throws -> WorkerJobResult {
         let reporter = context.reporter
         let root = job.outputDir.resolvingSymlinksInPath().standardizedFileURL.path + "/"
@@ -463,7 +464,7 @@ public struct GaeaEngine: MediaEngine {
             let preparing = stage == "loading" || stage == "downloading"
             let message = Self.preparingMessage(line) ?? stage
             Task {
-                await reporter.progress(preparing ? .preparing : .running, step: step, steps: of,
+                await reporter.progress(preparing ? .preparing : .running, phase: phases.contains(stage) ? stage : nil, step: step, steps: of,
                                         fraction: line["fraction"]?.doubleValue, message: message)
                 if let preview { await reporter.preview(preview.data, mediaType: preview.mediaType) }
             }

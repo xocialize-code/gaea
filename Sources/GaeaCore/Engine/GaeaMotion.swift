@@ -55,6 +55,12 @@ extension GaeaEngine {
             outputs: outputs, limits: audioLimits(models), qualityTiers: tiers, models: models, remote: .init(possible: false))
     }
 
+    /// The parts of a run Motion names (§3.1).
+    static let motionPhases: Set<String> = {
+        typealias P = MotionProfile.Phase
+        return [P.track, P.points, P.features, P.motion, P.export]
+    }()
+
     static func statesContacts(_ offer: ModelOffer) -> Bool { offer.supports(MotionProfile.SupportsKey.contacts)?.boolValue == true }
 
     static func motionUI(_ name: String, order: Int) -> [String: MESValue] {
@@ -97,7 +103,7 @@ extension GaeaEngine {
             namedLane: context.extensions[Self.laneExtension]?.stringValue, lanes: route.manifestOffer.lanes,
             params: params.mapValues(\.gpp), inputs: try Self.inputPaths(inputs, writingTextTo: inputDirectory), modelParams: modelParams,
             seed: nil, outputDir: workerDirectory)
-        let ran = try await schedule(job, title: route.plugin.title, context: context)
+        let ran = try await schedule(job, title: route.plugin.title, phases: Self.motionPhases, context: context)
 
         let produced = try Self.producedOutputs(result: ran.result, chunks: [], workerDirectory: workerDirectory,
                                                 outputDirectory: context.outputDirectory, specs: context.descriptor.outputs)

@@ -263,6 +263,8 @@ video of one person and gives their motion as a clip:
   camera and the subject where the worker says nothing.
 - **Warnings** the worker may add: `several_people`, when others were in view and the request named nobody, and
   `cut_found`. `person_lost` is Gaea's, from `lost`.
+- **`progress`**: a `stage` with one of Motion's names (`track`, `points`, `features`, `motion`, `export`) is the MES
+  `phase`, with `step` and `of` counting in it. `fraction` is the whole run's, so it never starts over.
 - **Nobody to follow** is an `error` with code `invalid_request` and `detail` `{"mes_code": "input_invalid",
   "reason": "person_not_found", "param": "video"}`, `param` `subject` when the request pointed at someone (§3.5).
 - **What Gaea does**: it reads the clip and refuses one that breaks Motion §1, that isn't as long as the span, or whose
