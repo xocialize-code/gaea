@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| **Engine** | Gaea (`eng_gaea_dustin_s_mac_studio_f739a8`) · gaea 1.18.0 |
+| **Engine** | Gaea (`eng_gaea_dustin_s_mac_studio_zpck4e`) · gaea 1.18.0 |
 | **URL** | http://127.0.0.1:17790/mes/v0 · open |
 | **Profiles** | audio 0.1, image 0.1, mesh 0.1, motion 0.1 |
 | **Features** | uploads, sse, grants, previews, websocket, mcp, assets |
-| **Suite** | MES conformance 0.1 · 2026-12-25T15:55:19Z |
+| **Suite** | MES conformance 0.1 · 2026-12-25T19:19:45Z |
 | **Result** | 71 passed · 0 failed · 66 skipped |
 | **Base 0.1** | ✅ conforms |
 | **Image 0.1** | ✅ conforms for the operations offered |

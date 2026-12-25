@@ -1,5 +1,5 @@
 {
-  "originHash" : "35158d4df49275cb29da8ab31216a7a6337d6b12e1e9b1075caa6bbd8bfa949a",
+  "originHash" : "8f5e26d16d09b73cbaa585e71b40f86f5c50384407c89840f0843fcd02a17910",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -51,8 +51,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/xocialize-code/gaea-plugin-kit.git",
       "state" : {
-        "revision" : "234ed30af93a9d7f894cc34cfc42e8ffc40d042c",
-        "version" : "0.16.0"
+        "revision" : "dec32e6a2a1d3a76a151e39874e521dffe2fe1b0",
+        "version" : "0.17.0"
       }
     },
     {
@@ -105,8 +105,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/xocialize/media-engine-spec.git",
       "state" : {
-        "revision" : "ac345368633626e7adc67d79832d68e8768427e6",
-        "version" : "0.20.0"
+        "revision" : "8631794ed2eb201f122b4a8865e1a63430fbef58",
+        "version" : "0.21.0"
       }
     },
     {
@@ -114,8 +114,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/xocialize/mlx-engine-swift.git",
       "state" : {
-        "revision" : "ddd2cf10b433a5c4f6cee562a1c506a00807a7a6",
-        "version" : "0.83.0"
+        "revision" : "2f243b869f777c0b0bd9317f9ef96cd00bedb5e3",
+        "version" : "0.88.0"
       }
     },
     {

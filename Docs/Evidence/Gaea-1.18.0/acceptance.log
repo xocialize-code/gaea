@@ -1,8 +1,8 @@
-# motion.capture through Gaea 1.18.0, demo 0.7.0, 2026-12-25T15:55:08Z, Apple M5 Max, macOS 27.4
+# motion.capture through Gaea 1.18.0, demo 0.7.0, 2026-12-25T19:19:41Z, Apple M5 Max, macOS 27.4
       Installed Gaea demo worker 0.7.0 (com.xocialize.gaea.demo), enabled.
 PASS  Gaea offers motion.capture (audio.separate, image.generate, image.locate, mesh.generate_part, motion.capture)
       {"title": "Motion from a video", "profile": "motion", "profile_version": "0.1", "outputs": [{"kind": "motion", "max": 1, "media_types": ["model/gltf-binary"], "min": 1, "name": "motion"}, {"kind": "data", "max": 1, "media_types": ["application/json"], "min": 1, "name": "contacts"}], "limits": {"max_duration_s": 60}}
-      {"motion": {"kind": "motion", "media_type": "model/gltf-binary", "fps": 30, "frames": 45, "duration_s": 1.5, "bones": 17, "bytes": 18796}, "effective": {"camera": "still", "end_s": 1.5, "fov_x_deg": 53, "model_params": {"x-gaea.worker": {"effective": {"camera": "still", "end_s": 1.5, "fov_x_deg": 53, "start_s": 0}, "lane": "fp32", "operation": "motion.capture", "outputs": [{"media_type": "model/gltf-binary", "name": "motion", "path": "/tmp/gm/home/Caches/spool/jobs/job_2pcjp7805mhhknprv486/outputs/worker/motion.vrma"}, {"media_type": "application/json", "name": "contacts", "path": "/tmp/gm/home/Caches/spool/jobs/job_2pcjp7805mhhknprv486/outputs/worker/contacts.json"}], "plugin": "com.xocialize.gaea.demo", "prepare_seconds": 0.001, "seconds": 0.333, "version": "0.7.0"}}, "quality": "standard", "start_s": 0}, "warnings": []}
+      {"motion": {"kind": "motion", "media_type": "model/gltf-binary", "fps": 30, "frames": 45, "duration_s": 1.5, "bones": 17, "bytes": 18796}, "effective": {"camera": "still", "end_s": 1.5, "fov_x_deg": 53, "model_params": {"x-gaea.worker": {"effective": {"camera": "still", "end_s": 1.5, "fov_x_deg": 53, "start_s": 0}, "lane": "fp32", "operation": "motion.capture", "outputs": [{"media_type": "model/gltf-binary", "name": "motion", "path": "/tmp/gm/home/Caches/spool/jobs/job_e926f43wahxef0egxv96/outputs/worker/motion.vrma"}, {"media_type": "application/json", "name": "contacts", "path": "/tmp/gm/home/Caches/spool/jobs/job_e926f43wahxef0egxv96/outputs/worker/contacts.json"}], "plugin": "com.xocialize.gaea.demo", "prepare_seconds": 0, "seconds": 0.068, "version": "0.7.0"}}, "quality": "standard", "start_s": 0}, "warnings": []}
 PASS  a waving person becomes a clip that waves (31° and 31°)
 PASS  the clip is as long as the video and says so (1.5 s, 45 frames)
 PASS  contacts come as a value with the clip's frames
@@ -14,9 +14,9 @@ PASS  pointing at an empty corner is person_not_found on subject (Gaea demo work
 PASS  an end past the video is out_of_limits, before the worker (end_s is 9; the video is 6 s long.)
 PASS  a moving camera, which the offer doesn't take, is refused (unsupported_parameter: No model of motion.capture this request may use at the standard tier supports a free camera.)
 PASS  turned.mov: the same person, upright (arms within 1.0°)
-PASS  prores.mov: the same person, upright (arms within 2.5°)
-PASS  a minute of video, whole (3.2 s, contacts of 17790 bytes)
-PASS  a job cancelled halfway ends as cancelled (HTTP 200, cancelled after 0.01 s)
+PASS  prores.mov: the same person, upright (arms within 3.9°)
+PASS  a minute of video, whole (0.8 s, contacts of 17790 bytes)
+PASS  a job cancelled halfway ends as cancelled (HTTP 200, cancelled after 0.00 s)
 PASS  and the next one runs
 PASS  an agent sees it over MCP as motion_capture ({"annotations": {"openWorldHint": false, "title": "Motion from a video"}, "description": "Motion from a video. \nModels:\ndemo-motion: Demo motion \u00b7 Apache-2.0 \u00b7 commercial use yes \u00b7 default \u00b7 tiers draft/standard/best \u00b7 Notes: Not a model: it follows a blue shirt, and the arms rise as its sleeves do. It checks a host's motion path. \u00b7 supports: camera=still, contacts, no cuts, deterministic, no fingers, fov, subject, world_path, max_duration_s=60", "inputSchema": {")
 ✅ MOTION-001  The descriptor matches the profile table: the required input and output of the right kinds, only vocabulary parameters
