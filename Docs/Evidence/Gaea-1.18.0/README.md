@@ -13,6 +13,9 @@ media-engine-spec 0.21.0, mlx-engine-swift 0.88.0 and GaeaPluginKit 0.17.0, with
 | `tools/validate.py`, `tools/test_validator.py` | OK; 80 of 80 cases behave |
 | gaea-plugin-demo `scripts/check-plugin.sh` | all pass |
 
+After the release, both from GitHub, the published Gaea-1.18.0.zip and demo 0.7.0:
+[from-github.log](from-github.log), 17 passed, 0 failed, and conformance 71 passed, 0 failed, 66 skipped.
+
 A real motion model has run behind a local 1.18.0 build too: GEM-X, in a plugin that isn't published (AB-R-1384). It gave
 the same clips as without Gaea, and MES conformance 40 passed, 0 failed, MOTION-001 to 012 among them.
 
