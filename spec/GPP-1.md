@@ -242,6 +242,36 @@ table, each offer run as itself, because the image normalizer has no entry for i
 - The offer's `model.limits.max_count` is the most boxes it returns; `model.supports.scores: false` says its boxes
   carry no score.
 
+#### 3.3.6 Motions
+
+A `motion` offer (MES Motion 0.1, RFC 0016, media-engine-spec v0.21.0; AB-A-0440) runs as itself. `motion.capture` takes a
+video of one person and gives their motion as a clip:
+- **Input**: `video`, an MP4 (§3.3.3). It may carry a rotation: read it upright. The request's shares of the picture are
+  shares of the upright picture.
+- **`params.start_s` and `params.end_s`** are always set: the span to read, in seconds of the input, inside it and within
+  the offer's `max_duration_s`. Gaea has refused anything else before the worker runs. Read exactly that span.
+- **`params.camera`** is always set: the request's, else the first the offer supports, `still` when it says nothing.
+- **`params.subject`** `{time_s, x, y}`, when the request points at someone, always has its `time_s`. Follow the person
+  at that point at that moment. With nobody there, fail; don't follow somebody else.
+- **`params.fov_x_deg`** is there only when the request gave it.
+- **Outputs**: `motion`, one file: a VRM Animation 1.0 GLB by Motion §1 (a T-pose at rest, facing +Z, feet on the
+  floor; keys from 0, evenly spaced, for the whole span; one rotation track per bone and the hips' way; no finger bones
+  unless the offer says `supports.fingers`). And `contacts`, exactly when the offer says `supports.contacts`: Motion
+  §3.1's object as a value, or as a JSON file, since a minute of it doesn't fit one line (§1).
+- **`effective`**: `fov_x_deg` (the request's or the model's guess), `lost` (the gaps where the person was out of sight,
+  `[{start_s, end_s}]`, absent when there are none), and `subject` and `camera` as they ran. Gaea fills in the span, the
+  camera and the subject where the worker says nothing.
+- **Warnings** the worker may add: `several_people`, when others were in view and the request named nobody, and
+  `cut_found`. `person_lost` is Gaea's, from `lost`.
+- **Nobody to follow** is an `error` with code `invalid_request` and `detail` `{"mes_code": "input_invalid",
+  "reason": "person_not_found", "param": "video"}`, `param` `subject` when the request pointed at someone (§3.5).
+- **What Gaea does**: it reads the clip and refuses one that breaks Motion §1, that isn't as long as the span, or whose
+  contacts don't match it (`engine_error`), and writes the disclosure and the licence into its `asset`. It never moves,
+  turns, smooths or resamples a clip.
+
+GaeaPluginKit's `MotionCaptures` does the worker's half for a package with MLXEngine's `motionCapture` capability
+(contract 1.72.0).
+
 ### 3.4 Stop
 
 | Message | Dir | Fields | Meaning |
@@ -256,7 +286,7 @@ Without `re` it is a protocol error about a line that couldn't be attributed.
 | Code | Meaning |
 |---|---|
 | `cancelled` | The run was cancelled or the worker is shutting down. |
-| `invalid_request` | The message was well formed but its fields don't make sense to this worker. For a `run`, `detail` may name the MES refusal: `mes_code` (`out_of_limits`, `input_invalid` or `unsupported_parameter`) and `param`. Gaea fails the job with that code; without one it is 400 `invalid_request`. |
+| `invalid_request` | The message was well formed but its fields don't make sense to this worker. For a `run`, `detail` may name the MES refusal: `mes_code` (`out_of_limits`, `input_invalid` or `unsupported_parameter`), `param`, and a `reason` the profile names (`person_not_found`, Motion §3.1; Gaea passes on no other). Gaea fails the job with that code; without one it is 400 `invalid_request`. |
 | `unsupported_operation` | The model doesn't do that operation. |
 | `unknown_model` | No such model or lane. A host that reads the manifest never causes this. |
 | `not_materialized` | A run on a lane whose weights are missing (deleted behind Gaea's back). Retryable after `prepare`. |

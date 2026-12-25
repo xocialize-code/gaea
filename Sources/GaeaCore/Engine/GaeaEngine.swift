@@ -187,7 +187,7 @@ public struct GaeaEngine: MediaEngine {
         // An Image operation the normalizer has no table entry for runs as its offers (GaeaImage.swift).
         let normalized = Set(descriptors.map(\.operation))
         let ownImage = ownImageDescriptors(routes).filter { !normalized.contains($0.operation) }
-        for var descriptor in ownImage + audioDescriptors(routes) + videoDescriptors(routes) + meshDescriptors(routes) {
+        for var descriptor in ownImage + audioDescriptors(routes) + videoDescriptors(routes) + meshDescriptors(routes) + motionDescriptors(routes) {
             let served = routes.filter { $0.operation == descriptor.operation }
             descriptor.extensions = Self.extensions(served)
             descriptors.append(descriptor)
@@ -244,6 +244,7 @@ public struct GaeaEngine: MediaEngine {
         if descriptor.profile == AudioProfile.id { return try AudioProfileRules.validate(request, descriptor: descriptor) }
         if descriptor.profile == VideoProfile.id { return try VideoProfileRules.validate(request, descriptor: descriptor) }
         if descriptor.profile == MeshProfile.id { return try MeshProfileRules.validate(request, descriptor: descriptor) }
+        if descriptor.profile == MotionProfile.id { return try MotionProfileRules.validate(request, descriptor: descriptor) }
         if Self.ownImageOperations.contains(descriptor.operation) { return try ImageProfileRules.validate(request, descriptor: descriptor) }
         try normalizer.validate(request, descriptor: descriptor)
         // A named image model's own limits (an operator's caps, Gaea 1.5.0): the descriptor's are the largest any model
@@ -397,6 +398,7 @@ public struct GaeaEngine: MediaEngine {
         if context.descriptor.profile == AudioProfile.id { output = try await runAudio(route, context) }
         else if context.descriptor.profile == VideoProfile.id { output = try await runVideo(route, context) }
         else if context.descriptor.profile == MeshProfile.id { output = try await runMesh(route, context) }
+        else if context.descriptor.profile == MotionProfile.id { output = try await runMotion(route, context) }
         else if context.descriptor.profile == ImageProfile.id { output = try await runOwnImage(route, context) }
         else { output = try await run(route, context) }
         output.warnings += Self.ignoredExtensions(context.extensions, options: await pluginOptions(),
@@ -493,6 +495,10 @@ public struct GaeaEngine: MediaEngine {
         return (data, mediaType)
     }
 
+    /// The error reasons a worker may name with `invalid_request` (GPP-1 §3.5): the ones an MES profile registers for
+    /// something only the model can tell. Any other is left out, so a plugin can't make up a reason clients would act on.
+    static let workerReasons: Set<String> = [MotionProfile.Reason.personNotFound]
+
     /// Runs a job through the scheduler and turns its refusals into MES errors: a lane that doesn't fit is
     /// `no_capacity`, an unknown one `unsupported_parameter`, a worker's refusal of the request `invalid_request`.
     static func schedule(_ job: WorkerJob, scheduler: Scheduler, title: String,
@@ -511,7 +517,9 @@ public struct GaeaEngine: MediaEngine {
                 // A refusal of what the request asked of the media (GPP-1 §3.5): the MES code the plugin names.
                 let code = failure.detail?["mes_code"]?.stringValue.flatMap(MESErrorCode.init(rawValue:))
                     .flatMap { [.outOfLimits, .inputInvalid, .unsupportedParameter].contains($0) ? $0 : nil } ?? .invalidRequest
-                throw MESError(code, "\(title): \(failure.message)", param: failure.detail?["param"]?.stringValue)
+                // And the reason, where a profile registers one a client can act on (Motion's `person_not_found`).
+                let reason = failure.detail?["reason"]?.stringValue.flatMap { Self.workerReasons.contains($0) ? $0 : nil }
+                throw MESError(code, "\(title): \(failure.message)", reason: reason, param: failure.detail?["param"]?.stringValue)
             }
             throw MESError(.engineError, "\(title): \(failure.message)")
         } catch let refusal as PluginVerifier.Refusal {
@@ -792,7 +800,8 @@ struct PluginOffers: Sendable {
                 let known = manifestOffer.profile == ImageProfile.id ? ImageProfile.operations.operations[manifestOffer.operation] != nil
                     : manifestOffer.profile == AudioProfile.id ? AudioProfile.operations.operations[manifestOffer.operation] != nil
                     : manifestOffer.profile == VideoProfile.id ? VideoProfile.operations.operations[manifestOffer.operation] != nil
-                    : manifestOffer.profile == MeshProfile.id && MeshProfile.operations.operations[manifestOffer.operation] != nil
+                    : manifestOffer.profile == MeshProfile.id ? MeshProfile.operations.operations[manifestOffer.operation] != nil
+                    : manifestOffer.profile == MotionProfile.id && MotionProfile.operations.operations[manifestOffer.operation] != nil
                 guard known,
                       let id = manifestOffer.modelID, let model = plugin.model(id),
                       var offer = try? JSONDecoder().decode(ModelOffer.self, from: JSONEncoder().encode(manifestOffer.model))

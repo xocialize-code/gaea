@@ -22,7 +22,7 @@ setvbuf(stdout, nil, _IOLBF, 0)
 
 if CommandLine.arguments.dropFirst().first == "--version" {
     // MESCore's bundled tables first: an app whose resources can't be found traps here, before it can be installed.
-    _ = (ImageProfile.vocabulary, AudioProfile.vocabulary, VideoProfile.vocabulary)
+    _ = (ImageProfile.vocabulary, AudioProfile.vocabulary, VideoProfile.vocabulary, MeshProfile.vocabulary, MotionProfile.vocabulary)
     let encoder = JSONEncoder()
     encoder.outputFormatting = .sortedKeys
     print(String(decoding: try! encoder.encode(Gaea.buildInfo), as: UTF8.self))

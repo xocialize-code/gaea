@@ -1,6 +1,6 @@
 # Gaea
 
-Gaea is a media server for the Mac. It serves the Media Engine Spec (MES) Image, Audio, Video and Mesh (3D) profiles,
+Gaea is a media server for the Mac. It serves the Media Engine Spec (MES) Image, Audio, Video, Mesh (3D) and Motion profiles,
 and its models come as plugins:
 - each plugin is a signed `.gaeaplugin` bundle that Gaea installs from a GitHub repo and runs in a process of its own;
 - Gaea does the MES front end, the queue, memory across processes, the plugins' lifecycle and the UI;
@@ -136,6 +136,8 @@ Every model is a plugin's. A plugin is a signed bundle from a GitHub repo, and e
   result: lit in linear light, and a VRM (MToon) material shaded as a VRM viewer would, so its colours are the model's.
   - **HairDeck needs no matte first:** it removes the picture's background itself, with the same model `image.matte`
     uses, so a hair made from an `image.matte` cut-out is byte for byte the hair made from the opaque picture.
+- **Motions:** `motion.capture` turns a video of a person into a clip (`.vrma`) that moves a VRM character. Gaea checks
+  each clip against the profile and writes its disclosure and licence into it, and changes nothing else.
 - **Adapters (LoRAs):** `gaea adapters` lists those the plugins ship and those you added. `gaea adapters add <hf-url>
   --model <id>` adds one from Hugging Face, pinned to its commit and sha256. One that needs accepting starts off, and
   `gaea adapters enable <id>` accepts its terms.

@@ -198,7 +198,8 @@
             "image",
             "audio",
             "video",
-            "mesh"
+            "mesh",
+            "motion"
           ]
         },
         "model": {

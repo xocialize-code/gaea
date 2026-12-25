@@ -22,13 +22,13 @@ let package = Package(
         .library(name: "GaeaCore", targets: ["GaeaCore"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/xocialize/media-engine-spec.git", from: "0.20.0"),
+        .package(url: "https://github.com/xocialize/media-engine-spec.git", from: "0.21.0"), // the Motion profile (RFC 0016, AB-A-0438)
         // The Image profile's host half, MLX-free: operation table, validation, plans (AB-T-0359, G-20).
         .package(url: "https://github.com/xocialize/pixel-agency-normalizer.git", from: "0.7.0"),
         // GaeaProtocol only: the MLX-free manifest types and GPP vocabulary. Its MLXToolKit is the only engine code
         // the host links.
-        .package(url: "https://github.com/xocialize-code/gaea-plugin-kit.git", from: "0.16.0"), // a prompt profile's text_only_tasks
-        .package(url: "https://github.com/xocialize/mlx-engine-swift.git", from: "0.83.0"), // contract 1.67.0; 1.66.0 (0.81.0) brought imageLocate, the typed capability gaea-plugin-locate 0.2.0 declares (AB-A-0295); 0.80.0 speech timings; 0.79.0 typed imageTo3D cameras (Pixal3D); 0.78.0 characterPart (AB-T-0482)
+        .package(url: "https://github.com/xocialize-code/gaea-plugin-kit.git", from: "0.17.0"), // 0.16.0 brought a prompt profile's text_only_tasks; 0.17.0 motion.capture
+        .package(url: "https://github.com/xocialize/mlx-engine-swift.git", from: "0.88.0"), // contract 1.72.0 (motionCapture, AB-A-0440); 0.83.0 (contract 1.67.0) named two Apple licences; 1.66.0 (0.81.0) brought imageLocate, the typed capability gaea-plugin-locate 0.2.0 declares (AB-A-0295); 0.80.0 speech timings; 0.79.0 typed imageTo3D cameras (Pixal3D); 0.78.0 characterPart (AB-T-0482)
         .package(url: "https://github.com/groue/GRDB.swift.git", from: "7.0.0"),
     ],
     targets: [
