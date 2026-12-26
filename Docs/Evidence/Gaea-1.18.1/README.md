@@ -20,6 +20,19 @@ Run on 2026-12-25 on a Mac17,14 with 128 GB, macOS 27.4.
 | The cancel check, two rounds | 1.18.0 from GitHub | **the bug, both times** | [before/cancel-check.txt](before/cancel-check.txt) |
 | The cancel check, three rounds | local 1.18.1 | **fixed, all three times** | [local/cancel-check.txt](local/cancel-check.txt) |
 
+## The published release
+
+[v1.18.1](https://github.com/xocialize-code/gaea/releases/tag/v1.18.1), built by CI from `aaa5213`, downloaded into an
+empty folder.
+
+| Check | Result | Record |
+|---|---|---|
+| The release | the latest, not a pre-release; the zip's sha256 `2b0c7c2b…` matches its `.sha256` and `release.json` | [released/release.txt](released/release.txt) |
+| The app | signed by CFZS6RXUCP with the hardened runtime, notarized and stapled; Gatekeeper accepts it | the same |
+| MES conformance 0.21.0 with the demo 0.7.0 from GitHub | **71 passed, 0 failed, 66 skipped**; the session is valid | [released/conformance.md](released/conformance.md), [released/conformance.txt](released/conformance.txt) |
+| The cancel check, three rounds | nothing sent for job 1, job 2's `run` 0.0 s after the load, sessions valid | [released/cancel-check.txt](released/cancel-check.txt) |
+| A cancel while the model is drawing | `cancelled` by the worker within 1.0 s, job 2 at once | [released/cancel-while-drawing.txt](released/cancel-while-drawing.txt) |
+
 ## The cancel check
 
 [cancel-check.py](cancel-check.py) runs a fresh headless Gaea with gaea-plugin-flux2-klein 0.5.0 from GitHub and the
@@ -39,6 +52,15 @@ At 1024², 1.18.0 ran the cancelled job for 81 s ([before/session-1024.gpp](befo
 The load itself isn't cut short: it took about half a second here, with the weights in the file cache, and the model
 stays loaded for the next job.
 
-**The demo alone doesn't show the bug reliably.** Conformance on the published 1.18.0 gave 71 passed, 0 failed, and this
-time a session the validator accepts, while 1.17.0's had been refused. Whether the suite's cancel lands before the `run`
-is a matter of timing with a model that loads at once.
+**A cancel while the model is drawing** (`AT=run`) works as before: `run`, `cancel` 0.1 s later, the worker's `cancelled`
+1.0 s after that, and job 2's `run` at once ([local/cancel-while-drawing.txt](local/cancel-while-drawing.txt)).
+
+**The demo alone doesn't show the bug reliably.** Conformance on the published 1.18.0 gave 71 passed, 0 failed, with a
+session the validator accepts ([before/conformance.txt](before/conformance.txt)). The session that did the fix had seen
+1.17.0's refused. Whether the suite's cancel lands before the `run` is a matter of timing with a model that loads at once.
+
+## Not checked
+
+- A cancel that lands while the `run` line itself is being written: only `CancelTests` does that, with the demo (60
+  cancels in the first 118 µs, 51 of which reached the worker).
+- Any real model but Klein 4B Base, and a load of more than a second or so.

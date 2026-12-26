@@ -1,0 +1,88 @@
+# Gaea {"gpp":[1],"manifest":[1],"version":"1.18.1"} at /private/tmp/claude-501/s/040206470024/scratchpad/pub1181/app/Gaea.app, 2026-12-26T04:18:32Z
+{
+ "round": 1,
+ "stages_before_cancel": [
+  "running",
+  "preparing"
+ ],
+ "cancel_at_s": 0.53,
+ "load_done_at_s": 1.04,
+ "download_lines": 0,
+ "job1": {
+  "outcome": "cancelled",
+  "session": []
+ },
+ "job2": {
+  "outcome": "succeeded",
+  "session": [
+   "H run @1.04",
+   "W result @4.83"
+  ],
+  "submit_to_run_s": 0.51,
+  "load_done_to_run_s": 0.0
+ },
+ "validate": [
+  0,
+  [
+   "OK"
+  ]
+ ]
+}
+{
+ "round": 2,
+ "stages_before_cancel": [
+  "running",
+  "preparing"
+ ],
+ "cancel_at_s": 0.16,
+ "load_done_at_s": 0.72,
+ "download_lines": 0,
+ "job1": {
+  "outcome": "cancelled",
+  "session": []
+ },
+ "job2": {
+  "outcome": "succeeded",
+  "session": [
+   "H run @0.72",
+   "W result @4.46"
+  ],
+  "submit_to_run_s": 0.56,
+  "load_done_to_run_s": 0.0
+ },
+ "validate": [
+  0,
+  [
+   "OK"
+  ]
+ ]
+}
+{
+ "round": 3,
+ "stages_before_cancel": [
+  "running",
+  "preparing"
+ ],
+ "cancel_at_s": 0.13,
+ "load_done_at_s": 0.64,
+ "download_lines": 0,
+ "job1": {
+  "outcome": "cancelled",
+  "session": []
+ },
+ "job2": {
+  "outcome": "succeeded",
+  "session": [
+   "H run @0.64",
+   "W result @4.38"
+  ],
+  "submit_to_run_s": 0.51,
+  "load_done_to_run_s": 0.0
+ },
+ "validate": [
+  0,
+  [
+   "OK"
+  ]
+ ]
+}

@@ -1,0 +1,35 @@
+# Gaea {"gpp":[1],"manifest":[1],"version":"1.18.1"} at /Volumes/Satechi/Development/gaea-mes-media-server/dist/Gaea.app, 2026-12-26T04:07:42Z
+{
+ "round": 1,
+ "stages_before_cancel": [
+  "running",
+  "preparing",
+  "running"
+ ],
+ "cancel_at_s": 0.72,
+ "load_done_at_s": 0.62,
+ "download_lines": 0,
+ "job1": {
+  "outcome": "cancelled",
+  "session": [
+   "H run @0.62",
+   "H cancel @0.72",
+   "W error cancelled @1.71"
+  ]
+ },
+ "job2": {
+  "outcome": "succeeded",
+  "session": [
+   "H run @1.71",
+   "W result @5.37"
+  ],
+  "submit_to_run_s": 0.99,
+  "load_done_to_run_s": 1.09
+ },
+ "validate": [
+  0,
+  [
+   "OK"
+  ]
+ ]
+}

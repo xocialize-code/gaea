@@ -1,0 +1,35 @@
+# Gaea {"gpp":[1],"manifest":[1],"version":"1.18.1"} at /private/tmp/claude-501/s/040206470024/scratchpad/pub1181/app/Gaea.app, 2026-12-26T04:18:48Z
+{
+ "round": 1,
+ "stages_before_cancel": [
+  "running",
+  "preparing",
+  "running"
+ ],
+ "cancel_at_s": 0.74,
+ "load_done_at_s": 0.61,
+ "download_lines": 0,
+ "job1": {
+  "outcome": "cancelled",
+  "session": [
+   "H run @0.61",
+   "H cancel @0.74",
+   "W error cancelled @1.69"
+  ]
+ },
+ "job2": {
+  "outcome": "succeeded",
+  "session": [
+   "H run @1.69",
+   "W result @5.25"
+  ],
+  "submit_to_run_s": 0.95,
+  "load_done_to_run_s": 1.07
+ },
+ "validate": [
+  0,
+  [
+   "OK"
+  ]
+ ]
+}

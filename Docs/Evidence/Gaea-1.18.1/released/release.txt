@@ -1,0 +1,35 @@
+latest v1.18.1 prerelease=false draft=false https://github.com/xocialize-code/gaea/releases/tag/v1.18.1
+Gaea-1.18.1.zip
+Gaea-1.18.1.zip.sha256
+release.json
+Gaea-1.18.1.zip: OK
+2b0c7c2b4fa1460a7ed8eb4706a58db2ea6d0d7453321a56ce6bd4eaf0ba3d26  Gaea-1.18.1.zip
+{
+  "name": "Gaea",
+  "version": "1.18.1",
+  "tag": "v1.18.1",
+  "zip": "Gaea-1.18.1.zip",
+  "sha256": "2b0c7c2b4fa1460a7ed8eb4706a58db2ea6d0d7453321a56ce6bd4eaf0ba3d26",
+  "minimum_macos": "26.0",
+  "gpp": [
+    1
+  ],
+  "manifest": [
+    1
+  ],
+  "team": "CFZS6RXUCP",
+  "notarized": true,
+  "prerelease": false
+}
+Gaea-1.18.1.zip sha256:2b0c7c2b4fa1460a7ed8eb4706a58db2ea6d0d7453321a56ce6bd4eaf0ba3d26
+Gaea-1.18.1.zip.sha256 sha256:93f1fd35e635804c2246577c3031e43fca941427a4cd652918e65e0193917f43
+release.json sha256:b33c9c744ad411e26c283aca74cc38a8fd5559273e2bd48db881df2a2d5fad9d
+codesign 0
+Identifier=com.xocialize.gaea
+CodeDirectory v=20500 size=122750 flags=0x10000(runtime) hashes=3829+3 location=embedded
+TeamIdentifier=CFZS6RXUCP
+The validate action worked!
+app/Gaea.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Dustin Nielson (CFZS6RXUCP)
+{"gpp":[1],"manifest":[1],"version":"1.18.1"}

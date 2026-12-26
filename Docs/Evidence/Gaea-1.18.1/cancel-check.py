@@ -10,12 +10,14 @@ and copies each round's session to the evidence folder. It reports; it doesn't j
 
   cancel-check.py <Gaea.app> <evidence dir> [rounds]      MODELS (a models root), PORT, GAEA_GITHUB_TOKEN
 
+AT=run cancels job 1 once it is drawing (its first `denoise` line) instead of during the load.
 Rounds 0 starts a new home and only installs the plugin (no GPU); a run with rounds then uses that home.
 """
 import glob, json, os, shutil, subprocess, sys, time, urllib.error, urllib.request
 
 app, out, rounds = sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 2
 models = os.environ.get("MODELS", "/Volumes/DEV_VOL1/Models")
+at_run = os.environ.get("AT") == "run"
 port = int(os.environ.get("PORT", "17792"))
 assert port != 17630, "17630 is the operator's Gaea"
 gaea, cli = f"{app}/Contents/MacOS/Gaea", f"{app}/Contents/Helpers/gaea"
@@ -94,6 +96,10 @@ def one(n):
             s.read(); j = mes("GET", f"/jobs/{first['id']}")[1]
             stage = (j.get("progress") or {}).get("stage") or j["state"]
             if not stages or stages[-1] != stage: stages.append(stage)
+            if at_run:
+                if any(m["type"] == "progress" and m.get("stage") == "denoise" for _, _, m in s.lines): break
+                assert j["state"] not in ("holding", "purged"), j
+                time.sleep(0.02); continue
             # Prepare is out, so the load has begun.
             if stage == "preparing" and any(w == "H" and m["type"] == "prepare" for _, w, m in s.lines): break
             # MES says `running` for a moment before Gaea starts the load; a `run` line means the window was missed.
