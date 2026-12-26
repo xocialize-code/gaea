@@ -298,10 +298,11 @@ public final class WorkerProcess: @unchecked Sendable {
     func nextID() -> String { state.withLock { s in defer { s.nextID += 1 }; return "h\(s.nextID)" } }
 
     /// Sends a request and waits for its final reply (one of `finals`, or `error`). Other lines carrying its id go
-    /// to `onLine` (progress, chunks, materialize progress).
+    /// to `onLine` (progress, chunks, materialize progress). `onSent` is called once the request's line is written.
     @discardableResult
     public func request(_ type: String, _ fields: [String: JSONValue], finals: Set<String>,
-                        onLine: (@Sendable ([String: JSONValue]) -> Void)? = nil) async throws -> [String: JSONValue] {
+                        onLine: (@Sendable ([String: JSONValue]) -> Void)? = nil,
+                        onSent: (@Sendable () -> Void)? = nil) async throws -> [String: JSONValue] {
         let id = nextID()
         var message = fields
         message["type"] = .string(type)
@@ -318,6 +319,7 @@ public final class WorkerProcess: @unchecked Sendable {
                 return
             }
             send(message)
+            onSent?()
         }
     }
 
@@ -390,6 +392,24 @@ public final class WorkerProcess: @unchecked Sendable {
     public func memoryQuery() async throws -> WorkerMemoryReportWire? {
         let reply = try await request("memory.query", [:], finals: ["memory"])
         return reply["report"].flatMap { try? $0.decode(WorkerMemoryReportWire.self) }
+    }
+
+    /// `run` for `job`, ended when the calling task is cancelled. A worker ignores a `cancel` for a job it hasn't been
+    /// given, so `cancel` never goes out ahead of its `run` (AB-T-0783): a task cancelled already sends nothing, and one
+    /// cancelled while the `run` is on its way sends its `cancel` right behind it.
+    public func run(job: String, _ fields: [String: JSONValue],
+                    onLine: (@Sendable ([String: JSONValue]) -> Void)? = nil) async throws -> [String: JSONValue] {
+        try Task.checkCancellation()
+        let turn = Mutex((sent: false, cancelled: false))
+        var fields = fields
+        fields["job"] = .string(job)
+        return try await withTaskCancellationHandler {
+            try await request("run", fields, finals: ["result"], onLine: onLine) {
+                if turn.withLock({ $0.sent = true; return $0.cancelled }) { self.cancel(job: job) }
+            }
+        } onCancel: {
+            if turn.withLock({ $0.cancelled = true; return $0.sent }) { cancel(job: job) }
+        }
     }
 
     /// Sends `cancel` for a job. Nothing answers it; the run ends with `cancelled` or its result.

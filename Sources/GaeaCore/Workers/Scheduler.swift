@@ -630,7 +630,7 @@ public actor Scheduler: WorkerControl {
         slots[plugin.id]?.runTransientBytes = lane.resolved.activationScaling == nil ? nil : LaneChoice.transient(lane, params: job.params)
 
         var fields: [String: JSONValue] = [
-            "job": .string(job.job), "operation": .string(job.operation), "model": .string(model.id), "lane": .string(lane.id),
+            "operation": .string(job.operation), "model": .string(model.id), "lane": .string(lane.id),
             "inputs": .object(job.inputs), "params": .object(job.params), "output_dir": .string(job.outputDir.path),
         ]
         if let modelParams = job.modelParams, !modelParams.isEmpty { fields["model_params"] = .object(modelParams) }
@@ -640,11 +640,7 @@ public actor Scheduler: WorkerControl {
         if !job.assets.isEmpty { fields["assets"] = .object(job.assets) }
         try FileManager.default.createDirectory(at: job.outputDir, withIntermediateDirectories: true)
 
-        let result = try await withTaskCancellationHandler {
-            try await worker.request("run", fields, finals: ["result"], onLine: progress)
-        } onCancel: {
-            worker.cancel(job: job.job)
-        }
+        let result = try await worker.run(job: job.job, fields, onLine: progress)
         learnPeak(plugin: plugin, model: model.id, lane: lane, worker: worker)
         return WorkerJobResult(result: result, lane: lane.id, fellBackFrom: fellBackFrom?.id, fallbackMessage: fallbackMessage,
                                requeued: requeued, prepareSeconds: prepareSeconds)

@@ -120,7 +120,7 @@ the load below the floor.
 | `progress` | W→H | `re`, `job`, `stage`, `step`?, `of`?, `fraction`?, `message`?, `preview`? | `stage` is the worker's own phase (`encode_prompt`, `denoise`, `decode`). Gaea reports MES stage `running` with this detail. `preview` is `{path, media_type}`, an image the worker wrote under `output_dir` (a frame, a draft): Gaea sends it as the MES job's preview (Base §11) and deletes it. |
 | `chunk` | W→H | `re`, `job`, `output`, `index`, `path`, `media_type`, `final`?, `encoding`?, `sample_rate`?, `channels`? | One piece of a streamed output, already written. For a stream the run asked for, a PCM file (§3.3.1). `result` still follows. |
 | `result` | W→H | `re`, `job`, `outputs[]`, `effective`, `warnings[]`, `seconds` | Success. Each output has `path` and `media_type`, or a `value`. |
-| `cancel` | H→W | `id`, `job` | Stop cooperatively. The run ends with `error` code `cancelled`, or with its `result` if it finished first. Nothing answers `cancel` itself. |
+| `cancel` | H→W | `id`, `job` | Stop cooperatively. The run ends with `error` code `cancelled`, or with its `result` if it finished first. Nothing answers `cancel` itself. The host sends it only after the job's `run`: a worker ignores one for a job it doesn't have, and a job cancelled before its `run` is never sent. |
 | `asset_removed` | H→W | `id`, `asset` | An MES asset is gone (§3.3.2). Nothing answers. |
 
 `inputs` are paths even for text and data: Gaea writes a text input (an MES `prompt`, an `instruction`) to a UTF-8
