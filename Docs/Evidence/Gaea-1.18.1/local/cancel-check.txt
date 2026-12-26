@@ -1,0 +1,88 @@
+# Gaea {"gpp":[1],"manifest":[1],"version":"1.18.1"} at /Volumes/Satechi/Development/gaea-mes-media-server/dist/Gaea.app, 2026-12-26T04:04:45Z
+{
+ "round": 1,
+ "stages_before_cancel": [
+  "running",
+  "preparing"
+ ],
+ "cancel_at_s": 0.66,
+ "load_done_at_s": 1.28,
+ "download_lines": 0,
+ "job1": {
+  "outcome": "cancelled",
+  "session": []
+ },
+ "job2": {
+  "outcome": "succeeded",
+  "session": [
+   "H run @1.28",
+   "W result @5.00"
+  ],
+  "submit_to_run_s": 0.62,
+  "load_done_to_run_s": 0.0
+ },
+ "validate": [
+  0,
+  [
+   "OK"
+  ]
+ ]
+}
+{
+ "round": 2,
+ "stages_before_cancel": [
+  "running",
+  "preparing"
+ ],
+ "cancel_at_s": 0.13,
+ "load_done_at_s": 0.64,
+ "download_lines": 0,
+ "job1": {
+  "outcome": "cancelled",
+  "session": []
+ },
+ "job2": {
+  "outcome": "succeeded",
+  "session": [
+   "H run @0.64",
+   "W result @4.34"
+  ],
+  "submit_to_run_s": 0.51,
+  "load_done_to_run_s": 0.0
+ },
+ "validate": [
+  0,
+  [
+   "OK"
+  ]
+ ]
+}
+{
+ "round": 3,
+ "stages_before_cancel": [
+  "running",
+  "preparing"
+ ],
+ "cancel_at_s": 0.16,
+ "load_done_at_s": 0.65,
+ "download_lines": 0,
+ "job1": {
+  "outcome": "cancelled",
+  "session": []
+ },
+ "job2": {
+  "outcome": "succeeded",
+  "session": [
+   "H run @0.65",
+   "W result @4.34"
+  ],
+  "submit_to_run_s": 0.49,
+  "load_done_to_run_s": 0.0
+ },
+ "validate": [
+  0,
+  [
+   "OK"
+  ]
+ ]
+}

@@ -1,0 +1,5 @@
+{"gpp":[1],"manifest":[1],"version":"1.18.1"}
+Installed Gaea demo worker 0.7.0 (com.xocialize.gaea.demo), enabled.
+71 passed · 0 failed · 66 skipped — Base 0.1: conforms, Image 0.1: conforms, Audio 0.1: conforms, Mesh 0.1: conforms, Motion 0.1: conforms
+OK
+validate exit 0 com.xocialize.gaea.demo-0.7.0-2026-12-26T040224Z-ebd337e0.gpp

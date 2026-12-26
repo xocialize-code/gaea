@@ -1,0 +1,67 @@
+# Gaea {"gpp":[1],"manifest":[1],"version":"1.18.0"} at /private/tmp/claude-501/s/040206470024/scratchpad/pub1180/app/Gaea.app, 2026-12-26T04:05:02Z
+{
+ "round": 1,
+ "stages_before_cancel": [
+  "running",
+  "preparing"
+ ],
+ "cancel_at_s": 0.13,
+ "load_done_at_s": 0.62,
+ "download_lines": 0,
+ "job1": {
+  "outcome": "cancelled",
+  "session": [
+   "H cancel @0.62",
+   "H run @0.62",
+   "W result @23.46"
+  ]
+ },
+ "job2": {
+  "outcome": "succeeded",
+  "session": [
+   "H run @23.46",
+   "W result @27.02"
+  ],
+  "submit_to_run_s": 23.33,
+  "load_done_to_run_s": 22.84
+ },
+ "validate": [
+  1,
+  [
+   "FAIL session-1.gpp:9: cancel names job job_8xs77y5sbksdwh50q6q4-1, which never ran"
+  ]
+ ]
+}
+{
+ "round": 2,
+ "stages_before_cancel": [
+  "running",
+  "preparing"
+ ],
+ "cancel_at_s": 0.13,
+ "load_done_at_s": 0.61,
+ "download_lines": 0,
+ "job1": {
+  "outcome": "cancelled",
+  "session": [
+   "H cancel @0.61",
+   "H run @0.61",
+   "W result @23.44"
+  ]
+ },
+ "job2": {
+  "outcome": "succeeded",
+  "session": [
+   "H run @23.44",
+   "W result @27.01"
+  ],
+  "submit_to_run_s": 23.31,
+  "load_done_to_run_s": 22.83
+ },
+ "validate": [
+  1,
+  [
+   "FAIL session-2.gpp:9: cancel names job job_9qs7f4yvmh9rghm51x5y-1, which never ran"
+  ]
+ ]
+}

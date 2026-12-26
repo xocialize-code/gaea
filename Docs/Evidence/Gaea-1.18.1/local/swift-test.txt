@@ -1,0 +1,12 @@
+◇ Suite CancelTests started.
+➜ Test probe() skipped.
+➜ Test theHubGivesTheSamePinsAsV091() skipped.
+◇ Test aJobCancelledWhilePreparingNeverRuns() started.
+✔ Test aJobCancelledWhilePreparingNeverRuns() passed after 0.712 seconds.
+◇ Test aCancelNeverGoesOutBeforeItsRun() started.
+cancelled around the run line: 51 of 60 reached the worker
+✔ Test aCancelNeverGoesOutBeforeItsRun() passed after 0.375 seconds.
+✔ Suite CancelTests passed after 1.088 seconds.
+➜ Test aTrapIsRecordedWithItsReport() skipped.
+✔ Test run with 162 tests in 29 suites passed after 3.625 seconds.
+exit 0
